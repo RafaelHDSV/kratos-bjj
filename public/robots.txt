@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kratos-bjj.getvieira.com/sitemap.xml

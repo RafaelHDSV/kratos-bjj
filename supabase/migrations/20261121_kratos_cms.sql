@@ -1,0 +1,2 @@
+-- Applied on projects-v1 via Supabase MCP (2026-11-21). Kept for reference.
+-- See docs/banco-de-dados.md

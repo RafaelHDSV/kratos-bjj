@@ -1,0 +1,85 @@
+import { useState, type FormEvent } from 'react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { supabase, supabaseConfigured } from '@/lib/supabase/client'
+import { useAdminSession } from '@/pages/admin/useAdminSession'
+
+export function AdminLoginPage() {
+  const { session, loading } = useAdminSession()
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+
+  if (!loading && session) {
+    return <Navigate to="/admin" replace />
+  }
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault()
+    setError(null)
+    if (!supabaseConfigured) {
+      setError('Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY.')
+      return
+    }
+    setSubmitting(true)
+    const { error: signError } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    })
+    setSubmitting(false)
+    if (signError) {
+      setError(signError.message)
+      return
+    }
+    navigate('/admin', { replace: true })
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-6">
+      <form
+        onSubmit={onSubmit}
+        className="w-full max-w-md space-y-5 rounded-lg border border-border bg-card p-8"
+      >
+        <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-gold">Admin</p>
+          <h1 className="mt-2 text-2xl font-semibold">Kratos BJJ CMS</h1>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="email">E-mail</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="username"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="password">Senha</Label>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        <Button type="submit" className="w-full" disabled={submitting}>
+          {submitting ? 'Entrando…' : 'Entrar'}
+        </Button>
+        <p className="text-center text-xs text-muted-foreground">
+          <Link to="/" className="underline-offset-4 hover:underline">
+            Voltar ao site
+          </Link>
+        </p>
+      </form>
+    </div>
+  )
+}

@@ -1,0 +1,88 @@
+// O reset fica numa camada declarada antes de `components` (CSS do @vieira/institucional):
+// sem camada, ele zeraria margens e espaçamentos das páginas legais.
+@layer reset, components;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+// Tema só claro: fixa todas as cores do pacote, senão o modo escuro do sistema mistura as duas paletas.
+:root {
+  --vi-fg: var(--text-color);
+  --vi-bg: var(--bg-color);
+  --vi-accent: var(--accent);
+  --vi-accent-fg: #ffffff;
+  --vi-muted: #5f6368;
+  --vi-surface: #ffffff;
+  --vi-border: #dedcd6;
+  --vi-danger: #c62828;
+  --vi-danger-fg: #ffffff;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+// Interação: tudo que é clicável anima a troca de estado em 150 ms, mostra o cursor certo e desce 1 px no clique.
+// Fica na camada `components`: o CSS do app (sem camada) sobrescreve sem esforço, e o @vieira/institucional já cuida
+// dos próprios botões, links e campos. O hover de cada componente é seu: uma cor, uma borda, um fundo ou um ícone que
+// muda, dentro de `@media (hover: hover)` (para não ficar "preso" depois de um toque). Com movimento reduzido, a
+// transição e o 1 px somem, e a cor continua mudando, que é o que diz "clicável".
+@layer components {
+  a,
+  button,
+  summary,
+  label,
+  [role='tab'],
+  [role='switch'] {
+    transition:
+      color 150ms ease-out,
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out,
+      opacity 150ms ease-out,
+      filter 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  button:not(:disabled),
+  [role='tab'],
+  [role='switch'],
+  label:has(input[type='checkbox']),
+  label:has(input[type='radio']) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled):active,
+  [role='tab']:active {
+    transform: translateY(1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    button,
+    summary,
+    label,
+    [role='tab'],
+    [role='switch'] {
+      transition: none;
+    }
+
+    button:not(:disabled):active,
+    [role='tab']:active {
+      transform: none;
+    }
+  }
+}
