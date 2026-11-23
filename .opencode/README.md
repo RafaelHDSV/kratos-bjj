@@ -66,7 +66,7 @@ Central **rules**, **skills**, and **references** for the multi-repo workspace.
 | Skill | Trigger |
 |-------|---------|
 | `daily-standup` | Daily, standup, published board result (rule `daily-standup.mdc` reinforces full-team output) |
-| `linkedin-posts` | LinkedIn post, course, certificate, launch |
+| `linkedin-posts` | LinkedIn post (course/certificate/launch) or `/linkedin-posts inbox` → drafts from Project Vieira Status Publicação into `.linkedin-posts/` (GitHub read-only) |
 | `readme` | README new or in the house pattern, README.en.md, README screens |
 | `spec-cards` | Spec card AGX, personal (repo / Vieira epic), or inbox (Project Vieira Ideia → Especificação) |
 | `pr-review` | Review PR → `.reviews/` (read-only) |
@@ -85,6 +85,7 @@ Central **rules**, **skills**, and **references** for the multi-repo workspace.
 | `agx-oracle` | Any AGX question: business rule, how an area works, **where do I touch** (config vs code, repos, paths), process (card, SLA, deploy), who works on an area. Reads wiki, feat-map, clones, board, profiles; read-only |
 | `feat-map-consult` | Company knowledge (`FEAT` / `REPO` / `CONV` / `ADR` / `LESSON`) from `agx-feat-map-guides` — read-only, pack-first, `UNCERTAIN` over invention |
 | `ship-gate` | Quality gate before a commit the user already asked for → `passed` / `fixed` / `blocked`. **Never** grants permission — `git-github.mdc` does |
+| `spec-verify` | After code "looks done", verify the implementation against its spec in a fresh-context subagent (no implementation history): criterion × status × evidence → `.reviews/…-spec-verify.md`. Read-only; the verdict is not commit permission |
 
 > **Provenance.** A skill adapted from someone else's work carries a `> **Source:**` line under its H1 and a row in `ATTRIBUTION.md`, recording what was taken **and what was dropped**. Original work carries no line. Names are generic when the capability is generic (`ship-gate`, `commit`) and qualified only when the skill really is context-bound (`agx-oracle`, `feat-map-consult`).
 
@@ -112,10 +113,11 @@ Branding / BRAND.html -> branding
 Logo / marca / favicon -> logo
 Local UI / DESIGN   -> frontend-design
 Auditar a UI        -> ui-audit (.reviews/, só leitura)
+Validar a spec      -> spec-verify (subagent fresco; .reviews/, só leitura)
 Spec wiki           -> md-to-wiki (dir: skills/wikis/)
 Commit              -> ask commit (commit -> ship-gate -> git-github rule)
 README no padrão    -> readme (README.md + README.en.md, telas pelo script)
-LinkedIn post       -> linkedin-posts
+LinkedIn post       -> linkedin-posts (.linkedin-posts/; inbox = Publicação, só leitura)
 Calibrate profile   -> rafael-profile
 Pergunta sobre AGX  -> agx-oracle (regra, como funciona, onde mexer, processo, pessoas)
 Antes de commitar   -> ship-gate

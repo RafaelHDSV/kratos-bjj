@@ -1,0 +1,1231 @@
+{
+  "base": "http://localhost:3703",
+  "geradoEm": "2026-11-23T04:50:52.151Z",
+  "rotas": [
+    {
+      "caminho": "/",
+      "nome": "inicio"
+    },
+    {
+      "caminho": "/login",
+      "nome": "login"
+    },
+    {
+      "caminho": "/admin",
+      "nome": "admin"
+    },
+    {
+      "caminho": "/privacidade",
+      "nome": "privacidade"
+    }
+  ],
+  "capturas": [
+    {
+      "rota": "/",
+      "nome": "inicio",
+      "tema": "escuro",
+      "largura": 1440,
+      "altura": 900,
+      "url": "http://localhost:3703/",
+      "pngs": [
+        "inicio-escuro-1440.png",
+        "inicio-escuro-1440-2.png",
+        "inicio-escuro-1440-3.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 1,
+          "contrasteBaixo": 1,
+          "contrasteIndeterminado": 2,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 1,
+          "alvosPequenos": null,
+          "imagens": 2
+        },
+        "janela": {
+          "largura": 1440,
+          "altura": 900,
+          "alturaDocumento": 6931,
+          "dobrasNaPagina": 8
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "12": 29,
+          "14": 1346,
+          "16": 1180,
+          "18": 31,
+          "20": 240,
+          "24": 28,
+          "30": 78,
+          "36": 163,
+          "72": 10
+        },
+        "textoPequeno": [
+          {
+            "tamanho": 12,
+            "seletor": "div.mx-auto > p",
+            "ocorrencias": 1,
+            "caracteres": 29,
+            "amostras": [
+              {
+                "texto": "0 visitas nos últimos 30 dias",
+                "x": 1158,
+                "y": 6865,
+                "w": 138,
+                "h": 17,
+                "dobra": 8
+              }
+            ]
+          }
+        ],
+        "contrasteBaixo": [
+          {
+            "razao": 4.3,
+            "minimo": 4.5,
+            "texto": "#757575",
+            "fundo": "#0a0a0a",
+            "tamanho": 12,
+            "seletor": "div.mx-auto > p",
+            "ocorrencias": 1,
+            "amostras": [
+              {
+                "texto": "0 visitas nos últimos 30 dias",
+                "x": 1158,
+                "y": 6865,
+                "w": 138,
+                "h": 17,
+                "dobra": 8
+              }
+            ]
+          }
+        ],
+        "contrasteIndeterminado": [
+          {
+            "motivo": "imagem ou gradiente em div.grid > article.rounded-lg",
+            "ocorrencias": 9,
+            "amostras": [
+              {
+                "texto": "01 · Kids",
+                "x": 193,
+                "y": 2679,
+                "w": 302,
+                "h": 20,
+                "dobra": 3
+              },
+              {
+                "texto": "Infantil",
+                "x": 193,
+                "y": 2711,
+                "w": 302,
+                "h": 32,
+                "dobra": 4
+              }
+            ]
+          },
+          {
+            "motivo": "imagem ou gradiente em main > section.border-b",
+            "ocorrencias": 3,
+            "amostras": [
+              {
+                "texto": "Bora pro tatame?",
+                "x": 168,
+                "y": 2257,
+                "w": 576,
+                "h": 40,
+                "dobra": 3
+              },
+              {
+                "texto": "Na turma fundadora o plano tem preço especial enqu",
+                "x": 168,
+                "y": 2309,
+                "w": 576,
+                "h": 48,
+                "dobra": 3
+              }
+            ]
+          }
+        ],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 1440,
+          "larguraDocumento": 1440,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [
+          {
+            "seletor": "div.mt-8 > div.relative",
+            "fundo": "#141414",
+            "atras": "#1a1a1a",
+            "razaoFundo": 1.06,
+            "borda": null,
+            "razaoBorda": null,
+            "area": 520454,
+            "x": 169,
+            "y": 6000,
+            "w": 1102,
+            "h": 472,
+            "dobra": 7
+          }
+        ],
+        "alvosPequenos": null,
+        "imagens": [
+          {
+            "src": "http://localhost:3703/brand/hero-atmosphere.jpg",
+            "alt": "",
+            "natural": "1280x720",
+            "renderizada": "1440x828",
+            "distorcida": false,
+            "ampliada": true,
+            "x": 0,
+            "y": 69,
+            "w": 1440,
+            "h": 828,
+            "dobra": 1
+          },
+          {
+            "src": "http://localhost:3703/gallery/equipe.jpg",
+            "alt": "Equipe Kratos BJJ",
+            "natural": "361x640",
+            "renderizada": "542x678",
+            "distorcida": false,
+            "ampliada": true,
+            "x": 169,
+            "y": 4316,
+            "w": 542,
+            "h": 678,
+            "dobra": 5
+          }
+        ],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "KRATOS BJJ",
+              "tamanho": 72,
+              "peso": 700
+            },
+            {
+              "nivel": 2,
+              "texto": "Grande inauguração · janeiro 2027",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Os fundadores têm condições exclusivas",
+              "tamanho": 36,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Mais que um esporte, um estilo de vida",
+              "tamanho": 36,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Autoconfiança",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Menos estresse",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Condicionamento",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Disciplina e respeito",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Foco e estratégia",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Saúde e bem-estar",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Bora pro tatame?",
+              "tamanho": 36,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Do primeiro dia à evolução contínua",
+              "tamanho": 36,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Infantil",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Adulto",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Defesa pessoal",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Horários",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Segunda",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Quarta",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Sexta",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Sábado",
+              "tamanho": 20,
+              "peso": 400
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/login",
+      "nome": "login",
+      "tema": "escuro",
+      "largura": 1440,
+      "altura": 900,
+      "url": "http://localhost:3703/login",
+      "pngs": [
+        "login-escuro-1440.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 0,
+          "contrasteBaixo": 0,
+          "contrasteIndeterminado": 0,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 0,
+          "alvosPequenos": null,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 1440,
+          "altura": 900,
+          "alturaDocumento": 900,
+          "dobrasNaPagina": 1
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "14": 36,
+          "24": 14
+        },
+        "textoPequeno": [],
+        "contrasteBaixo": [],
+        "contrasteIndeterminado": [],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 1440,
+          "larguraDocumento": 1440,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [],
+        "alvosPequenos": null,
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "Kratos BJJ CMS",
+              "tamanho": 24,
+              "peso": 600
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/admin",
+      "nome": "admin",
+      "tema": "escuro",
+      "largura": 1440,
+      "altura": 900,
+      "url": "http://localhost:3703/admin",
+      "pngs": [
+        "admin-escuro-1440.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 0,
+          "contrasteBaixo": 0,
+          "contrasteIndeterminado": 0,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 0,
+          "alvosPequenos": null,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 1440,
+          "altura": 900,
+          "alturaDocumento": 900,
+          "dobrasNaPagina": 1
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "14": 36,
+          "24": 14
+        },
+        "textoPequeno": [],
+        "contrasteBaixo": [],
+        "contrasteIndeterminado": [],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 1440,
+          "larguraDocumento": 1440,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [],
+        "alvosPequenos": null,
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "Kratos BJJ CMS",
+              "tamanho": 24,
+              "peso": 600
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/privacidade",
+      "nome": "privacidade",
+      "tema": "escuro",
+      "largura": 1440,
+      "altura": 900,
+      "url": "http://localhost:3703/privacidade",
+      "pngs": [
+        "privacidade-escuro-1440.png",
+        "privacidade-escuro-1440-2.png",
+        "privacidade-escuro-1440-3.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 1,
+          "contrasteBaixo": 0,
+          "contrasteIndeterminado": 0,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 0,
+          "alvosPequenos": null,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 1440,
+          "altura": 900,
+          "alturaDocumento": 3614,
+          "dobrasNaPagina": 5
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "14": 10,
+          "16": 4806,
+          "13.6": 17,
+          "15.2": 50,
+          "19.2": 290,
+          "38.4": 23
+        },
+        "textoPequeno": [
+          {
+            "tamanho": 13.6,
+            "seletor": "nav.vi-footer__nav > a.vi-link",
+            "ocorrencias": 2,
+            "caracteres": 17,
+            "amostras": [
+              {
+                "texto": "Privacidade",
+                "x": 633,
+                "y": 3530,
+                "w": 91,
+                "h": 44,
+                "dobra": 4
+              },
+              {
+                "texto": "Termos",
+                "x": 740,
+                "y": 3530,
+                "w": 66,
+                "h": 44,
+                "dobra": 4
+              }
+            ]
+          }
+        ],
+        "contrasteBaixo": [],
+        "contrasteIndeterminado": [],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 1440,
+          "larguraDocumento": 1440,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [],
+        "alvosPequenos": null,
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "Política de privacidade",
+              "tamanho": 38.4,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "1. Quem cuida dos seus dados",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "2. Dados que coletamos",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "3. Para que usamos e com qual base legal",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "4. Com quem compartilhamos",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "5. Transferência internacional",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "6. Armazenamento no navegador e cookies",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "7. Seus direitos",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "8. Crianças e adolescentes",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "9. Segurança",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "10. Alterações nesta política",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "11. Como falar conosco",
+              "tamanho": 19.2,
+              "peso": 400
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/",
+      "nome": "inicio",
+      "tema": "escuro",
+      "largura": 390,
+      "altura": 844,
+      "url": "http://localhost:3703/",
+      "pngs": [
+        "inicio-escuro-390.png",
+        "inicio-escuro-390-2.png",
+        "inicio-escuro-390-3.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 1,
+          "contrasteBaixo": 1,
+          "contrasteIndeterminado": 2,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 1,
+          "alvosPequenos": 1,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 390,
+          "altura": 844,
+          "alturaDocumento": 9026,
+          "dobrasNaPagina": 11
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "12": 29,
+          "14": 1296,
+          "16": 1188,
+          "18": 150,
+          "20": 121,
+          "24": 61,
+          "30": 208,
+          "48": 10
+        },
+        "textoPequeno": [
+          {
+            "tamanho": 12,
+            "seletor": "div.mx-auto > p",
+            "ocorrencias": 1,
+            "caracteres": 29,
+            "amostras": [
+              {
+                "texto": "0 visitas nos últimos 30 dias",
+                "x": 24,
+                "y": 8897,
+                "w": 342,
+                "h": 17,
+                "dobra": 11
+              }
+            ]
+          }
+        ],
+        "contrasteBaixo": [
+          {
+            "razao": 4.3,
+            "minimo": 4.5,
+            "texto": "#757575",
+            "fundo": "#0a0a0a",
+            "tamanho": 12,
+            "seletor": "div.mx-auto > p",
+            "ocorrencias": 1,
+            "amostras": [
+              {
+                "texto": "0 visitas nos últimos 30 dias",
+                "x": 24,
+                "y": 8897,
+                "w": 342,
+                "h": 17,
+                "dobra": 11
+              }
+            ]
+          }
+        ],
+        "contrasteIndeterminado": [
+          {
+            "motivo": "imagem ou gradiente em div.grid > article.rounded-lg",
+            "ocorrencias": 9,
+            "amostras": [
+              {
+                "texto": "01 · Kids",
+                "x": 49,
+                "y": 3847,
+                "w": 292,
+                "h": 20,
+                "dobra": 5
+              },
+              {
+                "texto": "Infantil",
+                "x": 49,
+                "y": 3879,
+                "w": 292,
+                "h": 32,
+                "dobra": 5
+              }
+            ]
+          },
+          {
+            "motivo": "imagem ou gradiente em main > section.border-b",
+            "ocorrencias": 3,
+            "amostras": [
+              {
+                "texto": "Bora pro tatame?",
+                "x": 24,
+                "y": 3241,
+                "w": 342,
+                "h": 36,
+                "dobra": 4
+              },
+              {
+                "texto": "Na turma fundadora o plano tem preço especial enqu",
+                "x": 24,
+                "y": 3289,
+                "w": 342,
+                "h": 72,
+                "dobra": 4
+              }
+            ]
+          }
+        ],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 390,
+          "larguraDocumento": 390,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [
+          {
+            "seletor": "div.mt-8 > div.relative",
+            "fundo": "#141414",
+            "atras": "#1a1a1a",
+            "razaoFundo": 1.06,
+            "borda": null,
+            "razaoBorda": null,
+            "area": 72250,
+            "x": 25,
+            "y": 7914,
+            "w": 340,
+            "h": 213,
+            "dobra": 10
+          }
+        ],
+        "alvosPequenos": [
+          {
+            "seletor": "li > a.hover:text-gold",
+            "ocorrencias": 11,
+            "menor": {
+              "w": 31,
+              "h": 20
+            },
+            "amostras": [
+              {
+                "texto": "Fundadores",
+                "x": 24,
+                "y": 8436,
+                "w": 70,
+                "h": 20,
+                "dobra": 10
+              },
+              {
+                "texto": "Benefícios",
+                "x": 24,
+                "y": 8464,
+                "w": 61,
+                "h": 20,
+                "dobra": 11
+              },
+              {
+                "texto": "Modalidades",
+                "x": 24,
+                "y": 8492,
+                "w": 75,
+                "h": 20,
+                "dobra": 11
+              }
+            ]
+          }
+        ],
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "KRATOS BJJ",
+              "tamanho": 48,
+              "peso": 700
+            },
+            {
+              "nivel": 2,
+              "texto": "Grande inauguração · janeiro 2027",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Os fundadores têm condições exclusivas",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Mais que um esporte, um estilo de vida",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Autoconfiança",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Menos estresse",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Condicionamento",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Disciplina e respeito",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Foco e estratégia",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Saúde e bem-estar",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Bora pro tatame?",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Do primeiro dia à evolução contínua",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Infantil",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Adulto",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Defesa pessoal",
+              "tamanho": 24,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "Horários",
+              "tamanho": 30,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Segunda",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Quarta",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Sexta",
+              "tamanho": 20,
+              "peso": 400
+            },
+            {
+              "nivel": 3,
+              "texto": "Sábado",
+              "tamanho": 20,
+              "peso": 400
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/login",
+      "nome": "login",
+      "tema": "escuro",
+      "largura": 390,
+      "altura": 844,
+      "url": "http://localhost:3703/login",
+      "pngs": [
+        "login-escuro-390.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 0,
+          "contrasteBaixo": 0,
+          "contrasteIndeterminado": 0,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 0,
+          "alvosPequenos": 0,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 390,
+          "altura": 844,
+          "alturaDocumento": 844,
+          "dobrasNaPagina": 1
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "14": 36,
+          "24": 14
+        },
+        "textoPequeno": [],
+        "contrasteBaixo": [],
+        "contrasteIndeterminado": [],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 390,
+          "larguraDocumento": 390,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [],
+        "alvosPequenos": [],
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "Kratos BJJ CMS",
+              "tamanho": 24,
+              "peso": 600
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/admin",
+      "nome": "admin",
+      "tema": "escuro",
+      "largura": 390,
+      "altura": 844,
+      "url": "http://localhost:3703/admin",
+      "pngs": [
+        "admin-escuro-390.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 0,
+          "contrasteBaixo": 0,
+          "contrasteIndeterminado": 0,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 0,
+          "alvosPequenos": 0,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 390,
+          "altura": 844,
+          "alturaDocumento": 844,
+          "dobrasNaPagina": 1
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "14": 36,
+          "24": 14
+        },
+        "textoPequeno": [],
+        "contrasteBaixo": [],
+        "contrasteIndeterminado": [],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 390,
+          "larguraDocumento": 390,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [],
+        "alvosPequenos": [],
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "Kratos BJJ CMS",
+              "tamanho": 24,
+              "peso": 600
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    },
+    {
+      "rota": "/privacidade",
+      "nome": "privacidade",
+      "tema": "escuro",
+      "largura": 390,
+      "altura": 844,
+      "url": "http://localhost:3703/privacidade",
+      "pngs": [
+        "privacidade-escuro-390.png",
+        "privacidade-escuro-390-2.png",
+        "privacidade-escuro-390-3.png"
+      ],
+      "medidas": {
+        "totais": {
+          "textoPequeno": 1,
+          "contrasteBaixo": 0,
+          "contrasteIndeterminado": 0,
+          "controlesDesalinhados": 0,
+          "rolagemInterna": 0,
+          "superficiesFracas": 0,
+          "alvosPequenos": 0,
+          "imagens": 0
+        },
+        "janela": {
+          "largura": 390,
+          "altura": 844,
+          "alturaDocumento": 5054,
+          "dobrasNaPagina": 6
+        },
+        "temaRenderizado": {
+          "atributo": null,
+          "fundoDaPagina": "#0a0a0a",
+          "escuro": true
+        },
+        "tamanhosDeFonte": {
+          "14": 10,
+          "16": 4806,
+          "13.6": 17,
+          "15.2": 50,
+          "19.2": 290,
+          "28.8": 23
+        },
+        "textoPequeno": [
+          {
+            "tamanho": 13.6,
+            "seletor": "nav.vi-footer__nav > a.vi-link",
+            "ocorrencias": 2,
+            "caracteres": 17,
+            "amostras": [
+              {
+                "texto": "Privacidade",
+                "x": 108,
+                "y": 4970,
+                "w": 91,
+                "h": 44,
+                "dobra": 6
+              },
+              {
+                "texto": "Termos",
+                "x": 215,
+                "y": 4970,
+                "w": 66,
+                "h": 44,
+                "dobra": 6
+              }
+            ]
+          }
+        ],
+        "contrasteBaixo": [],
+        "contrasteIndeterminado": [],
+        "controlesDesalinhados": [],
+        "overflowHorizontal": {
+          "larguraJanela": 390,
+          "larguraDocumento": 390,
+          "excesso": 0,
+          "culpados": []
+        },
+        "rolagemInterna": [],
+        "superficiesFracas": [],
+        "alvosPequenos": [],
+        "imagens": [],
+        "titulos": {
+          "lista": [
+            {
+              "nivel": 1,
+              "texto": "Política de privacidade",
+              "tamanho": 28.8,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "1. Quem cuida dos seus dados",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "2. Dados que coletamos",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "3. Para que usamos e com qual base legal",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "4. Com quem compartilhamos",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "5. Transferência internacional",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "6. Armazenamento no navegador e cookies",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "7. Seus direitos",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "8. Crianças e adolescentes",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "9. Segurança",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "10. Alterações nesta política",
+              "tamanho": 19.2,
+              "peso": 400
+            },
+            {
+              "nivel": 2,
+              "texto": "11. Como falar conosco",
+              "tamanho": 19.2,
+              "peso": 400
+            }
+          ],
+          "quantidadeH1": 1,
+          "saltos": []
+        }
+      }
+    }
+  ]
+}

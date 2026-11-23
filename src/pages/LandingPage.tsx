@@ -1,5 +1,4 @@
-﻿import { VisitCountFooter } from '@vieira/analytics/react'
-import { Seo } from '@vieira/institucional'
+﻿import { Seo } from '@vieira/institucional'
 import { ChevronDown, MapPin, Menu, X } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -169,13 +168,16 @@ export function LandingPage() {
           <img
             src="/brand/hero-atmosphere.jpg"
             alt=""
+            width={1920}
+            height={1080}
+            decoding="async"
             className="absolute inset-0 size-full object-cover opacity-45"
           />
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.45)_0%,rgba(10,10,10,0.88)_65%,#0a0a0a_100%),radial-gradient(ellipse_at_top,rgba(201,162,39,0.18),transparent_55%)]"
           />
-          <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end gap-6 px-6 pb-20 pt-28 sm:gap-8">
+          <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end gap-6 px-6 pt-28 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:gap-8 sm:pb-20">
             <BrandMark className="kb-fade-up size-24 rounded-full object-cover ring-2 ring-gold/60 sm:size-32" />
             <p className="kb-fade-up text-sm font-semibold tracking-[0.22em] text-gold uppercase">
               {SITE.openingEyebrow}
@@ -219,11 +221,8 @@ export function LandingPage() {
                   {SITE.openingBody}
                 </p>
               </div>
-              <Button asChild size="lg" className="rounded-full">
-                <a href={whatsapp} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon className="size-5" />
-                  Lista VIP
-                </a>
+              <Button asChild size="lg" variant="outline" className="rounded-full">
+                <a href="#fundadores">{SITE.openingLinkLabel}</a>
               </Button>
             </div>
           </section>
@@ -236,7 +235,8 @@ export function LandingPage() {
             <p className="max-w-2xl text-muted-foreground">{SITE.vipBody}</p>
             <Button asChild className="mt-8 rounded-full">
               <a href={whatsapp} target="_blank" rel="noreferrer">
-                {SITE.midCtaLabel}
+                <WhatsAppIcon className="size-5" />
+                {SITE.vipCtaLabel}
               </a>
             </Button>
           </section>
@@ -271,31 +271,6 @@ export function LandingPage() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </section>
-
-          <section className="border-b border-gold/20 bg-[linear-gradient(120deg,rgba(201,162,39,0.12),transparent_55%)]">
-            <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
-              <div>
-                <h2 className="font-[family-name:var(--font-display)] text-3xl text-gold sm:text-4xl">
-                  {SITE.midCtaTitle}
-                </h2>
-                <p className="mt-3 max-w-xl text-muted-foreground">
-                  {SITE.midCtaBody}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg" className="rounded-full">
-                  <a href={whatsapp} target="_blank" rel="noreferrer">
-                    {SITE.midCtaLabel}
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="rounded-full">
-                  <a href={whatsapp} target="_blank" rel="noreferrer">
-                    WhatsApp
-                  </a>
-                </Button>
-              </div>
             </div>
           </section>
 
@@ -375,11 +350,13 @@ export function LandingPage() {
             <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
               {SITE.galleryTitle}
             </h2>
-            <div className="grid items-stretch gap-8 md:grid-cols-[0.95fr_1.05fr]">
+            <div className="grid items-stretch gap-8 md:grid-cols-[minmax(0,480px)_1fr] md:justify-items-start">
               <img
                 src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
                 alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
-                className="aspect-[4/5] w-full rounded-lg object-cover ring-1 ring-gold/30"
+                width={480}
+                height={640}
+                className="aspect-[4/5] w-full max-w-[480px] rounded-lg object-cover ring-1 ring-gold/30"
               />
               <div className="flex flex-col justify-center">
                 <p className="text-sm tracking-[0.25em] text-gold uppercase">
@@ -402,17 +379,20 @@ export function LandingPage() {
               </div>
             </div>
             {teamPhotos.length ? (
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="mt-10 grid justify-items-center gap-4 sm:grid-cols-2 sm:justify-items-start">
                 {teamPhotos.map((item) => (
                   <figure
                     key={item.id}
-                    className="overflow-hidden rounded-lg border border-border bg-card"
+                    className="w-full max-w-[360px] overflow-hidden rounded-lg border border-border bg-card"
                   >
                     <img
                       src={item.url}
                       alt={item.alt}
+                      width={360}
+                      height={640}
                       className="aspect-[4/5] w-full object-cover"
                       loading="lazy"
+                      decoding="async"
                     />
                     <figcaption className="px-4 py-3 text-sm text-muted-foreground">
                       {item.alt}
@@ -482,7 +462,7 @@ export function LandingPage() {
                   </a>
                 </Button>
               </div>
-              <div className="relative aspect-[16/10] w-full bg-muted sm:aspect-[21/9]">
+              <div className="relative aspect-[16/10] w-full border-t border-border bg-background sm:aspect-[21/9]">
                 <iframe
                   title="Mapa — Kratos BJJ"
                   src={MAPS_EMBED}
@@ -517,10 +497,13 @@ export function LandingPage() {
               <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
                 Navegação
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+              <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
                 {NAV_LINKS.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className="hover:text-gold">
+                    <a
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center hover:text-gold"
+                    >
                       {item.label}
                     </a>
                   </li>
@@ -531,13 +514,13 @@ export function LandingPage() {
               <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
                 Contato
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+              <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
                 <li>
                   <a
                     href={whatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     WhatsApp
                   </a>
@@ -547,32 +530,40 @@ export function LandingPage() {
                     href={instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     Instagram
                   </a>
                 </li>
                 <li>
-                  <a href="#local" className="hover:text-gold">
+                  <a
+                    href="#local"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
+                  >
                     Localização
                   </a>
                 </li>
                 <li>
-                  <Link to="/privacidade" className="hover:text-gold">
+                  <Link
+                    to="/privacidade"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
+                  >
                     Privacidade
                   </Link>
                 </li>
                 <li>
-                  <Link to="/termos" className="hover:text-gold">
+                  <Link
+                    to="/termos"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
+                  >
                     Termos
                   </Link>
                 </li>
               </ul>
             </div>
           </div>
-          <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto mt-10 flex max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} Kratos BJJ</p>
-            <VisitCountFooter projectKey="kratos-bjj" />
           </div>
         </footer>
 

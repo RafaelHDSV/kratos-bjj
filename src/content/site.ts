@@ -6,20 +6,18 @@ export const SITE = {
   openingEyebrow: 'Abertura em janeiro de 2027 — Votorantim · SP',
   openingTitle: 'Grande inauguração · janeiro 2027',
   openingBody:
-    'A academia abre as portas com turmas infantil e adulto. Garanta sua vaga de aluno fundador pelo WhatsApp.',
+    'Turmas infantil e adulto sob a liderança do Professor Rodrigo. A lista de alunos fundadores abre antes das portas.',
+  openingLinkLabel: 'Ver condições de fundador',
   heroTitle: 'Kratos BJJ',
   heroLead:
     'Jiu-jitsu em Votorantim sob a liderança do Professor Rodrigo. Disciplina, confiança e evolução — no tatame e fora dele.',
-  heroCtaLabel: 'Garanta sua vaga',
+  heroCtaLabel: 'Entrar na comunidade',
   heroSecondaryLabel: 'Instagram',
   vipEyebrow: 'Aluno fundador',
   vipTitle: 'Os fundadores têm condições exclusivas',
   vipBody:
-    'Aluno fundador: a partir de R$ 99,00 por mês no plano semestral. Garanta sua vaga na lista VIP pelo WhatsApp — sem depender só do Instagram.',
-  midCtaTitle: 'Bora pro tatame?',
-  midCtaBody:
-    'Na turma fundadora o plano tem preço especial enquanto houver vagas. Fale conosco no WhatsApp.',
-  midCtaLabel: 'Quero ser fundador',
+    'A partir de R$ 99,00 por mês no plano semestral, enquanto houver vaga na turma fundadora. Sem depender só do Instagram.',
+  vipCtaLabel: 'Quero ser fundador',
   benefitsTitle: 'Mais que um esporte, um estilo de vida',
   benefitsIntro:
     'No tatame da Kratos BJJ o jiu-jitsu vira hábito: disciplina, respeito e evolução constante — para quem começa do zero e para quem já treina.',
@@ -87,7 +85,7 @@ export const SITE = {
   coachRole: 'Professor e líder',
   coachTitle: 'Professor Rodrigo',
   coachBody:
-    'A Kratos BJJ nasce sob a liderança do Professor Rodrigo. Acompanhe a equipe no Instagram e entre na comunidade WhatsApp para horários, VIP e novidades da inauguração.',
+    'A Kratos BJJ nasce sob a liderança do Professor Rodrigo. Novidades do tatame e da equipe no Instagram oficial.',
   coachTags: ['Faixa-preta', 'Votorantim', 'Fundador'],
   locationEyebrow: '( 05 ) Localização',
   locationTitle: 'Treinar perto de casa',
@@ -104,15 +102,15 @@ export const SITE = {
     },
     {
       q: 'A partir de que idade no infantil?',
-      a: 'Turmas infantis e adultas — confirme a faixa etária atual pelo WhatsApp, pois a grade ainda está em ajuste até a inauguração.'
+      a: 'Há turma infantil e adulta. A faixa etária exata ainda pode ajustar até a inauguração — confira na grade ou na comunidade.'
     },
     {
       q: 'Preciso ter kimono no primeiro dia?',
-      a: 'Pergunte na comunidade WhatsApp. Em muitas academias há um período de adaptação antes do kimono oficial.'
+      a: 'Em geral há um período de adaptação antes do kimono oficial. Confirme com a equipe na primeira conversa.'
     },
     {
       q: 'Como entro na lista VIP / aluno fundador?',
-      a: 'Pelo WhatsApp da comunidade. O plano fundador (a partir de R$ 99/mês no semestral) é comunicado por lá.'
+      a: 'Pelo botão de fundador nesta página ou pela comunidade WhatsApp. O valor (a partir de R$ 99/mês no semestral) é confirmado por lá.'
     }
   ],
   galleryTitle: 'Equipe e tatame',

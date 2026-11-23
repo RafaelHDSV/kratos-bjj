@@ -1,6 +1,6 @@
 # Catálogo de skills
 
-> **Para que serve:** explicar, para uma pessoa, o que cada uma das 22 skills do hub faz, quando pedir,
+> **Para que serve:** explicar, para uma pessoa, o que cada uma das 23 skills do hub faz, quando pedir,
 > o que ela entrega e o que ela se recusa a fazer.
 > **Fonte da verdade:** `.ai/skills/<nome>/SKILL.md`. Se este catálogo e a skill discordarem, a skill vence.
 > **Relacionados:** `CLAUDE.md` Parte 4 (índice de roteamento para a IA), `ATTRIBUTION.md` (origem das
@@ -41,8 +41,9 @@
 | Criar logo, favicon, marca gráfica | [`logo`](#logo) |
 | Polir UI local sem cara de IA | [`frontend-design`](#frontend-design) |
 | Auditar a interface antes de publicar | [`ui-audit`](#ui-audit) |
+| Validar a implementação contra a especificação, em contexto fresco | [`spec-verify`](#spec-verify) |
 | Escrever ou repaginar um README (pt-BR + inglês, com telas) | [`readme`](#readme) |
-| Post para o LinkedIn | [`linkedin-posts`](#linkedin-posts) |
+| Post para o LinkedIn (brief ou fila Publicação) | [`linkedin-posts`](#linkedin-posts) |
 | Priorizar ou calibrar escopo pelo meu perfil | [`rafael-profile`](#rafael-profile) |
 
 ---
@@ -319,6 +320,31 @@ por severidade, cada um com a tela que o prova e a causa no código. As telas fi
 **Vizinhas.** Para corrigir o que ela achou, [`frontend-design`](#frontend-design); para virar card,
 [`spec-cards`](#spec-cards).
 
+### `spec-verify`
+
+**Para quê.** Depois que o código "parece pronto", verificar a implementação contra a especificação com
+olhar fresco: um subagent que **não** recebe o histórico do chat de implementação relê a spec e cruza
+cada critério de aceite com o repositório — código, build, testes e rotas de UI — como um dev fazendo QA
+exploratório.
+
+**Quando pedir.** "spec-verify", "/spec-verify", "validar implementação contra a spec", "rodar
+spec-verify no repo X", "confere se o card foi entregue".
+
+**O que faz.** Resolve a spec canônica (`.issues/` aprovado → `.specs/` → corpo da issue GitHub que você
+indicar), monta um brief mínimo (só paths, URLs e rotas) e lança um `Task` em contexto fresco. O subagent
+roda os checks reais do repositório para claims de build/teste e usa o browser nas rotas da spec.
+
+**O que entrega.** Um relatório novo por execução em `.reviews/<data>-<repo>-spec-verify.md`, com tabela
+critério × status (`atendido | parcial | não verificado | não atendido`) × evidência, achados por
+severidade e um veredito preliminar (`passou | passou com ressalvas | falhou`).
+
+**Travas.** Só leitura, no produto e no GitHub: não corrige, não commita, não comenta. Sem evidência, o
+critério é `não verificado` — nunca presunção. O veredito é análise para você; **não** libera commit
+(isso é `git-github`, § 1.3) e **não** é o gate de qualidade (isso é [`ship-gate`](#ship-gate)).
+
+**Vizinhas.** Para o gate antes de um commit que você pediu, [`ship-gate`](#ship-gate); para a auditoria
+visual profunda, [`ui-audit`](#ui-audit); para revisar um PR remoto, [`pr-review`](#pr-review).
+
 ---
 
 ## Comunicação e perfil
@@ -350,9 +376,16 @@ e só cita número contado no dia. Não faz commit.
 
 ### `linkedin-posts`
 
-**Para quê.** Posts de LinkedIn: anúncio de curso ou certificado, marco profissional.
+**Para quê.** Posts de LinkedIn: curso/certificado, launch, marco — ou modo **`inbox`** que varre a
+coluna **Publicação** do Project Vieira (#8) e gera o máximo de drafts viáveis.
 
-**O que entrega.** O post em pt-BR, com um bloco "Texto para copiar" no chat.
+**Quando pedir.** "post pro LinkedIn", "linkedin-posts", `/linkedin-posts inbox`, "fila Publicação".
+
+**O que entrega.** Arquivos em `.linkedin-posts/<data>-<NN>-<slug>.md` (seção `## Texto para
+copiar`). No brief, o bloco também vai no chat; no inbox, o chat traz só o mapa arquivo ↔ card(s).
+
+**Travas.** Inbox é **só leitura** no GitHub: não edita issue, não comenta, não move Status
+(diferente do [`spec-cards`](#spec-cards) inbox). Draft local ≠ post publicado.
 
 ### `rafael-profile`
 

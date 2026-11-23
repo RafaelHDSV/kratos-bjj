@@ -90,11 +90,16 @@
     font-size: 0.875rem !important;
   }
 
-  .vi-footer__visits,
-  .vi-footer__visits p,
-  .va-visit-count {
-    color: var(--muted-foreground) !important;
-    font-size: 0.875rem !important;
+  /* TOC legal: accent sem sublinhado permanente (só hover) */
+  .vi-legal__toc .vi-link {
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .vi-legal__toc .vi-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 
   h1,

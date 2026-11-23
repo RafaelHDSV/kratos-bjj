@@ -41,9 +41,14 @@ issues
 *.issues/*
 
 # AI Tools
-cursor
+.ai
+.ai/*
+
+.claude
+.claude/*
+
 .cursor
-.cursor/
 .cursor/*
-*.cursor
-*.cursor/*
+
+.opencode
+.opencode/*

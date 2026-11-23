@@ -2,7 +2,10 @@
 name: linkedin-posts
 description: >-
   Use when the user asks for a LinkedIn post, copy-paste LinkedIn text,
-  course/certificate announcement, or professional milestone post (pt-BR output).
+  course/certificate announcement, professional milestone post, or
+  `/linkedin-posts inbox` / "fila Publicação" to draft posts from Project Vieira
+  Status Publicação into .linkedin-posts/. pt-BR output. Inbox is read-only on
+  GitHub (no issue edit, no Status move).
 ---
 
 # LinkedIn posts — Rafael Vieira
@@ -11,15 +14,29 @@ Complements rule [writing-style-rafael](../../rules/writing-style-rafael.md) and
 
 Public profile: [linkedin.com/in/rafael-vieira1720](https://www.linkedin.com/in/rafael-vieira1720/)
 
-## Trigger
+## Modes
 
-Run when the user asks for LinkedIn text, course/certificate post, project launch, or professional milestone post.
+| Mode | When | Deliverable |
+|------|------|-------------|
+| **brief** (default) | Course, certificate, launch, milestone — user gives the brief | One or more files in `.linkedin-posts/` + **Texto para copiar** in chat |
+| **inbox** | `/linkedin-posts inbox`, `linkedin-posts inbox`, "fila Publicação" | Drafts from Project #8 Status **Publicação** → `.linkedin-posts/`; chat = **map only** |
+
+Procedure for inbox: [references/inbox.md](references/inbox.md). Artifact shape: [references/artifact-format.md](references/artifact-format.md).
+
+## Locks
+
+| Rule | Why |
+|---|---|
+| **Artifacts live in `.linkedin-posts/`**, never `linkedin-post-*.md` at the workspace root | Keeps the root clean; mirrors `.specs/` / `.reviews/` |
+| **Inbox = read-only on GitHub.** No issue edit, comment, Status move, assignee, or close | Draft ≠ published on LinkedIn; Status stays **Publicação** until the human moves it |
+| **Inbox chat never pastes the full post body** — only the path ↔ card(s) map | Bodies stay in the files |
+| Never invent facts absent from the card, brief, or docs | LinkedIn is public; wrong claims stick |
 
 ## Output locale
 
-**Post body and "Texto para copiar" section: pt-BR** (natural São Paulo / general BR). File metadata headings may use pt-BR labels below.
+**Post body and "Texto para copiar" section: pt-BR** (natural São Paulo / general BR).
 
-## Minimum input
+## Brief mode — minimum input
 
 Collect (ask if missing):
 
@@ -32,30 +49,16 @@ Collect (ask if missing):
 
 Optional: fetch Udemy course page for faithful content bullets.
 
-## Required output
+## Required output (both modes)
 
-Create or update a Markdown file at **workspace root**:
+Create under **workspace** `.linkedin-posts/`:
 
-`linkedin-post-{slug}.md`
+`.linkedin-posts/<YYYY-MM-DD>-<NN>-<slug>.md`
 
-File structure:
+Follow [references/artifact-format.md](references/artifact-format.md). Update `.linkedin-posts/README.md` when adding files.
 
-```markdown
-# Post LinkedIn — {título curto}
-
-Anexe o certificado ou imagem ao publicar (se aplicável).
-
-Certificado: {url ou N/A}
-Curso/Projeto: {url}
-
----
-
-## Texto para copiar
-
-{corpo pronto para colar no LinkedIn — sem markdown de negrito}
-```
-
-Also deliver the **Texto para copiar** block in chat.
+- **brief:** also paste the **Texto para copiar** block in chat.
+- **inbox:** chat = map table only (see inbox.md).
 
 ## LinkedIn format rules
 
@@ -159,7 +162,16 @@ Pick a coherent subset; include `#Udemy` for Udemy courses.
 
 - [ ] Text without `**bold**`
 - [ ] Emoji per block, list with `→`
-- [ ] Valid links (certificate, course, repo)
+- [ ] Valid links (certificate, course, repo) when claimed
 - [ ] Different from last same-type post if user noted repetition
-- [ ] File `linkedin-post-{slug}.md` at workspace root
+- [ ] File under `.linkedin-posts/` (not workspace root)
 - [ ] "Texto para copiar" section ready to paste
+- [ ] **inbox:** README updated; chat is map-only; no GitHub write
+
+## Related skills
+
+| For | Use |
+|---|---|
+| Spec cards from Project Vieira **Ideia** (writes issue + moves Status) | [`spec-cards`](../spec-cards/SKILL.md) inbox — different column and different locks |
+| Voice / prioritization calibration | [`rafael-profile`](../rafael-profile/SKILL.md) |
+| Writing style accents and tone | rule `writing-style-rafael` |

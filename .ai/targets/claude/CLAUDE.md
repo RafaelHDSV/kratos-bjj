@@ -264,7 +264,7 @@ file — so it stays always-active, and is deliberately short for that reason:
 > capability gets a generic name (`ship-gate`, `commit`), and a qualifier only appears when the
 > skill really is bound to that context (`agx-oracle`, `feat-map-consult`).
 
-> The 22 skills live **once** in `.ai/`. `vieira ai build` generates `.claude/skills/`, `.cursor/skills/` and `.opencode/skills/`, applying the platform differences declared in `.ai/ai-hub.json` (`WebFetch` → `web_fetch`, paths, `md-to-wiki` → `wikis`). **When changing a skill, change only `.ai/`** — never both sides by hand.
+> The 23 skills live **once** in `.ai/`. `vieira ai build` generates `.claude/skills/`, `.cursor/skills/` and `.opencode/skills/`, applying the platform differences declared in `.ai/ai-hub.json` (`WebFetch` → `web_fetch`, paths, `md-to-wiki` → `wikis`). **When changing a skill, change only `.ai/`** — never both sides by hand.
 
 | Flow | Skill |
 |-------|-------|
@@ -285,10 +285,11 @@ file — so it stays always-active, and is deliberately short for that reason:
 | Logo / mark / favicon / SVG marks | `logo` |
 | Local UI / Tailwind / shadcn / `docs/DESIGN.md` | `frontend-design` |
 | Strict UI/UX audit before shipping → `.reviews/…-ui-audit.md` | `ui-audit` (browser light/dark × desktop/phone, measured + seen; read-only) |
+| Verify an implementation against its spec in a fresh context → `.reviews/…-spec-verify.md` | `spec-verify` (subagent with no implementation history; criterion × status × evidence; read-only; verdict is not commit permission) |
 | Wiki / publishing specs / MkDocs / Mermaid | `md-to-wiki` (in Cursor and opencode the folder ships as `skills/wikis/`) |
 | Commit | `commit` (+ § 1.3; runs `ship-gate` first) |
 | README in the house pattern (pt-BR + English mirror, screens captured, numbers checked) | `readme` |
-| LinkedIn post | `linkedin-posts` |
+| LinkedIn post (brief or Project Vieira Publicação inbox → `.linkedin-posts/`, GitHub read-only) | `linkedin-posts` |
 | Prioritization / profile calibration | `rafael-profile` (→ `rafael-vieira-profile.md` at the AI folder root) |
 
 > **`cavecrew` works in Claude Code and in Cursor.** The three subagents sit in `.claude/agents/` (`cavecrew-investigator`, `cavecrew-builder`, `cavecrew-reviewer`) — a single set of files: Cursor has scanned `.claude/agents/` natively since v2.4. Do not duplicate them into `.cursor/agents/`.

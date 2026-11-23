@@ -36,17 +36,30 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 ## Layout (ritmo Renzo-like)
 
 1. Nav sticky + menu mobile (sem CTA WhatsApp na barra)
-2. Hero full-bleed + eyebrow de abertura + CTAs pill
-3. Faixa “Abertura / inauguração”
-4. Fundadores → Benefícios numerados → banda “Bora pro tatame?”
-5. Modalidades → Grade por dia → Equipe (foto + tags) → FAQ → Local
-6. Footer em colunas; sticky WhatsApp no mobile + FAB desktop (ícone oficial do WhatsApp)
+2. Hero full-bleed + CTA WhatsApp + Instagram
+3. Faixa “Abertura” (info + âncora para `#fundadores`, sem Zap)
+4. Fundadores (preço + **único** CTA WhatsApp no meio da página)
+5. Benefícios → Modalidades → Grade → Equipe → FAQ → Local
+6. Footer; sticky WhatsApp no mobile + FAB desktop
+
+**CTA WhatsApp:** só hero, seção Fundadores, sticky mobile e FAB. Sem banda mid com o mesmo link duplicado.
+
+### Mobile / sticky
+
+- Hero: padding inferior ≥ sticky (~5.5 rem + safe-area) para CTAs não colarem na barra.
+- Footer: `pb-28` no mobile; links com `min-h-11` (alvo ≥ 44 px).
+- Mapa: wrapper do iframe com `border-t` + `bg-background` (não `bg-muted` colado no card).
+
+### Analytics
+
+- Tracking: `<VieiraAnalytics />` em `main.tsx` (sem rótulo de visitas na LP).
+- Páginas legais: TOC (`.vi-legal__toc .vi-link`) sem underline permanente; underline só no hover.
 
 ## Assets
 
 - `public/brand/logo.jpg` — capacete em perfil (única marca; nav, hero, footer, favicon, OG, PWA)
-- `public/brand/hero-atmosphere.jpg`
-- `public/gallery/professor-rodrigo.jpg`, `equipe.jpg` (CMS)
+- `public/brand/hero-atmosphere.jpg` — 1920×1080 (full-bleed desktop)
+- `public/gallery/professor-rodrigo.jpg` (≤ 480 px de largura no layout), `equipe.jpg` (≤ 360 px) — trocar por ≥ 1200 px quando o professor enviar mídia oficial
 
 ## Code map
 
