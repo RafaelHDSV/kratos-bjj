@@ -25,7 +25,10 @@
 }
 
 :root {
+  color-scheme: dark;
   --radius: 0.5rem;
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
   --background: #0a0a0a;
   --foreground: #f5f5f5;
   --card: #1a1a1a;
@@ -45,11 +48,15 @@
   --gold: #e8c547;
   --gold-foreground: #0a0a0a;
 
+  /* @vieira/institucional — fixo na marca escura (ignora prefers-color-scheme do SO) */
   --vi-font: inherit;
   --vi-fg: var(--foreground);
   --vi-muted: var(--muted-foreground);
   --vi-bg: var(--background);
+  --vi-surface: var(--card);
   --vi-border: var(--border);
+  --vi-accent: var(--gold);
+  --vi-accent-fg: var(--gold-foreground);
 }
 
 @layer base {
@@ -58,19 +65,43 @@
   }
 
   html {
+    color-scheme: dark;
     @apply scroll-smooth;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body);
+  }
+
+  /* Hit-area mínima em links legais / footer do institucional (mobile) */
+  .vi-link,
+  .vi-legal__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .vi-legal__eyebrow {
+    font-size: 0.875rem !important;
+  }
+
+  .vi-footer__visits,
+  .vi-footer__visits p,
+  .va-visit-count {
+    color: var(--muted-foreground) !important;
+    font-size: 0.875rem !important;
   }
 
   h1,
   h2,
   h3 {
-    font-family: Georgia, 'Times New Roman', serif;
-    letter-spacing: 0.02em;
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
   }
 }
 

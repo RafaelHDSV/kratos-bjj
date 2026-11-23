@@ -16,7 +16,7 @@ yarn dev   # http://localhost:3333
 ## Admin
 
 1. No Supabase Auth (projects-v1), crie usuário e-mail/senha (Rafael).
-2. Acesse `/admin/login`.
+2. Acesse `/login`.
 
 ## Deploy
 

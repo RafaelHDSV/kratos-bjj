@@ -26,22 +26,23 @@ Landing da academia **Kratos BJJ** (Votorantim) com CTA WhatsApp/Instagram e CMS
 | Serviço | Desenvolvimento | Produção |
 |---|---|---|
 | Front | http://localhost:3333 | `*.vercel.app` (domínio custom depois) |
-| Admin | http://localhost:3333/admin | `/admin` |
+| Admin | http://localhost:3333/login → `/admin` | `/login`, `/admin` |
 | Supabase | projects-v1 | mesmo |
 
 ## Decisões fixas
 
 1. Visual escuro + ouro (referência Instagram @kratosbjjvotorantim).
 2. CTA primário WhatsApp (default: comunidade da bio); Instagram secundário.
-3. CMS em `kratos_site_copy`, `kratos_schedules`, `kratos_links` com RLS (leitura pública, escrita autenticada).
+3. CMS em `kratos_schedules`, `kratos_links`, `kratos_gallery` (equipe) com RLS; textos da LP no código.
 4. Auth admin: e-mail + senha (Supabase Auth); sem signup público.
 5. Scaffold Vieira (`vieira front`) + Tailwind/shadcn no lugar do SASS de UI.
 
 ## Estado atual
 
-- LP + admin CMS implementados (épico #1 Fases 0–3, go-live = Vercel.app).
-- Seed provisório (VIP R$ 99, horários rascunho).
-- Conta admin: criar no dashboard Auth do projects-v1 (só Rafael na v1).
+- LP + admin CMS (links, horários, fotos da equipe) — textos fixos em `site.ts`.
+- Galeria = professor/equipe (sem feed Instagram).
+- Conta admin: Auth do projects-v1 (só Rafael na v1).
+- Tema só-escuro com `--vi-*` ouro; gate WhatsApp no `yarn build`.
 
 ## Índice
 

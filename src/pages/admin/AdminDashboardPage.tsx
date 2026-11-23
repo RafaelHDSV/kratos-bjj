@@ -3,40 +3,32 @@ import { Link, Navigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { FALLBACK_COPY } from '@/lib/cms/fallback'
 import { supabase } from '@/lib/supabase/client'
-import type { ScheduleRow } from '@/lib/supabase/types'
+import type { GalleryRow, ScheduleRow } from '@/lib/supabase/types'
 import { useAdminSession } from '@/pages/admin/useAdminSession'
 
-const COPY_KEYS = Object.keys(FALLBACK_COPY)
 const LINK_KEYS = ['whatsapp_url', 'instagram_url', 'maps_url'] as const
 
 export function AdminDashboardPage() {
   const { session, loading } = useAdminSession()
-  const [copy, setCopy] = useState<Record<string, string>>({ ...FALLBACK_COPY })
   const [links, setLinks] = useState<Record<string, string>>({
     whatsapp_url: '',
     instagram_url: '',
     maps_url: ''
   })
   const [schedules, setSchedules] = useState<ScheduleRow[]>([])
+  const [gallery, setGallery] = useState<GalleryRow[]>([])
   const [status, setStatus] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     if (!session) return
     void (async () => {
-      const [copyRes, linkRes, scheduleRes] = await Promise.all([
-        supabase.from('kratos_site_copy').select('key, value'),
+      const [linkRes, scheduleRes, galleryRes] = await Promise.all([
         supabase.from('kratos_links').select('key, url'),
-        supabase.from('kratos_schedules').select('*').order('sort')
+        supabase.from('kratos_schedules').select('*').order('sort'),
+        supabase.from('kratos_gallery').select('*').order('sort')
       ])
-      if (copyRes.data) {
-        const next = { ...FALLBACK_COPY }
-        for (const row of copyRes.data) next[row.key] = row.value
-        setCopy(next)
-      }
       if (linkRes.data) {
         setLinks((prev) => ({
           ...prev,
@@ -44,6 +36,7 @@ export function AdminDashboardPage() {
         }))
       }
       if (scheduleRes.data) setSchedules(scheduleRes.data as ScheduleRow[])
+      if (galleryRes.data) setGallery(galleryRes.data as GalleryRow[])
     })()
   }, [session])
 
@@ -56,21 +49,7 @@ export function AdminDashboardPage() {
   }
 
   if (!session) {
-    return <Navigate to="/admin/login" replace />
-  }
-
-  async function saveCopy(event: FormEvent) {
-    event.preventDefault()
-    setBusy(true)
-    setStatus(null)
-    const rows = COPY_KEYS.map((key) => ({
-      key,
-      value: copy[key] ?? '',
-      updated_at: new Date().toISOString()
-    }))
-    const { error } = await supabase.from('kratos_site_copy').upsert(rows)
-    setBusy(false)
-    setStatus(error ? error.message : 'Textos salvos.')
+    return <Navigate to="/login" replace />
   }
 
   async function saveLinks(event: FormEvent) {
@@ -139,6 +118,52 @@ export function AdminDashboardPage() {
     setStatus('Horário removido.')
   }
 
+  async function saveGalleryItem(row: GalleryRow) {
+    setBusy(true)
+    setStatus(null)
+    const { error } = await supabase
+      .from('kratos_gallery')
+      .update({ url: row.url, alt: row.alt, sort: row.sort })
+      .eq('id', row.id)
+    setBusy(false)
+    setStatus(error ? error.message : 'Foto atualizada.')
+  }
+
+  async function addGalleryItem() {
+    setBusy(true)
+    setStatus(null)
+    const nextSort = (gallery.at(-1)?.sort ?? 0) + 10
+    const { data, error } = await supabase
+      .from('kratos_gallery')
+      .insert({
+        url: '/gallery/professor-rodrigo.jpg',
+        alt: 'Nova foto da equipe',
+        sort: nextSort
+      })
+      .select('*')
+      .single()
+    setBusy(false)
+    if (error) {
+      setStatus(error.message)
+      return
+    }
+    setGallery((prev) => [...prev, data as GalleryRow])
+    setStatus('Foto adicionada — ajuste URL e legenda.')
+  }
+
+  async function removeGalleryItem(id: string) {
+    setBusy(true)
+    setStatus(null)
+    const { error } = await supabase.from('kratos_gallery').delete().eq('id', id)
+    setBusy(false)
+    if (error) {
+      setStatus(error.message)
+      return
+    }
+    setGallery((prev) => prev.filter((g) => g.id !== id))
+    setStatus('Foto removida.')
+  }
+
   async function signOut() {
     await supabase.auth.signOut()
   }
@@ -147,15 +172,24 @@ export function AdminDashboardPage() {
     <div className="min-h-screen bg-background px-6 py-10 text-foreground">
       <div className="mx-auto flex max-w-3xl flex-col gap-10">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-gold">CMS</p>
-            <h1 className="text-2xl font-semibold">Kratos BJJ</h1>
+          <div className="flex items-center gap-3">
+            <img
+              src="/brand/logo.jpg"
+              alt=""
+              className="size-12 rounded-full object-cover ring-1 ring-gold/50"
+            />
+            <div>
+              <p className="text-sm tracking-[0.3em] text-gold uppercase">CMS</p>
+              <h1 className="text-2xl font-semibold">
+                Links · Horários · Fotos da equipe
+              </h1>
+            </div>
           </div>
           <div className="flex gap-2">
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline">
               <Link to="/">Ver site</Link>
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => void signOut()}>
+            <Button variant="secondary" onClick={() => void signOut()}>
               Sair
             </Button>
           </div>
@@ -167,26 +201,10 @@ export function AdminDashboardPage() {
           </p>
         ) : null}
 
-        <form onSubmit={saveCopy} className="space-y-4 rounded-lg border border-border bg-card p-6">
-          <h2 className="text-lg font-medium text-gold">Textos da LP</h2>
-          {COPY_KEYS.map((key) => (
-            <div key={key} className="space-y-2">
-              <Label htmlFor={key}>{key}</Label>
-              <Textarea
-                id={key}
-                value={copy[key] ?? ''}
-                onChange={(e) =>
-                  setCopy((prev) => ({ ...prev, [key]: e.target.value }))
-                }
-              />
-            </div>
-          ))}
-          <Button type="submit" disabled={busy}>
-            Salvar textos
-          </Button>
-        </form>
-
-        <form onSubmit={saveLinks} className="space-y-4 rounded-lg border border-border bg-card p-6">
+        <form
+          onSubmit={saveLinks}
+          className="space-y-4 rounded-lg border border-border bg-card p-6"
+        >
           <h2 className="text-lg font-medium text-gold">Links</h2>
           {LINK_KEYS.map((key) => (
             <div key={key} className="space-y-2">
@@ -208,7 +226,11 @@ export function AdminDashboardPage() {
         <section className="space-y-4 rounded-lg border border-border bg-card p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-medium text-gold">Horários</h2>
-            <Button type="button" size="sm" disabled={busy} onClick={() => void addSchedule()}>
+            <Button
+              type="button"
+              disabled={busy}
+              onClick={() => void addSchedule()}
+            >
               Adicionar
             </Button>
           </div>
@@ -271,12 +293,11 @@ export function AdminDashboardPage() {
                     )
                   )
                 }
-                placeholder="Observações"
+                placeholder="Observações (vazio ou sem “Rascunho” na LP)"
               />
               <div className="flex gap-2 sm:col-span-2">
                 <Button
                   type="button"
-                  size="sm"
                   disabled={busy}
                   onClick={() => void saveSchedule(row)}
                 >
@@ -284,13 +305,83 @@ export function AdminDashboardPage() {
                 </Button>
                 <Button
                   type="button"
-                  size="sm"
                   variant="outline"
                   disabled={busy}
                   onClick={() => void removeSchedule(row.id)}
                 >
                   Remover
                 </Button>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-lg font-medium text-gold">Fotos da equipe</h2>
+            <Button
+              type="button"
+              disabled={busy}
+              onClick={() => void addGalleryItem()}
+            >
+              Adicionar
+            </Button>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Professor, equipe e tatame — não use posts do Instagram aqui. Arquivos
+            em <code className="text-xs">public/gallery/</code> ou URL estável.
+            A primeira foto aparece na seção Equipe da LP.
+          </p>
+          {gallery.map((row) => (
+            <div
+              key={row.id}
+              className="grid gap-3 rounded-md border border-border p-4 sm:grid-cols-[96px_1fr]"
+            >
+              <img
+                src={row.url}
+                alt={row.alt}
+                className="aspect-square w-24 rounded object-cover"
+              />
+              <div className="grid gap-2">
+                <Input
+                  value={row.url}
+                  onChange={(e) =>
+                    setGallery((prev) =>
+                      prev.map((g) =>
+                        g.id === row.id ? { ...g, url: e.target.value } : g
+                      )
+                    )
+                  }
+                  placeholder="/gallery/professor-rodrigo.jpg"
+                />
+                <Input
+                  value={row.alt}
+                  onChange={(e) =>
+                    setGallery((prev) =>
+                      prev.map((g) =>
+                        g.id === row.id ? { ...g, alt: e.target.value } : g
+                      )
+                    )
+                  }
+                  placeholder="Texto alternativo"
+                />
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void saveGalleryItem(row)}
+                  >
+                    Salvar
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => void removeGalleryItem(row.id)}
+                  >
+                    Remover
+                  </Button>
+                </div>
               </div>
             </div>
           ))}

@@ -9,12 +9,17 @@
 | Path | Página |
 |------|--------|
 | `/` | Landing |
-| `/admin/login` | Login CMS |
+| `/login` | Login CMS |
 | `/admin` | Dashboard CMS (auth) |
+| `/admin/login` | Redirect → `/login` |
 | `/privacidade`, `/termos` | Legal (@vieira/institucional) |
 
 ## Stack UI
 
-- Tailwind 4 (`src/index.css`) + tokens ouro/preto
-- Componentes shadcn leves em `src/components/ui/`
-- Conteúdo via `useCms` → Supabase, com fallback local
+- Tailwind 4 (`src/index.css`) + tokens ouro/preto (logo)
+- Tipografia: Cinzel + Source Sans 3
+- Textos: fixos em `src/content/site.ts` (sem edição no admin)
+- CMS (`useCms` / admin): **links**, **horários**, **fotos da equipe** (não feed Instagram)
+- LP: ritmo Renzo-like (abertura, CTA mid, local, FAB WhatsApp, grade por dia)
+- Assets: `public/brand/`, `public/gallery/` (professor, equipe…)
+- Build: `scripts/check-whatsapp.mjs` bloqueia WhatsApp placeholder

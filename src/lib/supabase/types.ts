@@ -1,9 +1,3 @@
-export type SiteCopyRow = {
-  key: string
-  value: string
-  updated_at: string
-}
-
 export type ScheduleRow = {
   id: string
   day: string
@@ -19,24 +13,9 @@ export type LinkRow = {
   url: string
 }
 
-export type Database = {
-  public: {
-    Tables: {
-      kratos_site_copy: {
-        Row: SiteCopyRow
-        Insert: Omit<SiteCopyRow, 'updated_at'> & { updated_at?: string }
-        Update: Partial<SiteCopyRow>
-      }
-      kratos_schedules: {
-        Row: ScheduleRow
-        Insert: Omit<ScheduleRow, 'id'> & { id?: string }
-        Update: Partial<ScheduleRow>
-      }
-      kratos_links: {
-        Row: LinkRow
-        Insert: LinkRow
-        Update: Partial<LinkRow>
-      }
-    }
-  }
+export type GalleryRow = {
+  id: string
+  url: string
+  alt: string
+  sort: number
 }

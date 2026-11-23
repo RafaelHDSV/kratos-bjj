@@ -6,6 +6,20 @@ import { Label } from '@/components/ui/label'
 import { supabase, supabaseConfigured } from '@/lib/supabase/client'
 import { useAdminSession } from '@/pages/admin/useAdminSession'
 
+function authErrorPt(message: string): string {
+  const lower = message.toLowerCase()
+  if (lower.includes('invalid login credentials')) {
+    return 'E-mail ou senha incorretos.'
+  }
+  if (lower.includes('email not confirmed')) {
+    return 'Confirme o e-mail antes de entrar.'
+  }
+  if (lower.includes('too many requests')) {
+    return 'Muitas tentativas. Espere um momento e tente de novo.'
+  }
+  return message
+}
+
 export function AdminLoginPage() {
   const { session, loading } = useAdminSession()
   const navigate = useNavigate()
@@ -32,7 +46,7 @@ export function AdminLoginPage() {
     })
     setSubmitting(false)
     if (signError) {
-      setError(signError.message)
+      setError(authErrorPt(signError.message))
       return
     }
     navigate('/admin', { replace: true })
@@ -45,7 +59,7 @@ export function AdminLoginPage() {
         className="w-full max-w-md space-y-5 rounded-lg border border-border bg-card p-8"
       >
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-gold">Admin</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-gold">Admin</p>
           <h1 className="mt-2 text-2xl font-semibold">Kratos BJJ CMS</h1>
         </div>
         <div className="space-y-2">
@@ -74,8 +88,11 @@ export function AdminLoginPage() {
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? 'Entrando…' : 'Entrar'}
         </Button>
-        <p className="text-center text-xs text-muted-foreground">
-          <Link to="/" className="underline-offset-4 hover:underline">
+        <p className="text-center text-sm text-muted-foreground">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+          >
             Voltar ao site
           </Link>
         </p>
