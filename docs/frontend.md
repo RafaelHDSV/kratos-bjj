@@ -20,7 +20,8 @@
 - Tipografia: Cinzel + Source Sans 3
 - Textos: fixos em `src/content/site.ts` (sem edição no admin)
 - CMS (`useCms` / admin): **links**, **horários**, **fotos da equipe** (não feed Instagram)
-- LP: ritmo Renzo-like; WhatsApp só no hero, Fundadores, sticky e FAB (sem CTAs mid repetidos)
+- LP: ritmo Renzo-like; WhatsApp só no hero, Fundadores, dúvidas da grade, sticky e FAB
+- Grade: `ScheduleGrid` — matriz dia × horário a partir do CMS
 - Assets: `public/brand/`, `public/gallery/` (professor, equipe…)
 - Build: `scripts/check-whatsapp.mjs` bloqueia WhatsApp placeholder
 - Analytics: `VieiraAnalytics` em `main.tsx` (sem contador de visitas na LP)

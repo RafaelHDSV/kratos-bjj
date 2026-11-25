@@ -1,11 +1,11 @@
-﻿import { Seo } from '@vieira/institucional'
+import { Seo } from '@vieira/institucional'
 import { ChevronDown, MapPin, Menu, X } from 'lucide-react'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { ScheduleGrid } from '@/components/ScheduleGrid'
 import { Button } from '@/components/ui/button'
 import { SITE } from '@/content/site'
 import { useCms } from '@/lib/cms/useCms'
-import type { ScheduleRow } from '@/lib/supabase/types'
 
 const MAPS_QUERY = 'Av. São João, 1325 - Bela Vista, Votorantim - SP'
 const MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&hl=pt-BR&z=16&output=embed`
@@ -39,11 +39,16 @@ function InstagramIcon({ className }: { className?: string }) {
   )
 }
 
+/** Marca WhatsApp (Simple Icons) — balão + fone legível em 20–28 px. */
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M17.472 14.382c-.297-.149-1.464-.687-1.464-.687-.212-.137-.468-.175-.708-.094-.24.08-.71.32-1.094.55-.385.23-.72.35-1.09.295-.37-.055-.77-.24-1.24-.55-1.35-.9-2.22-2.36-2.48-2.72-.26-.36-.02-.55.2-.73.18-.15.4-.39.6-.58.2-.2.26-.34.4-.57.13-.22.07-.42-.03-.58-.1-.17-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.48.7.3 1.25.48 1.68.62.7.22 1.34.19 1.85.12.56-.08 1.73-.7 1.97-1.38.24-.67.24-1.25.17-1.37-.07-.12-.27-.2-.57-.34z" />
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.84 14.25c-.24.68-1.42 1.25-1.97 1.33-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.75-.64-3.07-1.33-5.06-4.42-5.22-4.62-.15-.2-1.25-1.66-1.25-3.17 0-1.5.79-2.24 1.07-2.55.28-.3.61-.38.82-.38h.59c.19 0 .45 0 .68.52.24.55.81 1.98.88 2.12.07.14.12.3.02.49-.1.18-.15.3-.29.46-.15.15-.31.34-.44.46-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.73-.85.93-1.14.2-.3.4-.24.67-.14.28.1 1.76.83 2.06.98.3.15.5.22.57.34.08.12.08.7-.17 1.37z" />
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
     </svg>
   )
 }
@@ -60,33 +65,12 @@ function BrandMark({ className }: { className?: string }) {
   )
 }
 
-function formatTime(value: string) {
-  return value.slice(0, 5)
-}
-
-function publicNotes(notes: string) {
-  const trimmed = notes.trim()
-  if (!trimmed) return null
-  if (/^rascunho/i.test(trimmed)) return null
-  return trimmed
-}
-
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="mb-3 text-sm font-semibold tracking-[0.3em] text-gold uppercase">
       {children}
     </p>
   )
-}
-
-function groupSchedulesByDay(rows: ScheduleRow[]) {
-  const map = new Map<string, ScheduleRow[]>()
-  for (const row of rows) {
-    const list = map.get(row.day) ?? []
-    list.push(row)
-    map.set(row.day, list)
-  }
-  return [...map.entries()]
 }
 
 export function LandingPage() {
@@ -96,7 +80,6 @@ export function LandingPage() {
   const maps = links.maps_url?.trim() || MAPS_LINK
   const coachPhoto = gallery[0]
   const teamPhotos = gallery.slice(1)
-  const byDay = useMemo(() => groupSchedulesByDay(schedules), [schedules])
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -302,46 +285,11 @@ export function LandingPage() {
 
           <section id="horarios" className="border-y border-border bg-card/30">
             <div className="mx-auto max-w-6xl px-6 py-20">
-              <Eyebrow>( 03 ) Grade</Eyebrow>
-              <h2 className="mb-8 font-[family-name:var(--font-display)] text-3xl">
-                Horários
-              </h2>
-              <div className="grid gap-4 md:grid-cols-2">
-                {byDay.map(([day, rows]) => (
-                  <article
-                    key={day}
-                    className="rounded-lg border border-border bg-background/70 p-5"
-                  >
-                    <h3 className="font-[family-name:var(--font-display)] text-xl text-gold">
-                      {day}
-                    </h3>
-                    <ul className="mt-4 space-y-3">
-                      {rows.map((row) => {
-                        const notes = publicNotes(row.notes)
-                        return (
-                          <li
-                            key={row.id}
-                            className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-3 first:border-0 first:pt-0"
-                          >
-                            <div>
-                              <p className="font-medium">{row.cohort}</p>
-                              {notes ? (
-                                <p className="text-sm text-muted-foreground">
-                                  {notes}
-                                </p>
-                              ) : null}
-                            </div>
-                            <p className="text-gold">
-                              {formatTime(row.starts_at)} –{' '}
-                              {formatTime(row.ends_at)}
-                            </p>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </article>
-                ))}
-              </div>
+              <ScheduleGrid
+                schedules={schedules}
+                doubtsHref={whatsapp}
+                doubtsLabel="Dúvidas sobre a turma"
+              />
             </div>
           </section>
 
@@ -581,7 +529,7 @@ export function LandingPage() {
           target="_blank"
           rel="noreferrer"
           aria-label="Falar no WhatsApp"
-          className="kb-cta-pulse fixed right-5 bottom-5 z-50 hidden size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 md:flex"
+          className="kb-cta-pulse fixed right-5 bottom-5 z-50 hidden size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 md:flex"
         >
           <WhatsAppIcon className="size-7" />
         </a>

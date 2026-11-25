@@ -39,10 +39,17 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 2. Hero full-bleed + CTA WhatsApp + Instagram
 3. Faixa “Abertura” (info + âncora para `#fundadores`, sem Zap)
 4. Fundadores (preço + **único** CTA WhatsApp no meio da página)
-5. Benefícios → Modalidades → Grade → Equipe → FAQ → Local
-6. Footer; sticky WhatsApp no mobile + FAB desktop
+5. Benefícios → Modalidades → **Grade matriz** (dias × faixas, pills por turma) → Equipe → FAQ → Local
+6. Footer; sticky WhatsApp no mobile (ouro) + FAB desktop (**verde `#25D366`** + glyph oficial, legível)
 
-**CTA WhatsApp:** só hero, seção Fundadores, sticky mobile e FAB. Sem banda mid com o mesmo link duplicado.
+**CTA WhatsApp:** só hero, seção Fundadores, link “dúvidas” na grade, sticky mobile e FAB. Sem banda mid com o mesmo link duplicado. Glyph: marca Simple Icons (balão + fone), não ícone genérico de chat.
+
+### Grade de horários
+
+- Layout tipo Renzo (colunas Seg–Sáb, linhas de faixa horária, “· Hoje” no dia atual).
+- Tema escuro Kratos: Adulto = ouro; Infantil = verde; Open mat = violeta; demais por palavra-chave.
+- Dados: `kratos_schedules` via `ScheduleGrid` (`src/components/ScheduleGrid.tsx`).
+- Mobile: scroll horizontal da matriz.
 
 ### Mobile / sticky
 
@@ -66,3 +73,4 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 - Tokens: `src/index.css`
 - Copy: `src/content/site.ts`
 - LP: `src/pages/LandingPage.tsx`
+- Grade: `src/components/ScheduleGrid.tsx`
