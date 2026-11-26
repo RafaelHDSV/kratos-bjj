@@ -16,7 +16,7 @@
 | `kratos_schedules` | Grade de horários |
 | `kratos_links` | `whatsapp_url`, `instagram_url`, `maps_url` |
 | `kratos_gallery` | Foto do **professor** (`url`, `alt`, `sort`) — a LP usa só a primeira; não posts do Instagram |
-| `kratos_site_copy` | Legado no banco; **não** usado pelo front (textos em `site.ts`) |
+| `kratos_site_copy` | Preços CMS: `price_fundador`, `price_mensal`, `price_trimestral`, `price_semestral` (textos longos da LP continuam em `site.ts`) |
 
 ## RLS
 

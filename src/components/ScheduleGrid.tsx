@@ -2,28 +2,11 @@ import { CalendarClock } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { SITE } from '@/content/site'
 import type { ScheduleRow } from '@/lib/supabase/types'
+import { cohortTone } from '@/lib/schedule/cohort'
 import { WEEK_DAYS, todayLabel } from '@/lib/schedule/week'
 
 const ROW_PX = 72
 const GAP_PX = 48
-
-/** Cores de turma no escuro — contraste alto, sem copiar a paleta Renzo clara. */
-function cohortTone(cohort: string): string {
-  const c = cohort.toLowerCase()
-  if (/infantil|kids|kid/.test(c)) {
-    return 'bg-emerald-700 text-emerald-50'
-  }
-  if (/feminino|mulher/.test(c)) {
-    return 'bg-fuchsia-800 text-fuchsia-50'
-  }
-  if (/nogi|no[\s-]?gi/.test(c)) {
-    return 'bg-sky-700 text-sky-50'
-  }
-  if (/adulto/.test(c)) {
-    return 'bg-primary text-primary-foreground'
-  }
-  return 'bg-secondary text-secondary-foreground ring-1 ring-border'
-}
 
 function parseMinutes(value: string): number {
   const [h, m] = value.slice(0, 5).split(':').map(Number)

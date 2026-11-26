@@ -8,12 +8,12 @@
 
 ## Objetivo
 
-Landing da academia **Kratos BJJ** (Votorantim) para atrair alunos e pais até a inauguração (jan/2027), com CTA WhatsApp/Instagram e apresentação clara de horários, professor e localização. O professor (via admin) atualiza links, grade e foto sem novo deploy.
+Landing da academia **Kratos BJJ** (Votorantim) para atrair alunos e pais até a inauguração (jan/2027), com CTA WhatsApp/Instagram e apresentação clara de horários, professor e localização. O professor (via admin) atualiza links, preços, grade e foto sem novo deploy.
 
 ## O que existe hoje
 
 - Landing: hero, fundadores, benefícios, grade Dom–Sáb, professor, preços, local/mapa, FAQ, FAB WhatsApp
-- CMS autenticado (`/login` → `/admin`): links, horários, foto do professor
+- CMS autenticado (`/login` → `/admin`): links, preços, horários, foto do professor
 - Textos de marketing fixos em `src/content/site.ts`
 
 ## O que não faz

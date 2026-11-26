@@ -19,3 +19,9 @@ export type GalleryRow = {
   alt: string
   sort: number
 }
+
+/** Chave/valor do CMS (preços: `price_fundador`, `price_mensal`, …). */
+export type SiteCopyRow = {
+  key: string
+  value: string
+}

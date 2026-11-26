@@ -18,11 +18,16 @@ import {
   X,
   type LucideIcon
 } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ScheduleGrid } from '@/components/ScheduleGrid'
 import { Button } from '@/components/ui/button'
 import { SITE } from '@/content/site'
+import {
+  resolveProfessorAlt,
+  resolveProfessorUrl
+} from '@/lib/cms/professor'
+import { resolvePricing } from '@/lib/cms/pricing'
 import { useCms } from '@/lib/cms/useCms'
 import { whatsappHref } from '@/lib/whatsapp'
 
@@ -144,11 +149,12 @@ const VIP_ICONS: Record<(typeof SITE.vipPerks)[number]['icon'], LucideIcon> = {
 }
 
 export function LandingPage() {
-  const { links, schedules, gallery } = useCms()
+  const { links, schedules, gallery, siteCopy } = useCms()
   const whatsapp = links.whatsapp_url || '#'
   const instagram = links.instagram_url || '#'
   const maps = links.maps_url?.trim() || MAPS_LINK
   const coachPhoto = gallery[0]
+  const pricing = useMemo(() => resolvePricing(siteCopy), [siteCopy])
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -324,7 +330,7 @@ export function LandingPage() {
                     <p className="mt-3 flex items-baseline gap-1 font-[family-name:var(--font-display)] text-gold">
                       <span className="text-2xl">{SITE.vipPricePrefix}</span>
                       <span className="text-6xl leading-none tracking-tight sm:text-7xl">
-                        {SITE.vipPrice}
+                        {pricing.vipPrice}
                       </span>
                       <span className="text-lg text-muted-foreground">
                         {SITE.vipPriceSuffix}
@@ -338,7 +344,7 @@ export function LandingPage() {
                   <div className="mt-10 space-y-3">
                     <Button asChild size="lg" className="w-full rounded-full">
                       <a
-                        href={whatsappHref(whatsapp, SITE.vipCtaMessage)}
+                        href={whatsappHref(whatsapp, pricing.vipCtaMessage)}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -434,8 +440,8 @@ export function LandingPage() {
               <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] xl:grid-cols-[minmax(0,26rem)_1fr]">
                 <figure className="relative mx-auto w-full max-w-md lg:mx-0 lg:sticky lg:top-28">
                   <img
-                    src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
-                    alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
+                    src={resolveProfessorUrl(coachPhoto?.url)}
+                    alt={resolveProfessorAlt(coachPhoto?.alt)}
                     width={1200}
                     height={1600}
                     decoding="async"
@@ -522,7 +528,7 @@ export function LandingPage() {
               </div>
 
               <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {SITE.pricingPlans.map((plan) => (
+                {pricing.pricingPlans.map((plan) => (
                   <li
                     key={plan.id}
                     className={`flex flex-col rounded-lg border p-6 ${
@@ -657,7 +663,7 @@ export function LandingPage() {
                 {SITE.faqTitle}
               </h2>
               <ul className="space-y-3">
-                {SITE.faq.map((item, index) => {
+                {pricing.faq.map((item, index) => {
                   const open = openFaq === index
                   return (
                     <li
