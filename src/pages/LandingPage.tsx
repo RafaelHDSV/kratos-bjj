@@ -553,21 +553,15 @@ export function LandingPage() {
                     </div>
 
                     <div className="mt-5">
-                      {plan.price ? (
-                        <p className="flex items-baseline gap-1 font-[family-name:var(--font-display)] text-gold">
-                          <span className="text-lg">{plan.pricePrefix}</span>
-                          <span className="text-5xl leading-none tracking-tight">
-                            {plan.price}
-                          </span>
-                          <span className="text-sm text-muted-foreground">
-                            {plan.priceSuffix}
-                          </span>
-                        </p>
-                      ) : (
-                        <p className="font-[family-name:var(--font-display)] text-2xl text-foreground">
-                          {plan.priceLabel}
-                        </p>
-                      )}
+                      <p className="flex items-baseline gap-1 font-[family-name:var(--font-display)] text-gold">
+                        <span className="text-lg">{plan.pricePrefix}</span>
+                        <span className="text-5xl leading-none tracking-tight">
+                          {plan.price}
+                        </span>
+                        <span className="text-sm text-muted-foreground">
+                          {plan.priceSuffix}
+                        </span>
+                      </p>
                       <p className="mt-2 text-xs tracking-[0.14em] text-muted-foreground uppercase">
                         {plan.period}
                       </p>

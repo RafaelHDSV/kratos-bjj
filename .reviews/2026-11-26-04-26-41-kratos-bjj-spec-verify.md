@@ -14,12 +14,12 @@
 
 - A spec (#1 §9) pede LP pública com CTAs, conteúdo vivo no Supabase, CMS autenticado, gate de WhatsApp, repo privado com docs, e sem matrícula/aluno/blog.
 - LP, login, proteção de `/admin`, gate de WhatsApp, privacidade do repo e ausência de matrícula/blog foram confirmados com evidência.
-- Gaps: textos das seções principais ainda hardcoded (`site.ts`) apesar de chaves no Supabase; round-trip admin autenticado não exercido; **`yarn build` quebra em TypeScript** — bloqueia o caminho de produção.
+- Gaps restantes: textos das seções principais hardcoded (`site.ts`) — A2 aceito pelo dono; **`yarn build` quebrava em TypeScript** (A1; corrigido depois no workspace). Round-trip admin→LP (M1/#3) **re-verificado e atendido** com sessão autenticada.
 
 | Status | Critérios |
 |---|---|
-| atendido | 4 |
-| parcial | 2 |
+| atendido | 5 |
+| parcial | 1 |
 | não verificado | 0 |
 | não atendido | 0 |
 
@@ -29,7 +29,7 @@
 |---|--------------------|--------|-----------|
 | 1 | LP pública carrega no mobile e desktop com marca, headline, CTA WhatsApp e link Instagram. | atendido | Browser em `http://localhost:3335/`: H1 "Kratos BJJ", eyebrow abertura/Votorantim, CTAs "Entrar na comunidade" → `https://chat.whatsapp.com/IvhWz9IdJRlBH5CMuAFqTQ` e "Instagram" → `https://www.instagram.com/kratosbjjvotorantim/` (`target=_blank`). Mobile (viewport estreito + FAB WhatsApp) e desktop 1280×800 (nav completa). Captura: `c:\Users\rafae\AppData\Local\Temp\cursor\screenshots\spec-verify-landing-mobile.png`. Código: `src/pages/LandingPage.tsx` (~261–279). |
 | 2 | Grade de horários e textos das seções principais vêm do Supabase (não só hardcoded). | parcial | Grade: `useCms` lê `kratos_schedules` (`src/lib/cms/useCms.ts:58-62`); no browser, `supabase.from('kratos_schedules')` retornou `count=8` (ex.: Segunda Adulto 20:30–21:30). Preços: `kratos_site_copy` (`price_*`) via `resolvePricing`. **Mas** hero/VIP/benefícios/professor/FAQ ficam em `src/content/site.ts` (comentário L1: "não editáveis no admin"); `docs/context.md` e `docs/especificacao.md` confirmam. No Supabase há chaves `hero_headline`, `vip_title`, `benefits_title`, etc. (17 rows) **não consumidas** pela LP — só `price_*` entram no front. |
-| 3 | Admin autenticado consegue alterar um texto e um horário e ver o resultado na LP sem novo deploy de código. | parcial | `/admin` sem sessão redireciona para `/login` (browser: URL final `/login`). Login com e-mail/senha existe (`AdminLoginPage.tsx`). Persistência no código: upsert `kratos_site_copy` / CRUD `kratos_schedules` (`AdminDashboardPage.tsx` ~218–276). **Round-trip autenticado (editar → salvar → ver na LP) não foi exercido** — sem credenciais de admin nesta verificação. |
+| 3 | Admin autenticado consegue alterar um texto e um horário e ver o resultado na LP sem novo deploy de código. | atendido | Round-trip em 26/11/2026 (sessão autenticada do dono, `localhost:3334`): Mensal `100→177` + status “Preços salvos.”; Quarta Nogi fim `21:30→21:45` + “Horário atualizado.”; reload `/` sem rebuild → LP mostrou **R$ 177 /mês** (plano Mensal) e célula Quarta **Nogi 20:30 – 21:45**. Revertido em seguida (Mensal 100, fim 21:30). Nota: “texto” na prática = preço CMS (`kratos_site_copy`); copy de seções permanece em `site.ts` (A2 aceito). |
 | 4 | Produção não sobe com URL de WhatsApp placeholder. | atendido | `yarn check:whatsapp` → `check-whatsapp: ok (https://chat.whatsapp.com/IvhWz9IdJRlBH5CMuAFqTQ)`. Script no pipeline: `package.json` `"build": "node scripts/check-whatsapp.mjs && tsc -b && vite build"`. Fallback real em `src/lib/cms/fallback.ts:4-7`; bloqueios de placeholder em `scripts/check-whatsapp.mjs:16-23`. (Nota: o `yarn build` atual falha depois do gate, por TS — ver Achados A1.) |
 | 5 | Repo `kratos-bjj` privado com `.env.example` (sem segredos) e docs mínimos (`docs/context.md`). | atendido | `gh repo view` / API: `private: true`. `.env.example` com placeholders (`YOUR_PROJECT`, `your_anon_key`). `docs/context.md` presente. |
 | 6 | Sem matrícula paga, área do aluno ou blog na v1. | atendido | Rotas em `src/App.tsx`: só `/`, `/login`, `/admin`, legais e 404. Grep em `src/` sem rotas `/blog`, área do aluno, signup público ou checkout. Login admin sem self-signup (`AdminLoginPage.tsx`). |
@@ -58,14 +58,14 @@
 
 ### Média
 
-#### M1. Round-trip admin → LP não verificado em runtime
+#### M1. Round-trip admin → LP — fechado
 
 - **Critério:** #3
-- **Tipo:** dúvida
-- **O que se observou:** proteção de rota e código de escrita existem; não houve login bem-sucedido nem edição real nesta sessão.
-- **Evidência:** browser `/admin` → `/login`; ausência de credenciais de teste no brief.
-- **Causa provável no código:** N/A (bloqueio de verificação).
-- **Sugestão:** repetir com conta Auth do projects-v1: alterar um preço e um horário, recarregar `/` sem rebuild.
+- **Tipo:** dúvida (resolvida)
+- **O que se observou:** Com login do dono, preço Mensal e fim do Nogi de Quarta persistiram no Supabase e apareceram na LP após reload, sem rebuild. Valores de teste revertidos.
+- **Evidência:** status admin “Preços salvos.” / “Horário atualizado.”; LP `/?m1=1` com Mensal **177** e Quarta **20:30 – 21:45**.
+- **Causa provável no código:** N/A — bloqueio era só ausência de credenciais no 1º run.
+- **Sugestão:** nenhuma; critério #3 marcado `atendido`.
 
 ### Baixa
 
@@ -80,9 +80,9 @@
 
 ## Bloqueios de verificação
 
-- Credenciais de admin (Supabase Auth) ausentes neste run → round-trip do critério #3 não exercido ponta a ponta (status `parcial` com evidência só de redirect + código).
+- ~~Credenciais de admin~~ — levantado no follow-up M1 (sessão do dono em `localhost:3334/admin`).
 - Script `test` ausente no `package.json` → checks de teste `n/a` (não é falha).
-- Dev server local usou `http://localhost:3335` (3333 ocupado); fluxos exercidos nessa URL.
+- Dev server: 1º run em `:3335`; follow-up M1 em `:3334` (3333 = outro projeto).
 
 ## Veredito
 
