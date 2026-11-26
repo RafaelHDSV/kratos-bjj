@@ -38,7 +38,7 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 1. Nav sticky + menu mobile (sem CTA WhatsApp na barra)
 2. Hero full-bleed + CTA WhatsApp + Instagram (abertura/inauguração só no eyebrow)
 3. Fundadores (preço + CTA WhatsApp)
-4. Benefícios (**3** cards) → Grade matriz → Professor → FAQ curto → Local
+4. Benefícios (**3** cards com ícone + número + gloss EN) → Grade → Professor (4 pilares) → Local → FAQ
 5. Footer; sticky WhatsApp no mobile (ouro) + FAB desktop (**verde `#25D366`**)
 
 **Fora de propósito (removido):** faixa “Abertura” e “Modalidades” — repetiam hero e a grade.

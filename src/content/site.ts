@@ -17,34 +17,63 @@ export const SITE = {
   vipBody:
     'Plano semestral a partir de R$ 99/mês enquanto houver vaga. Garanta seu lugar antes da inauguração e acompanhe a abertura pelo WhatsApp.',
   vipCtaLabel: 'Quero ser fundador',
-  benefitsTitle: 'O que o tatame entrega',
+  benefitsTitle: 'Por que o tatame muda o jogo',
+  benefitsTitleLine1: 'Por que o tatame',
+  benefitsTitleLine2: 'muda o jogo',
   benefitsIntro:
-    'Treino sério, progressivo e respeitoso — para quem nunca pisou no kimono e para quem já compete.',
+    'Jiu-jitsu com critério: defesa real, rotina e corpo preparado — do zero ao avançado, no ritmo certo.',
   benefits: [
     {
       n: '01',
+      icon: 'shield',
       eng: 'Confidence',
-      title: 'Autoconfiança',
-      body: 'Defesa real sem agressão. Quem domina a técnica não precisa provar nada na rua.'
+      title: 'Segurança de verdade',
+      body: 'Técnica que funciona sob pressão. Você se defende sem precisar brigar — e sabe disso.'
     },
     {
       n: '02',
+      icon: 'list',
       eng: 'Discipline',
-      title: 'Disciplina',
-      body: 'Horário, saudação, respeito ao parceiro. Rotina que sobra do tatame e organiza o resto da vida.'
+      title: 'Rotina que sobra',
+      body: 'Horário, saudação, respeito ao parceiro. O que vale no tatame organiza o resto da semana.'
     },
     {
       n: '03',
+      icon: 'flame',
       eng: 'Strength',
-      title: 'Corpo e foco',
-      body: 'Condicionamento, coordenação e presença. Intensidade ajustada ao nível — inclusive na turma infantil.'
+      title: 'Corpo e presença',
+      body: 'Condicionamento, coordenação e foco. Intensidade sob medida — adulto, feminino, nogi ou infantil.'
     }
   ],
   coachRole: 'Faixa-preta · Fundador',
   coachTitle: 'Professor Rodrigo',
-  coachBody:
-    'Lidera a Kratos BJJ com técnica limpa e padrão alto no tatame. Cada aula tem objetivo claro: evolução mensurável, respeito entre alunos e espaço seguro para Infantil, Adulto, Feminino e Nogi.',
-  coachTags: ['Faixa-preta', 'Infantil · Adulto · Feminino · Nogi', 'Votorantim'],
+  coachLead:
+    'À frente da Kratos BJJ desde a concepção da academia: método claro, exigência justa e respeito inegociável no tatame.',
+  coachHighlights: [
+    {
+      icon: 'award',
+      title: 'Faixa-preta',
+      body: 'Referência técnica e postura de fundador no comando da Kratos BJJ.'
+    },
+    {
+      icon: 'target',
+      title: 'Método na aula',
+      body: 'Objetivo por sessão, progressão visível e correção direta no tatame.'
+    },
+    {
+      icon: 'users',
+      title: 'Todas as turmas',
+      body: 'Infantil, Adulto, Feminino e Nogi — intensidade alinhada a cada nível.'
+    },
+    {
+      icon: 'shield',
+      title: 'Tatame seguro',
+      body: 'Respeito entre alunos, controle de risco e ambiente para evoluir sem medo.'
+    }
+  ],
+  coachQuote:
+    'Técnica limpa, ritmo honesto e respeito ao parceiro. O resto é treino.',
+  coachInstagramLabel: 'Ver no Instagram',
   locationEyebrow: '( 04 ) Local',
   locationTitle: 'Tatame em Votorantim',
   locationBody:

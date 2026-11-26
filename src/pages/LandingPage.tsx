@@ -1,5 +1,17 @@
 import { Seo } from '@vieira/institucional'
-import { ChevronDown, MapPin, Menu, X } from 'lucide-react'
+import {
+  Award,
+  ChevronDown,
+  Flame,
+  ListChecks,
+  MapPin,
+  Menu,
+  Shield,
+  Target,
+  Users,
+  X,
+  type LucideIcon
+} from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ScheduleGrid } from '@/components/ScheduleGrid'
@@ -70,6 +82,25 @@ function Eyebrow({ children }: { children: ReactNode }) {
       {children}
     </p>
   )
+}
+
+const COACH_ICONS: Record<
+  (typeof SITE.coachHighlights)[number]['icon'],
+  LucideIcon
+> = {
+  award: Award,
+  target: Target,
+  users: Users,
+  shield: Shield
+}
+
+const BENEFIT_ICONS: Record<
+  (typeof SITE.benefits)[number]['icon'],
+  LucideIcon
+> = {
+  shield: Shield,
+  list: ListChecks,
+  flame: Flame
 }
 
 export function LandingPage() {
@@ -205,30 +236,55 @@ export function LandingPage() {
             className="border-y border-border bg-card/40"
           >
             <div className="mx-auto max-w-6xl px-6 py-20">
-              <Eyebrow>( 01 ) Por que treinar</Eyebrow>
-              <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-                {SITE.benefitsTitle}
-              </h2>
-              <p className="mb-12 max-w-2xl text-muted-foreground">
-                {SITE.benefitsIntro}
-              </p>
-              <ul className="grid gap-6 sm:grid-cols-3">
-                {SITE.benefits.map((item) => (
-                  <li
-                    key={item.title}
-                    className="rounded-lg border border-border bg-background/60 p-6"
-                  >
-                    <p className="text-sm tracking-[0.2em] text-gold">
-                      {item.n} · {item.eng}
-                    </p>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </li>
-                ))}
+              <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <Eyebrow>( 01 ) Por que treinar</Eyebrow>
+                  <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl lg:text-5xl">
+                    <span className="block text-foreground">
+                      {SITE.benefitsTitleLine1}
+                    </span>
+                    <span className="block text-muted-foreground">
+                      {SITE.benefitsTitleLine2}
+                    </span>
+                  </h2>
+                </div>
+                <p className="max-w-md text-muted-foreground lg:pb-1 lg:text-right">
+                  {SITE.benefitsIntro}
+                </p>
+              </div>
+
+              <ul className="grid gap-4 lg:grid-cols-3">
+                {SITE.benefits.map((item) => {
+                  const Icon = BENEFIT_ICONS[item.icon]
+                  return (
+                    <li
+                      key={item.title}
+                      className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-background/70 p-6 transition-[border-color,background-color] duration-150 hover:border-gold/45 hover:bg-background"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="flex size-11 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+                          <Icon className="size-5" aria-hidden />
+                        </span>
+                        <span className="font-[family-name:var(--font-display)] text-3xl leading-none text-gold/35 tabular-nums transition-colors group-hover:text-gold/60">
+                          {item.n}
+                        </span>
+                      </div>
+                      <p className="mt-6 text-xs font-semibold tracking-[0.22em] text-gold uppercase">
+                        {item.eng}
+                      </p>
+                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl tracking-wide">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                        {item.body}
+                      </p>
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                      />
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           </section>
@@ -243,75 +299,79 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="equipe" className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>( 03 ) Professor</Eyebrow>
-            <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-              {SITE.galleryTitle}
-            </h2>
-            <div className="grid items-stretch gap-8 md:grid-cols-[minmax(0,480px)_1fr] md:justify-items-start">
-              <img
-                src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
-                alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
-                width={1200}
-                height={1600}
-                decoding="async"
-                className="aspect-[3/4] w-full max-w-[480px] rounded-lg object-cover object-top ring-1 ring-gold/30"
-              />
-              <div className="flex flex-col justify-center">
-                <p className="text-sm tracking-[0.25em] text-gold uppercase">
-                  {SITE.coachRole}
-                </p>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-3xl">
-                  {SITE.coachTitle}
-                </h3>
-                <p className="mt-4 text-muted-foreground">{SITE.coachBody}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {SITE.coachTags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full border border-gold/40 px-3 py-1 text-sm text-gold"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section id="faq" className="border-y border-border bg-card/40">
-            <div className="mx-auto max-w-3xl px-6 py-20">
-              <h2 className="mb-8 font-[family-name:var(--font-display)] text-3xl">
-                {SITE.faqTitle}
+          <section id="equipe" className="border-y border-border bg-card/30">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <Eyebrow>( 03 ) Professor</Eyebrow>
+              <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                {SITE.galleryTitle}
               </h2>
-              <ul className="space-y-3">
-                {SITE.faq.map((item, index) => {
-                  const open = openFaq === index
-                  return (
-                    <li
-                      key={item.q}
-                      className="rounded-lg border border-border bg-background/70"
-                    >
-                      <button
-                        type="button"
-                        className="flex min-h-11 w-full items-center justify-between gap-4 px-4 py-4 text-left"
-                        onClick={() => setOpenFaq(open ? null : index)}
-                        aria-expanded={open}
-                      >
-                        <span className="font-medium">{item.q}</span>
-                        <ChevronDown
-                          className={`size-5 shrink-0 text-gold transition ${open ? 'rotate-180' : ''}`}
-                        />
-                      </button>
-                      {open ? (
-                        <p className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
-                          {item.a}
-                        </p>
-                      ) : null}
-                    </li>
-                  )
-                })}
-              </ul>
+              <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] xl:grid-cols-[minmax(0,26rem)_1fr]">
+                <figure className="relative mx-auto w-full max-w-md lg:mx-0 lg:sticky lg:top-28">
+                  <img
+                    src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
+                    alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
+                    width={1200}
+                    height={1600}
+                    decoding="async"
+                    className="aspect-[3/4] w-full rounded-lg object-cover object-top ring-1 ring-gold/30"
+                  />
+                  <figcaption className="mt-3 flex items-center justify-between gap-3 text-xs tracking-[0.18em] text-muted-foreground uppercase">
+                    <span>Kratos BJJ · Votorantim</span>
+                    <span className="text-gold">Faixa-preta</span>
+                  </figcaption>
+                </figure>
+
+                <div className="flex min-w-0 flex-col">
+                  <p className="text-sm tracking-[0.25em] text-gold uppercase">
+                    {SITE.coachRole}
+                  </p>
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                    {SITE.coachTitle}
+                  </h3>
+                  <p className="mt-5 text-lg text-foreground/90">
+                    {SITE.coachLead}
+                  </p>
+
+                  <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                    {SITE.coachHighlights.map((item) => {
+                      const Icon = COACH_ICONS[item.icon]
+                      return (
+                        <li
+                          key={item.title}
+                          className="flex gap-3 rounded-lg border border-border bg-background/70 p-4"
+                        >
+                          <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+                            <Icon className="size-5" aria-hidden />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="font-medium text-foreground">
+                              {item.title}
+                            </p>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {item.body}
+                            </p>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+
+                  <blockquote className="mt-8 border-l-2 border-gold/60 pl-4">
+                    <p className="font-[family-name:var(--font-display)] text-lg leading-snug text-foreground/95 sm:text-xl">
+                      “{SITE.coachQuote}”
+                    </p>
+                  </blockquote>
+
+                  <div className="mt-8">
+                    <Button asChild variant="outline" className="rounded-full">
+                      <a href={instagram} target="_blank" rel="noreferrer">
+                        <InstagramIcon className="size-5" />
+                        {SITE.coachInstagramLabel}
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -348,6 +408,42 @@ export function LandingPage() {
                   allowFullScreen
                 />
               </div>
+            </div>
+          </section>
+
+          <section id="faq" className="border-t border-border bg-card/40">
+            <div className="mx-auto max-w-3xl px-6 py-20">
+              <h2 className="mb-8 font-[family-name:var(--font-display)] text-3xl">
+                {SITE.faqTitle}
+              </h2>
+              <ul className="space-y-3">
+                {SITE.faq.map((item, index) => {
+                  const open = openFaq === index
+                  return (
+                    <li
+                      key={item.q}
+                      className="rounded-lg border border-border bg-background/70"
+                    >
+                      <button
+                        type="button"
+                        className="flex min-h-11 w-full items-center justify-between gap-4 px-4 py-4 text-left"
+                        onClick={() => setOpenFaq(open ? null : index)}
+                        aria-expanded={open}
+                      >
+                        <span className="font-medium">{item.q}</span>
+                        <ChevronDown
+                          className={`size-5 shrink-0 text-gold transition ${open ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                      {open ? (
+                        <p className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
+                          {item.a}
+                        </p>
+                      ) : null}
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           </section>
         </main>
