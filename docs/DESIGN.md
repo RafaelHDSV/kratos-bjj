@@ -17,7 +17,7 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 - Sem azul institucional em links — accent = ouro.
 - Sem feed Instagram na galeria; LP mostra só a foto do professor (sem grade de equipe).
 - Visuais extras: só marca (logo/foto), ícones Lucide e ornamentos ouro (`.kb-mat`, `.kb-frame`, `.kb-rail`) — sem ilustrações genéricas nem gráficos decorativos vazios.
-- Fundos de seção **alternados**: preto liso ↔ `.kb-mat` (Fundadores → Benefícios mat → Preços → Horários mat → Professor → Local mat → FAQ).
+- Fundos de seção **alternados**: preto ↔ `.kb-mat` (Fundadores → Benefícios mat → Horários → Professor mat → Preços → Local mat → FAQ).
 
 ## Cor
 
@@ -49,9 +49,9 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 
 ### Grade de horários
 
-- Colunas **Dom–Sáb**; só **horas com treino** (sem linhas vazias).
+- Colunas **Dom–Sáb**; só **horas com treino**; **faixa vazia** entre manhã e noite quando há buraco no eixo.
 - Cada treino = **um card** com altura proporcional à duração; início quebrado (ex. 20:30) no meio da faixa; rótulo `20:30 – 21:30`.
-- Linhas de hora **por cima** dos cards; “· Hoje” + linha dourada do horário atual.
+- Linhas de hora **por cima** dos cards; **linha dourada “agora”** na hora real (ex. 03:40); se a hora não tiver aula, a grade **cria a faixa vazia** dela.
 - Cores: Nogi (azul), Adulto (ouro), Infantil (verde), Feminino (fúcsia) — sem legenda separada.
 - Dados: `kratos_schedules` via `ScheduleGrid`; dias/presets em `src/lib/schedule/week.ts`.
 - Mobile: scroll horizontal da matriz.

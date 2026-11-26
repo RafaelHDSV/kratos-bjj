@@ -24,6 +24,7 @@ import { ScheduleGrid } from '@/components/ScheduleGrid'
 import { Button } from '@/components/ui/button'
 import { SITE } from '@/content/site'
 import { useCms } from '@/lib/cms/useCms'
+import { whatsappHref } from '@/lib/whatsapp'
 
 const MAPS_QUERY = 'Av. São João, 1325 - Bela Vista, Votorantim - SP'
 const MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&hl=pt-BR&z=16&output=embed`
@@ -36,9 +37,9 @@ const NAV_LINKS: {
 }[] = [
   { href: '#fundadores', label: 'Fundadores', icon: BadgeCheck },
   { href: '#beneficios', label: 'Por que treinar', icon: Shield },
-  { href: '#precos', label: 'Preços', icon: Wallet },
   { href: '#horarios', label: 'Horários', icon: CalendarClock },
   { href: '#equipe', label: 'Professor', icon: Award },
+  { href: '#precos', label: 'Preços', icon: Wallet },
   { href: '#local', label: 'Local', icon: MapPin }
 ]
 
@@ -159,9 +160,22 @@ export function LandingPage() {
     <>
       <Seo title={SITE.seoTitle} description={SITE.seoDescription} />
       <div className="min-h-screen bg-background text-foreground">
+        <span id="topo" className="sr-only">
+          Topo
+        </span>
         <nav className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
-            <a href="#topo" className="flex min-h-11 items-center gap-3">
+            <a
+              href="#topo"
+              className="flex min-h-11 items-center gap-3"
+              onClick={(event) => {
+                event.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+                if (window.location.hash) {
+                  history.replaceState(null, '', window.location.pathname)
+                }
+              }}
+            >
               <img
                 src="/brand/logo.jpg"
                 alt=""
@@ -224,10 +238,7 @@ export function LandingPage() {
           ) : null}
         </nav>
 
-        <header
-          id="topo"
-          className="kb-frame relative isolate h-[calc(100dvh-4.5rem)] max-h-[calc(100dvh-4.5rem)] overflow-hidden border-b border-border"
-        >
+        <header className="kb-frame relative isolate h-[calc(100dvh-4.5rem)] max-h-[calc(100dvh-4.5rem)] overflow-hidden border-b border-border">
           <img
             src="/brand/hero-atmosphere.jpg"
             alt=""
@@ -326,7 +337,11 @@ export function LandingPage() {
 
                   <div className="mt-10 space-y-3">
                     <Button asChild size="lg" className="w-full rounded-full">
-                      <a href={whatsapp} target="_blank" rel="noreferrer">
+                      <a
+                        href={whatsappHref(whatsapp, SITE.vipCtaMessage)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <WhatsAppIcon className="size-5" />
                         {SITE.vipCtaLabel}
                       </a>
@@ -396,6 +411,93 @@ export function LandingPage() {
                   )
                 })}
               </ul>
+            </div>
+          </section>
+
+          <section id="horarios" className="border-y border-border bg-background">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <ScheduleGrid
+                schedules={schedules}
+                doubtsHref={whatsapp}
+                doubtsLabel={SITE.scheduleDoubtsLabel}
+              />
+            </div>
+          </section>
+
+          <section id="equipe" className="kb-mat border-y border-border bg-card/30">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <SectionIcon icon={Award} label="Professor" />
+              <Eyebrow>( 03 ) Professor</Eyebrow>
+              <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                {SITE.galleryTitle}
+              </h2>
+              <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] xl:grid-cols-[minmax(0,26rem)_1fr]">
+                <figure className="relative mx-auto w-full max-w-md lg:mx-0 lg:sticky lg:top-28">
+                  <img
+                    src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
+                    alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
+                    width={1200}
+                    height={1600}
+                    decoding="async"
+                    className="aspect-[3/4] w-full rounded-lg object-cover object-top ring-1 ring-gold/30"
+                  />
+                  <figcaption className="mt-3 flex items-center justify-between gap-3 text-xs tracking-[0.18em] text-muted-foreground uppercase">
+                    <span>Kratos BJJ · Votorantim</span>
+                    <span className="text-gold">Faixa-preta</span>
+                  </figcaption>
+                </figure>
+
+                <div className="flex min-w-0 flex-col">
+                  <p className="text-sm tracking-[0.25em] text-gold uppercase">
+                    {SITE.coachRole}
+                  </p>
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                    {SITE.coachTitle}
+                  </h3>
+                  <p className="mt-5 text-lg text-foreground/90">
+                    {SITE.coachLead}
+                  </p>
+
+                  <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                    {SITE.coachHighlights.map((item) => {
+                      const Icon = COACH_ICONS[item.icon]
+                      return (
+                        <li
+                          key={item.title}
+                          className="flex gap-3 rounded-lg border border-border bg-background/70 p-4"
+                        >
+                          <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+                            <Icon className="size-5" aria-hidden />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="font-medium text-foreground">
+                              {item.title}
+                            </p>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {item.body}
+                            </p>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+
+                  <blockquote className="mt-8 border-l-2 border-gold/60 pl-4">
+                    <p className="font-[family-name:var(--font-display)] text-lg leading-snug text-foreground/95 sm:text-xl">
+                      “{SITE.coachQuote}”
+                    </p>
+                  </blockquote>
+
+                  <div className="mt-8">
+                    <Button asChild variant="outline" className="rounded-full">
+                      <a href={instagram} target="_blank" rel="noreferrer">
+                        <InstagramIcon className="size-5" />
+                        {SITE.coachInstagramLabel}
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -485,7 +587,11 @@ export function LandingPage() {
                       className="mt-8 w-full rounded-full"
                       variant={plan.featured ? 'default' : 'outline'}
                     >
-                      <a href={whatsapp} target="_blank" rel="noreferrer">
+                      <a
+                        href={whatsappHref(whatsapp, plan.ctaMessage)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <WhatsAppIcon className="size-4" />
                         {plan.cta}
                       </a>
@@ -497,93 +603,6 @@ export function LandingPage() {
               <p className="mt-8 text-center text-xs text-muted-foreground">
                 {SITE.pricingNote}
               </p>
-            </div>
-          </section>
-
-          <section id="horarios" className="kb-mat border-y border-border bg-card/30">
-            <div className="mx-auto max-w-6xl px-6 py-20">
-              <ScheduleGrid
-                schedules={schedules}
-                doubtsHref={whatsapp}
-                doubtsLabel={SITE.scheduleDoubtsLabel}
-              />
-            </div>
-          </section>
-
-          <section id="equipe" className="border-y border-border bg-background">
-            <div className="mx-auto max-w-6xl px-6 py-20">
-              <SectionIcon icon={Award} label="Professor" />
-              <Eyebrow>( 04 ) Professor</Eyebrow>
-              <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-                {SITE.galleryTitle}
-              </h2>
-              <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] xl:grid-cols-[minmax(0,26rem)_1fr]">
-                <figure className="relative mx-auto w-full max-w-md lg:mx-0 lg:sticky lg:top-28">
-                  <img
-                    src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
-                    alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
-                    width={1200}
-                    height={1600}
-                    decoding="async"
-                    className="aspect-[3/4] w-full rounded-lg object-cover object-top ring-1 ring-gold/30"
-                  />
-                  <figcaption className="mt-3 flex items-center justify-between gap-3 text-xs tracking-[0.18em] text-muted-foreground uppercase">
-                    <span>Kratos BJJ · Votorantim</span>
-                    <span className="text-gold">Faixa-preta</span>
-                  </figcaption>
-                </figure>
-
-                <div className="flex min-w-0 flex-col">
-                  <p className="text-sm tracking-[0.25em] text-gold uppercase">
-                    {SITE.coachRole}
-                  </p>
-                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-                    {SITE.coachTitle}
-                  </h3>
-                  <p className="mt-5 text-lg text-foreground/90">
-                    {SITE.coachLead}
-                  </p>
-
-                  <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                    {SITE.coachHighlights.map((item) => {
-                      const Icon = COACH_ICONS[item.icon]
-                      return (
-                        <li
-                          key={item.title}
-                          className="flex gap-3 rounded-lg border border-border bg-background/70 p-4"
-                        >
-                          <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
-                            <Icon className="size-5" aria-hidden />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-medium text-foreground">
-                              {item.title}
-                            </p>
-                            <p className="mt-1 text-sm text-muted-foreground">
-                              {item.body}
-                            </p>
-                          </div>
-                        </li>
-                      )
-                    })}
-                  </ul>
-
-                  <blockquote className="mt-8 border-l-2 border-gold/60 pl-4">
-                    <p className="font-[family-name:var(--font-display)] text-lg leading-snug text-foreground/95 sm:text-xl">
-                      “{SITE.coachQuote}”
-                    </p>
-                  </blockquote>
-
-                  <div className="mt-8">
-                    <Button asChild variant="outline" className="rounded-full">
-                      <a href={instagram} target="_blank" rel="noreferrer">
-                        <InstagramIcon className="size-5" />
-                        {SITE.coachInstagramLabel}
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </div>
             </div>
           </section>
 

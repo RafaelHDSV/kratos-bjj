@@ -41,7 +41,9 @@ export const SITE = {
   ],
   vipCtaLabel: 'Quero ser fundador',
   vipCtaHint: 'Fale no WhatsApp e reserve sua vaga',
-  pricingEyebrow: '( 02 ) Preços',
+  vipCtaMessage:
+    'Olá! Quero ser aluno fundador da Kratos BJJ (R$ 99/mês no plano semestral).',
+  pricingEyebrow: '( 04 ) Preços',
   pricingTitleLine1: 'Um tatame.',
   pricingTitleLine2: 'Três formas de pagar.',
   pricingIntro:
@@ -63,7 +65,9 @@ export const SITE = {
         'Mesmas turmas da grade',
         'Vaga na comunidade WhatsApp'
       ],
-      cta: 'Quero ser fundador'
+      cta: 'Quero ser fundador',
+      ctaMessage:
+        'Olá! Quero ser aluno fundador da Kratos BJJ (R$ 99/mês no plano semestral).'
     },
     {
       id: 'mensal',
@@ -79,7 +83,9 @@ export const SITE = {
         'Flexibilidade de renovação',
         'Sem fidelidade longa'
       ],
-      cta: 'Quero o mensal'
+      cta: 'Quero o mensal',
+      ctaMessage:
+        'Olá! Tenho interesse no plano Mensal da Kratos BJJ (R$ 100/mês).'
     },
     {
       id: 'trimestral',
@@ -95,7 +101,9 @@ export const SITE = {
         'Mesmo acesso em todas as turmas',
         'Pagamento único do trimestre'
       ],
-      cta: 'Quero o trimestral'
+      cta: 'Quero o trimestral',
+      ctaMessage:
+        'Olá! Tenho interesse no plano Trimestral da Kratos BJJ (R$ 129).'
     },
     {
       id: 'semestral',
@@ -111,7 +119,9 @@ export const SITE = {
         'Mesmo acesso em todas as turmas',
         'Pagamento único do semestre'
       ],
-      cta: 'Quero o semestral'
+      cta: 'Quero o semestral',
+      ctaMessage:
+        'Olá! Tenho interesse no plano Semestral da Kratos BJJ (R$ 149).'
     }
   ],
   benefitsTitle: 'Por que o tatame muda o jogo',

@@ -12,7 +12,7 @@ Landing da academia **Kratos BJJ** (Votorantim) para atrair alunos e pais até a
 
 ## O que existe hoje
 
-- Landing: hero, fundadores, benefícios, preços, grade Dom–Sáb, professor, local/mapa, FAQ, FAB WhatsApp
+- Landing: hero, fundadores, benefícios, grade Dom–Sáb, professor, preços, local/mapa, FAQ, FAB WhatsApp
 - CMS autenticado (`/login` → `/admin`): links, horários, foto do professor
 - Textos de marketing fixos em `src/content/site.ts`
 
