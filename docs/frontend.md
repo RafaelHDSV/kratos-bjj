@@ -19,9 +19,10 @@
 - Tailwind 4 (`src/index.css`) + tokens ouro/preto (logo)
 - Tipografia: Cinzel + Source Sans 3
 - Textos: fixos em `src/content/site.ts` (sem edição no admin)
-- CMS (`useCms` / admin): **links**, **horários**, **fotos da equipe** (não feed Instagram)
-- LP: ritmo Renzo-like; WhatsApp só no hero, Fundadores, dúvidas da grade, sticky e FAB
-- Grade: `ScheduleGrid` — matriz dia × horário a partir do CMS
-- Assets: `public/brand/`, `public/gallery/` (professor, equipe…)
+- CMS (`/admin`): links com rótulos humanos (WhatsApp, Instagram, Maps); horários por dia/turma/`type=time` sem observações; só a foto do professor (sem galeria de equipe)
+- LP: Hero → Fundadores → Benefícios (3) → Grade → Professor → FAQ → Local
+- Sem seções Abertura/Modalidades (redundantes)
+- Grade: `ScheduleGrid` — Dom–Sáb; só horas com aula; card com `início – fim`; linhas de hora sobre os cards; linha “agora”
+- Assets: `public/brand/`, `public/gallery/professor-rodrigo.jpg`
 - Build: `scripts/check-whatsapp.mjs` bloqueia WhatsApp placeholder
 - Analytics: `VieiraAnalytics` em `main.tsx` (sem contador de visitas na LP)

@@ -1,13 +1,8 @@
+import { useEffect, useMemo, useState } from 'react'
 import type { ScheduleRow } from '@/lib/supabase/types'
+import { WEEK_DAYS, todayLabel } from '@/lib/schedule/week'
 
-const WEEK_DAYS = [
-  'Segunda',
-  'Terça',
-  'Quarta',
-  'Quinta',
-  'Sexta',
-  'Sábado'
-] as const
+const ROW_PX = 72
 
 /** Cores de turma no escuro — contraste alto, sem copiar a paleta Renzo clara. */
 function cohortTone(cohort: string): string {
@@ -15,17 +10,11 @@ function cohortTone(cohort: string): string {
   if (/infantil|kids|kid/.test(c)) {
     return 'bg-emerald-700 text-emerald-50'
   }
-  if (/teen|adolescente/.test(c)) {
-    return 'bg-sky-700 text-sky-50'
-  }
   if (/feminino|mulher/.test(c)) {
     return 'bg-fuchsia-800 text-fuchsia-50'
   }
-  if (/defesa|ginást|ginast/.test(c)) {
-    return 'bg-orange-700 text-orange-50'
-  }
-  if (/open\s*mat|family/.test(c)) {
-    return 'bg-violet-800 text-violet-50'
+  if (/nogi|no[\s-]?gi/.test(c)) {
+    return 'bg-sky-700 text-sky-50'
   }
   if (/adulto/.test(c)) {
     return 'bg-primary text-primary-foreground'
@@ -33,32 +22,69 @@ function cohortTone(cohort: string): string {
   return 'bg-secondary text-secondary-foreground ring-1 ring-border'
 }
 
-function formatTime(value: string) {
-  return value.slice(0, 5)
+function parseMinutes(value: string): number {
+  const [h, m] = value.slice(0, 5).split(':').map(Number)
+  return h * 60 + (m || 0)
 }
 
-function slotKey(row: Pick<ScheduleRow, 'starts_at' | 'ends_at'>) {
-  return `${formatTime(row.starts_at)}–${formatTime(row.ends_at)}`
+function hourLabel(hour: number) {
+  return `${String(hour).padStart(2, '0')}:00`
 }
 
-function todayLabel(): (typeof WEEK_DAYS)[number] | null {
-  // JS: 0=Dom … 6=Sáb
-  const map: Record<number, (typeof WEEK_DAYS)[number] | null> = {
-    0: null,
-    1: 'Segunda',
-    2: 'Terça',
-    3: 'Quarta',
-    4: 'Quinta',
-    5: 'Sexta',
-    6: 'Sábado'
+function overlapsHour(row: ScheduleRow, hour: number) {
+  const start = parseMinutes(row.starts_at)
+  const end = parseMinutes(row.ends_at)
+  const slotStart = hour * 60
+  const slotEnd = (hour + 1) * 60
+  return start < slotEnd && end > slotStart
+}
+
+/** Só horas que têm pelo menos um treino. */
+function buildActiveHours(rows: ScheduleRow[]): number[] {
+  const set = new Set<number>()
+  for (const row of rows) {
+    const start = parseMinutes(row.starts_at)
+    const end = parseMinutes(row.ends_at)
+    const first = Math.floor(start / 60)
+    const last = Math.ceil(end / 60) - 1
+    for (let h = first; h <= last; h += 1) set.add(h)
   }
-  return map[new Date().getDay()] ?? null
+  return [...set].sort((a, b) => a - b)
 }
 
-function buildSlots(rows: ScheduleRow[]): string[] {
-  const keys = new Set<string>()
-  for (const row of rows) keys.add(slotKey(row))
-  return [...keys].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+/**
+ * Posição Y no eixo da grade (horas ativas empilhadas).
+ * 20:30 numa linha 20:00 → metade da linha; duração em minutos → altura.
+ */
+function eventGeometry(
+  row: ScheduleRow,
+  hours: number[]
+): { top: number; height: number } | null {
+  const start = parseMinutes(row.starts_at)
+  const end = parseMinutes(row.ends_at)
+  if (end <= start) return null
+
+  const startHour = Math.floor(start / 60)
+  const startIdx = hours.indexOf(startHour)
+  if (startIdx === -1) return null
+
+  const offsetInHour = (start % 60) / 60
+  const top = (startIdx + offsetInHour) * ROW_PX
+
+  // Altura real pela duração; se houver buraco de horas omitidas no meio,
+  // ainda usamos minutos de relógio (treinos não saltam horas vazias no meio).
+  const height = Math.max(((end - start) / 60) * ROW_PX, ROW_PX * 0.35)
+
+  return { top, height }
+}
+
+function useNow(tickMs = 30_000) {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), tickMs)
+    return () => window.clearInterval(id)
+  }, [tickMs])
+  return now
 }
 
 type ScheduleGridProps = {
@@ -73,15 +99,28 @@ export function ScheduleGrid({
   doubtsLabel = 'Dúvidas sobre a turma'
 }: ScheduleGridProps) {
   const today = todayLabel()
-  const slots = buildSlots(schedules)
+  const now = useNow()
+  const hours = useMemo(() => buildActiveHours(schedules), [schedules])
 
-  const byDaySlot = new Map<string, ScheduleRow[]>()
-  for (const row of schedules) {
-    const key = `${row.day}|${slotKey(row)}`
-    const list = byDaySlot.get(key) ?? []
-    list.push(row)
-    byDaySlot.set(key, list)
-  }
+  const byDay = useMemo(() => {
+    const map = new Map<string, ScheduleRow[]>()
+    for (const day of WEEK_DAYS) {
+      map.set(
+        day,
+        schedules.filter((row) => row.day === day)
+      )
+    }
+    return map
+  }, [schedules])
+
+  const nowTop = useMemo(() => {
+    if (!today || !hours.length) return null
+    const minutes = now.getHours() * 60 + now.getMinutes()
+    const hour = now.getHours()
+    const idx = hours.indexOf(hour)
+    if (idx === -1) return null
+    return (idx + (minutes % 60) / 60) * ROW_PX
+  }, [today, hours, now])
 
   if (!schedules.length) {
     return (
@@ -91,12 +130,15 @@ export function ScheduleGrid({
     )
   }
 
+  const bodyHeight = hours.length * ROW_PX
+  const colTemplate = `4.5rem repeat(${WEEK_DAYS.length}, minmax(5.5rem, 1fr))`
+
   return (
     <div>
       <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-3 text-sm font-semibold tracking-[0.3em] text-gold uppercase">
-            ( 03 ) — Horários
+            ( 02 ) — Horários
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-4xl leading-none tracking-wide uppercase sm:text-5xl">
             <span className="block text-foreground">Grade de</span>
@@ -117,15 +159,13 @@ export function ScheduleGrid({
 
       <div className="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
         <div
-          className="min-w-[52rem] border-y border-border"
+          className="min-w-[56rem] border-y border-border"
           role="table"
           aria-label="Grade de horários semanal"
         >
           <div
             className="grid border-b border-border"
-            style={{
-              gridTemplateColumns: `7.5rem repeat(${WEEK_DAYS.length}, minmax(6.5rem, 1fr))`
-            }}
+            style={{ gridTemplateColumns: colTemplate }}
             role="row"
           >
             <div
@@ -139,8 +179,10 @@ export function ScheduleGrid({
               return (
                 <div
                   key={day}
-                  className={`px-2 py-4 text-xs font-semibold tracking-[0.18em] uppercase ${
-                    isToday ? 'text-foreground' : 'text-muted-foreground'
+                  className={`px-2 py-4 text-xs font-semibold tracking-[0.14em] uppercase ${
+                    isToday
+                      ? 'bg-gold/5 text-foreground'
+                      : 'text-muted-foreground'
                   }`}
                   role="columnheader"
                 >
@@ -153,50 +195,88 @@ export function ScheduleGrid({
             })}
           </div>
 
-          {slots.map((slot) => (
+          <div
+            className="grid"
+            style={{ gridTemplateColumns: colTemplate }}
+          >
             <div
-              key={slot}
-              className="grid border-b border-border last:border-b-0"
-              style={{
-                gridTemplateColumns: `7.5rem repeat(${WEEK_DAYS.length}, minmax(6.5rem, 1fr))`
-              }}
-              role="row"
+              className="relative border-r border-border"
+              style={{ height: bodyHeight }}
+              aria-hidden
             >
-              <div
-                className="flex items-start px-2 py-4 text-sm tabular-nums text-muted-foreground"
-                role="cell"
-              >
-                {slot}
-              </div>
-              {WEEK_DAYS.map((day) => {
-                const cells = byDaySlot.get(`${day}|${slot}`) ?? []
-                const isToday = day === today
-                return (
-                  <div
-                    key={`${day}-${slot}`}
-                    className={`flex flex-col gap-2 px-2 py-3 ${
-                      isToday ? 'bg-gold/5' : ''
-                    }`}
-                    role="cell"
-                  >
-                    {cells.map((row) => (
+              {hours.map((hour, index) => (
+                <div
+                  key={hour}
+                  className="absolute right-0 left-0 border-b border-border px-2 pt-1.5 text-sm tabular-nums text-muted-foreground last:border-b-0"
+                  style={{ top: index * ROW_PX, height: ROW_PX }}
+                >
+                  {hourLabel(hour)}
+                </div>
+              ))}
+            </div>
+
+            {WEEK_DAYS.map((day) => {
+              const isToday = day === today
+              const rows = byDay.get(day) ?? []
+              return (
+                <div
+                  key={day}
+                  className={`relative border-r border-border last:border-r-0 ${
+                    isToday ? 'bg-gold/5' : ''
+                  }`}
+                  style={{ height: bodyHeight }}
+                  role="cell"
+                >
+                  {rows.map((row) => {
+                    if (!hours.some((h) => overlapsHour(row, h))) return null
+                    const geo = eventGeometry(row, hours)
+                    if (!geo) return null
+                    const startLabel = row.starts_at.slice(0, 5)
+                    const endLabel = row.ends_at.slice(0, 5)
+                    const rangeLabel = `${startLabel} – ${endLabel}`
+                    return (
                       <div
                         key={row.id}
-                        className={`rounded-lg px-2.5 py-2 text-sm leading-snug font-medium ${cohortTone(row.cohort)}`}
-                        title={
-                          row.notes.trim()
-                            ? `${row.cohort} — ${row.notes}`
-                            : row.cohort
-                        }
+                        className={`absolute right-1 left-1 z-[1] flex flex-col justify-center overflow-hidden rounded-md px-2 py-1 text-xs leading-snug font-medium shadow-sm sm:text-sm ${cohortTone(row.cohort)}`}
+                        style={{
+                          top: geo.top,
+                          height: geo.height
+                        }}
+                        title={`${row.cohort} · ${rangeLabel}`}
                       >
-                        <span className="line-clamp-2">{row.cohort}</span>
+                        <span className="line-clamp-2 font-semibold">
+                          {row.cohort}
+                        </span>
+                        <span className="mt-0.5 text-[0.65rem] tabular-nums opacity-90 sm:text-xs">
+                          {rangeLabel}
+                        </span>
                       </div>
-                    ))}
-                  </div>
-                )
-              })}
-            </div>
-          ))}
+                    )
+                  })}
+
+                  {/* Linhas de hora por cima dos cards (ex.: fim das 20h). */}
+                  {hours.map((hour, index) => (
+                    <div
+                      key={`${day}-line-${hour}`}
+                      className="pointer-events-none absolute right-0 left-0 z-[3] border-b border-border"
+                      style={{ top: index * ROW_PX, height: ROW_PX }}
+                    />
+                  ))}
+
+                  {isToday && nowTop !== null ? (
+                    <div
+                      className="pointer-events-none absolute right-0 left-0 z-[4] flex items-center"
+                      style={{ top: nowTop }}
+                      aria-hidden
+                    >
+                      <span className="size-2 shrink-0 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_8px_rgba(201,162,39,0.55)]" />
+                      <span className="h-0.5 flex-1 bg-gold shadow-[0_0_8px_rgba(201,162,39,0.45)]" />
+                    </div>
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>

@@ -13,10 +13,9 @@ const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURICo
 
 const NAV_LINKS = [
   { href: '#fundadores', label: 'Fundadores' },
-  { href: '#beneficios', label: 'Benefícios' },
-  { href: '#modalidades', label: 'Modalidades' },
+  { href: '#beneficios', label: 'Por que treinar' },
   { href: '#horarios', label: 'Horários' },
-  { href: '#equipe', label: 'Equipe' },
+  { href: '#equipe', label: 'Professor' },
   { href: '#local', label: 'Local' }
 ] as const
 
@@ -79,7 +78,6 @@ export function LandingPage() {
   const instagram = links.instagram_url || '#'
   const maps = links.maps_url?.trim() || MAPS_LINK
   const coachPhoto = gallery[0]
-  const teamPhotos = gallery.slice(1)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -188,28 +186,6 @@ export function LandingPage() {
         </header>
 
         <main>
-          <section
-            id="abertura"
-            className="border-b border-border bg-card/50"
-          >
-            <div className="mx-auto grid max-w-6xl gap-6 px-6 py-14 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
-                  Abertura
-                </p>
-                <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl sm:text-3xl">
-                  {SITE.openingTitle}
-                </h2>
-                <p className="mt-3 max-w-xl text-muted-foreground">
-                  {SITE.openingBody}
-                </p>
-              </div>
-              <Button asChild size="lg" variant="outline" className="rounded-full">
-                <a href="#fundadores">{SITE.openingLinkLabel}</a>
-              </Button>
-            </div>
-          </section>
-
           <section id="fundadores" className="mx-auto max-w-6xl px-6 py-20">
             <Eyebrow>{SITE.vipEyebrow}</Eyebrow>
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl text-gold sm:text-4xl">
@@ -236,7 +212,7 @@ export function LandingPage() {
               <p className="mb-12 max-w-2xl text-muted-foreground">
                 {SITE.benefitsIntro}
               </p>
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-6 sm:grid-cols-3">
                 {SITE.benefits.map((item) => (
                   <li
                     key={item.title}
@@ -257,32 +233,6 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="modalidades" className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>( 02 ) Modalidades</Eyebrow>
-            <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-              {SITE.modalitiesTitle}
-            </h2>
-            <p className="mb-10 max-w-2xl text-muted-foreground">
-              {SITE.modalitiesIntro}
-            </p>
-            <div className="grid gap-6 md:grid-cols-3">
-              {SITE.modalities.map((m) => (
-                <article
-                  key={m.title}
-                  className="rounded-lg border border-gold/30 bg-[linear-gradient(160deg,rgba(201,162,39,0.08),transparent_55%)] p-6"
-                >
-                  <p className="text-sm tracking-[0.25em] text-gold">
-                    {m.tag} · {m.subtitle}
-                  </p>
-                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl">
-                    {m.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-muted-foreground">{m.body}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
           <section id="horarios" className="border-y border-border bg-card/30">
             <div className="mx-auto max-w-6xl px-6 py-20">
               <ScheduleGrid
@@ -294,7 +244,7 @@ export function LandingPage() {
           </section>
 
           <section id="equipe" className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>( 04 ) Equipe</Eyebrow>
+            <Eyebrow>( 03 ) Professor</Eyebrow>
             <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
               {SITE.galleryTitle}
             </h2>
@@ -302,9 +252,10 @@ export function LandingPage() {
               <img
                 src={coachPhoto?.url ?? '/gallery/professor-rodrigo.jpg'}
                 alt={coachPhoto?.alt ?? 'Professor Rodrigo — Kratos BJJ'}
-                width={480}
-                height={640}
-                className="aspect-[4/5] w-full max-w-[480px] rounded-lg object-cover ring-1 ring-gold/30"
+                width={1200}
+                height={1600}
+                decoding="async"
+                className="aspect-[3/4] w-full max-w-[480px] rounded-lg object-cover object-top ring-1 ring-gold/30"
               />
               <div className="flex flex-col justify-center">
                 <p className="text-sm tracking-[0.25em] text-gold uppercase">
@@ -326,29 +277,6 @@ export function LandingPage() {
                 </ul>
               </div>
             </div>
-            {teamPhotos.length ? (
-              <div className="mt-10 grid justify-items-center gap-4 sm:grid-cols-2 sm:justify-items-start">
-                {teamPhotos.map((item) => (
-                  <figure
-                    key={item.id}
-                    className="w-full max-w-[360px] overflow-hidden rounded-lg border border-border bg-card"
-                  >
-                    <img
-                      src={item.url}
-                      alt={item.alt}
-                      width={360}
-                      height={640}
-                      className="aspect-[4/5] w-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption className="px-4 py-3 text-sm text-muted-foreground">
-                      {item.alt}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            ) : null}
           </section>
 
           <section id="faq" className="border-y border-border bg-card/40">

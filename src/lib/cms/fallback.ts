@@ -15,67 +15,71 @@ export const FALLBACK_LINKS: LinkRow[] = [
   }
 ]
 
+/** Horários BlueFit (temporário — testes na grade). Turmas: Nogi / Adulto / Infantil / Feminino. */
 export const FALLBACK_SCHEDULES: Omit<ScheduleRow, 'id'>[] = [
   {
     day: 'Segunda',
-    cohort: 'Infantil',
-    starts_at: '18:00',
-    ends_at: '19:00',
+    cohort: 'Adulto',
+    starts_at: '20:30',
+    ends_at: '21:30',
     notes: '',
     sort: 10
   },
   {
-    day: 'Segunda',
-    cohort: 'Adulto',
-    starts_at: '19:30',
-    ends_at: '21:00',
+    day: 'Terça',
+    cohort: 'Infantil',
+    starts_at: '06:00',
+    ends_at: '07:00',
     notes: '',
     sort: 20
   },
   {
-    day: 'Quarta',
-    cohort: 'Infantil',
-    starts_at: '18:00',
-    ends_at: '19:00',
+    day: 'Terça',
+    cohort: 'Adulto',
+    starts_at: '21:00',
+    ends_at: '22:00',
     notes: '',
     sort: 30
   },
   {
     day: 'Quarta',
-    cohort: 'Adulto',
-    starts_at: '19:30',
-    ends_at: '21:00',
+    cohort: 'Nogi',
+    starts_at: '20:30',
+    ends_at: '21:30',
     notes: '',
     sort: 40
   },
   {
-    day: 'Sexta',
-    cohort: 'Adulto',
-    starts_at: '19:30',
-    ends_at: '21:00',
+    day: 'Quinta',
+    cohort: 'Feminino',
+    starts_at: '06:00',
+    ends_at: '07:00',
     notes: '',
     sort: 50
   },
   {
-    day: 'Sábado',
-    cohort: 'Adulto / Open mat',
-    starts_at: '10:00',
-    ends_at: '12:00',
+    day: 'Quinta',
+    cohort: 'Adulto',
+    starts_at: '21:00',
+    ends_at: '22:00',
     notes: '',
     sort: 60
+  },
+  {
+    day: 'Sexta',
+    cohort: 'Adulto',
+    starts_at: '21:00',
+    ends_at: '22:30',
+    notes: '',
+    sort: 70
   }
 ]
 
-/** Só fotos de equipe/professor (não feed do Instagram). */
+/** Foto do professor na LP (não feed do Instagram; sem grade de equipe). */
 export const FALLBACK_GALLERY: Omit<GalleryRow, 'id'>[] = [
   {
     url: '/gallery/professor-rodrigo.jpg',
     alt: 'Professor Rodrigo — Kratos BJJ',
     sort: 10
-  },
-  {
-    url: '/gallery/equipe.jpg',
-    alt: 'Equipe Kratos BJJ',
-    sort: 20
   }
 ]

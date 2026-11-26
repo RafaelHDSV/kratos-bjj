@@ -1,23 +1,49 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { supabase } from '@/lib/supabase/client'
 import type { GalleryRow, ScheduleRow } from '@/lib/supabase/types'
+import { COHORT_PRESETS, WEEK_DAYS, dayRank } from '@/lib/schedule/week'
 import { useAdminSession } from '@/pages/admin/useAdminSession'
 
-const LINK_KEYS = ['whatsapp_url', 'instagram_url', 'maps_url'] as const
+const LINK_FIELDS = [
+  {
+    key: 'whatsapp_url',
+    label: 'WhatsApp',
+    hint: 'Grupo da comunidade ou link de conversa'
+  },
+  {
+    key: 'instagram_url',
+    label: 'Instagram',
+    hint: 'Perfil público da academia'
+  },
+  {
+    key: 'maps_url',
+    label: 'Google Maps',
+    hint: 'Link do endereço no mapa'
+  }
+] as const
+
+type LinkKey = (typeof LINK_FIELDS)[number]['key']
+
+const selectClassName =
+  'border-input bg-background h-9 w-full rounded-md border px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]'
+
+function timeValue(value: string) {
+  return value.slice(0, 5)
+}
 
 export function AdminDashboardPage() {
   const { session, loading } = useAdminSession()
-  const [links, setLinks] = useState<Record<string, string>>({
+  const [links, setLinks] = useState<Record<LinkKey, string>>({
     whatsapp_url: '',
     instagram_url: '',
     maps_url: ''
   })
   const [schedules, setSchedules] = useState<ScheduleRow[]>([])
-  const [gallery, setGallery] = useState<GalleryRow[]>([])
+  const [professor, setProfessor] = useState<GalleryRow | null>(null)
   const [status, setStatus] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -27,18 +53,36 @@ export function AdminDashboardPage() {
       const [linkRes, scheduleRes, galleryRes] = await Promise.all([
         supabase.from('kratos_links').select('key, url'),
         supabase.from('kratos_schedules').select('*').order('sort'),
-        supabase.from('kratos_gallery').select('*').order('sort')
+        supabase.from('kratos_gallery').select('*').order('sort').limit(1)
       ])
       if (linkRes.data) {
         setLinks((prev) => ({
           ...prev,
-          ...Object.fromEntries(linkRes.data.map((r) => [r.key, r.url]))
+          ...Object.fromEntries(
+            linkRes.data
+              .filter((r) =>
+                LINK_FIELDS.some((f) => f.key === r.key)
+              )
+              .map((r) => [r.key, r.url])
+          )
         }))
       }
       if (scheduleRes.data) setSchedules(scheduleRes.data as ScheduleRow[])
-      if (galleryRes.data) setGallery(galleryRes.data as GalleryRow[])
+      if (galleryRes.data?.[0]) {
+        setProfessor(galleryRes.data[0] as GalleryRow)
+      }
     })()
   }, [session])
+
+  const schedulesSorted = useMemo(
+    () =>
+      [...schedules].sort((a, b) => {
+        const byDay = dayRank(a.day) - dayRank(b.day)
+        if (byDay !== 0) return byDay
+        return timeValue(a.starts_at).localeCompare(timeValue(b.starts_at))
+      }),
+    [schedules]
+  )
 
   if (loading) {
     return (
@@ -52,11 +96,20 @@ export function AdminDashboardPage() {
     return <Navigate to="/login" replace />
   }
 
+  function patchSchedule(id: string, patch: Partial<ScheduleRow>) {
+    setSchedules((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, ...patch } : s))
+    )
+  }
+
   async function saveLinks(event: FormEvent) {
     event.preventDefault()
     setBusy(true)
     setStatus(null)
-    const rows = LINK_KEYS.map((key) => ({ key, url: links[key] ?? '' }))
+    const rows = LINK_FIELDS.map(({ key }) => ({
+      key,
+      url: links[key] ?? ''
+    }))
     const { error } = await supabase.from('kratos_links').upsert(rows)
     setBusy(false)
     setStatus(error ? error.message : 'Links salvos.')
@@ -70,9 +123,9 @@ export function AdminDashboardPage() {
       .update({
         day: row.day,
         cohort: row.cohort,
-        starts_at: row.starts_at,
-        ends_at: row.ends_at,
-        notes: row.notes,
+        starts_at: timeValue(row.starts_at),
+        ends_at: timeValue(row.ends_at),
+        notes: '',
         sort: row.sort
       })
       .eq('id', row.id)
@@ -80,17 +133,17 @@ export function AdminDashboardPage() {
     setStatus(error ? error.message : 'Horário atualizado.')
   }
 
-  async function addSchedule() {
+  async function addSchedule(day: (typeof WEEK_DAYS)[number] = 'Segunda') {
     setBusy(true)
     setStatus(null)
     const nextSort = (schedules.at(-1)?.sort ?? 0) + 10
     const { data, error } = await supabase
       .from('kratos_schedules')
       .insert({
-        day: 'Nova',
-        cohort: 'Turma',
-        starts_at: '19:00',
-        ends_at: '20:00',
+        day,
+        cohort: 'Adulto',
+        starts_at: '19:30',
+        ends_at: '21:00',
         notes: '',
         sort: nextSort
       })
@@ -118,27 +171,32 @@ export function AdminDashboardPage() {
     setStatus('Horário removido.')
   }
 
-  async function saveGalleryItem(row: GalleryRow) {
+  async function saveProfessor(event: FormEvent) {
+    event.preventDefault()
+    if (!professor) return
     setBusy(true)
     setStatus(null)
     const { error } = await supabase
       .from('kratos_gallery')
-      .update({ url: row.url, alt: row.alt, sort: row.sort })
-      .eq('id', row.id)
+      .update({
+        url: professor.url,
+        alt: professor.alt || 'Professor Rodrigo — Kratos BJJ',
+        sort: professor.sort
+      })
+      .eq('id', professor.id)
     setBusy(false)
-    setStatus(error ? error.message : 'Foto atualizada.')
+    setStatus(error ? error.message : 'Foto do professor salva.')
   }
 
-  async function addGalleryItem() {
+  async function ensureProfessor() {
     setBusy(true)
     setStatus(null)
-    const nextSort = (gallery.at(-1)?.sort ?? 0) + 10
     const { data, error } = await supabase
       .from('kratos_gallery')
       .insert({
         url: '/gallery/professor-rodrigo.jpg',
-        alt: 'Nova foto da equipe',
-        sort: nextSort
+        alt: 'Professor Rodrigo — Kratos BJJ',
+        sort: 10
       })
       .select('*')
       .single()
@@ -147,26 +205,15 @@ export function AdminDashboardPage() {
       setStatus(error.message)
       return
     }
-    setGallery((prev) => [...prev, data as GalleryRow])
-    setStatus('Foto adicionada — ajuste URL e legenda.')
-  }
-
-  async function removeGalleryItem(id: string) {
-    setBusy(true)
-    setStatus(null)
-    const { error } = await supabase.from('kratos_gallery').delete().eq('id', id)
-    setBusy(false)
-    if (error) {
-      setStatus(error.message)
-      return
-    }
-    setGallery((prev) => prev.filter((g) => g.id !== id))
-    setStatus('Foto removida.')
+    setProfessor(data as GalleryRow)
+    setStatus('Foto do professor criada — ajuste se precisar.')
   }
 
   async function signOut() {
     await supabase.auth.signOut()
   }
+
+  let lastDay: string | null = null
 
   return (
     <div className="min-h-screen bg-background px-6 py-10 text-foreground">
@@ -180,9 +227,7 @@ export function AdminDashboardPage() {
             />
             <div>
               <p className="text-sm tracking-[0.3em] text-gold uppercase">CMS</p>
-              <h1 className="text-2xl font-semibold">
-                Links · Horários · Fotos da equipe
-              </h1>
+              <h1 className="text-2xl font-semibold">Painel Kratos</h1>
             </div>
           </div>
           <div className="flex gap-2">
@@ -196,26 +241,39 @@ export function AdminDashboardPage() {
         </header>
 
         {status ? (
-          <p className="rounded-md border border-border bg-card px-4 py-3 text-sm">
+          <p
+            className="rounded-md border border-border bg-card px-4 py-3 text-sm"
+            role="status"
+          >
             {status}
           </p>
         ) : null}
 
         <form
           onSubmit={saveLinks}
-          className="space-y-4 rounded-lg border border-border bg-card p-6"
+          className="space-y-5 rounded-lg border border-border bg-card p-6"
         >
-          <h2 className="text-lg font-medium text-gold">Links</h2>
-          {LINK_KEYS.map((key) => (
+          <div>
+            <h2 className="text-lg font-medium text-gold">Links</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Aparecem nos botões e no rodapé do site.
+            </p>
+          </div>
+          {LINK_FIELDS.map(({ key, label, hint }) => (
             <div key={key} className="space-y-2">
-              <Label htmlFor={key}>{key}</Label>
+              <Label htmlFor={key}>{label}</Label>
               <Input
                 id={key}
+                type="url"
+                inputMode="url"
+                autoComplete="url"
+                placeholder="https://"
                 value={links[key] ?? ''}
                 onChange={(e) =>
                   setLinks((prev) => ({ ...prev, [key]: e.target.value }))
                 }
               />
+              <p className="text-xs text-muted-foreground">{hint}</p>
             </div>
           ))}
           <Button type="submit" disabled={busy}>
@@ -223,168 +281,202 @@ export function AdminDashboardPage() {
           </Button>
         </form>
 
-        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-medium text-gold">Horários</h2>
+        <section className="space-y-5 rounded-lg border border-border bg-card p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-medium text-gold">Horários</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Montam a grade do site (dia × horário).
+              </p>
+            </div>
             <Button
               type="button"
               disabled={busy}
               onClick={() => void addSchedule()}
             >
-              Adicionar
+              Nova aula
             </Button>
           </div>
-          {schedules.map((row) => (
-            <div
-              key={row.id}
-              className="grid gap-3 rounded-md border border-border p-4 sm:grid-cols-2"
-            >
-              <Input
-                value={row.day}
-                onChange={(e) =>
-                  setSchedules((prev) =>
-                    prev.map((s) =>
-                      s.id === row.id ? { ...s, day: e.target.value } : s
-                    )
-                  )
-                }
-                placeholder="Dia"
-              />
-              <Input
-                value={row.cohort}
-                onChange={(e) =>
-                  setSchedules((prev) =>
-                    prev.map((s) =>
-                      s.id === row.id ? { ...s, cohort: e.target.value } : s
-                    )
-                  )
-                }
-                placeholder="Turma"
-              />
-              <Input
-                value={row.starts_at.slice(0, 5)}
-                onChange={(e) =>
-                  setSchedules((prev) =>
-                    prev.map((s) =>
-                      s.id === row.id ? { ...s, starts_at: e.target.value } : s
-                    )
-                  )
-                }
-                placeholder="Início"
-              />
-              <Input
-                value={row.ends_at.slice(0, 5)}
-                onChange={(e) =>
-                  setSchedules((prev) =>
-                    prev.map((s) =>
-                      s.id === row.id ? { ...s, ends_at: e.target.value } : s
-                    )
-                  )
-                }
-                placeholder="Fim"
-              />
-              <Input
-                className="sm:col-span-2"
-                value={row.notes}
-                onChange={(e) =>
-                  setSchedules((prev) =>
-                    prev.map((s) =>
-                      s.id === row.id ? { ...s, notes: e.target.value } : s
-                    )
-                  )
-                }
-                placeholder="Observações (vazio ou sem “Rascunho” na LP)"
-              />
-              <div className="flex gap-2 sm:col-span-2">
-                <Button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void saveSchedule(row)}
-                >
-                  Salvar
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={busy}
-                  onClick={() => void removeSchedule(row.id)}
-                >
-                  Remover
-                </Button>
-              </div>
-            </div>
-          ))}
+
+          {schedulesSorted.length === 0 ? (
+            <p className="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+              Nenhuma aula cadastrada. Adicione a primeira.
+            </p>
+          ) : null}
+
+          <div className="space-y-3">
+            {schedulesSorted.map((row) => {
+              const showDayHeader = row.day !== lastDay
+              lastDay = row.day
+              const dayInList = WEEK_DAYS.includes(
+                row.day as (typeof WEEK_DAYS)[number]
+              )
+
+              return (
+                <div key={row.id} className="space-y-2">
+                  {showDayHeader ? (
+                    <p className="pt-2 text-xs font-medium tracking-[0.2em] text-gold uppercase">
+                      {row.day || 'Sem dia'}
+                    </p>
+                  ) : null}
+                  <article className="rounded-lg border border-border bg-background/60 p-4">
+                    <div className="grid gap-3 sm:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto_auto]">
+                      <div className="space-y-1.5">
+                        <Label htmlFor={`day-${row.id}`}>Dia</Label>
+                        <select
+                          id={`day-${row.id}`}
+                          className={selectClassName}
+                          value={dayInList ? row.day : ''}
+                          onChange={(e) =>
+                            patchSchedule(row.id, { day: e.target.value })
+                          }
+                        >
+                          {!dayInList ? (
+                            <option value="">Escolher…</option>
+                          ) : null}
+                          {WEEK_DAYS.map((d) => (
+                            <option key={d} value={d}>
+                              {d}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <Label htmlFor={`cohort-${row.id}`}>Turma</Label>
+                        <Input
+                          id={`cohort-${row.id}`}
+                          list={`cohort-presets-${row.id}`}
+                          value={row.cohort}
+                          onChange={(e) =>
+                            patchSchedule(row.id, { cohort: e.target.value })
+                          }
+                          placeholder="Ex.: Adulto"
+                        />
+                        <datalist id={`cohort-presets-${row.id}`}>
+                          {COHORT_PRESETS.map((c) => (
+                            <option key={c} value={c} />
+                          ))}
+                        </datalist>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <Label htmlFor={`start-${row.id}`}>Início</Label>
+                        <Input
+                          id={`start-${row.id}`}
+                          type="time"
+                          value={timeValue(row.starts_at)}
+                          onChange={(e) =>
+                            patchSchedule(row.id, {
+                              starts_at: e.target.value
+                            })
+                          }
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <Label htmlFor={`end-${row.id}`}>Fim</Label>
+                        <Input
+                          id={`end-${row.id}`}
+                          type="time"
+                          value={timeValue(row.ends_at)}
+                          onChange={(e) =>
+                            patchSchedule(row.id, { ends_at: e.target.value })
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={busy}
+                        onClick={() => void saveSchedule(row)}
+                      >
+                        Salvar
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        disabled={busy}
+                        onClick={() => void removeSchedule(row.id)}
+                      >
+                        Remover
+                      </Button>
+                    </div>
+                  </article>
+                </div>
+              )
+            })}
+          </div>
         </section>
 
-        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-medium text-gold">Fotos da equipe</h2>
-            <Button
-              type="button"
-              disabled={busy}
-              onClick={() => void addGalleryItem()}
-            >
-              Adicionar
-            </Button>
+        <section className="space-y-5 rounded-lg border border-border bg-card p-6">
+          <div>
+            <h2 className="text-lg font-medium text-gold">Foto do professor</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Única foto da seção Professor no site.
+            </p>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Professor, equipe e tatame — não use posts do Instagram aqui. Arquivos
-            em <code className="text-xs">public/gallery/</code> ou URL estável.
-            A primeira foto aparece na seção Equipe da LP.
-          </p>
-          {gallery.map((row) => (
-            <div
-              key={row.id}
-              className="grid gap-3 rounded-md border border-border p-4 sm:grid-cols-[96px_1fr]"
+
+          {!professor ? (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Ainda não há foto cadastrada.
+              </p>
+              <Button
+                type="button"
+                disabled={busy}
+                onClick={() => void ensureProfessor()}
+              >
+                Usar foto padrão
+              </Button>
+            </div>
+          ) : (
+            <form
+              onSubmit={saveProfessor}
+              className="grid gap-4 sm:grid-cols-[8rem_1fr]"
             >
               <img
-                src={row.url}
-                alt={row.alt}
-                className="aspect-square w-24 rounded object-cover"
+                src={professor.url}
+                alt={professor.alt || 'Professor'}
+                className="aspect-[4/5] w-32 rounded-lg object-cover ring-1 ring-gold/30"
               />
-              <div className="grid gap-2">
-                <Input
-                  value={row.url}
-                  onChange={(e) =>
-                    setGallery((prev) =>
-                      prev.map((g) =>
-                        g.id === row.id ? { ...g, url: e.target.value } : g
+              <div className="space-y-3">
+                <div className="space-y-2">
+                  <Label htmlFor="professor-url">Endereço da imagem</Label>
+                  <Input
+                    id="professor-url"
+                    value={professor.url}
+                    onChange={(e) =>
+                      setProfessor((prev) =>
+                        prev ? { ...prev, url: e.target.value } : prev
                       )
-                    )
-                  }
-                  placeholder="/gallery/professor-rodrigo.jpg"
-                />
-                <Input
-                  value={row.alt}
-                  onChange={(e) =>
-                    setGallery((prev) =>
-                      prev.map((g) =>
-                        g.id === row.id ? { ...g, alt: e.target.value } : g
-                      )
-                    )
-                  }
-                  placeholder="Texto alternativo"
-                />
-                <div className="flex gap-2">
-                  <Button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => void saveGalleryItem(row)}
-                  >
-                    Salvar
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    disabled={busy}
-                    onClick={() => void removeGalleryItem(row.id)}
-                  >
-                    Remover
-                  </Button>
+                    }
+                    placeholder="/gallery/professor-rodrigo.jpg"
+                  />
                 </div>
+                <div className="space-y-2">
+                  <Label htmlFor="professor-alt">Legenda</Label>
+                  <Input
+                    id="professor-alt"
+                    value={professor.alt}
+                    onChange={(e) =>
+                      setProfessor((prev) =>
+                        prev ? { ...prev, alt: e.target.value } : prev
+                      )
+                    }
+                    placeholder="Professor Rodrigo — Kratos BJJ"
+                  />
+                </div>
+                <Button type="submit" disabled={busy}>
+                  Salvar foto
+                </Button>
               </div>
-            </div>
-          ))}
+            </form>
+          )}
         </section>
       </div>
     </div>

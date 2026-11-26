@@ -15,7 +15,7 @@
 |--------|-----|
 | `kratos_schedules` | Grade de horários |
 | `kratos_links` | `whatsapp_url`, `instagram_url`, `maps_url` |
-| `kratos_gallery` | Fotos da **equipe/professor** (`url`, `alt`, `sort`) — não posts do Instagram |
+| `kratos_gallery` | Foto do **professor** (`url`, `alt`, `sort`) — a LP usa só a primeira; não posts do Instagram |
 | `kratos_site_copy` | Legado no banco; **não** usado pelo front (textos em `site.ts`) |
 
 ## RLS

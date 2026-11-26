@@ -4,23 +4,19 @@ export const SITE = {
   brand: 'Kratos BJJ',
   place: 'Votorantim · SP',
   openingEyebrow: 'Abertura em janeiro de 2027 — Votorantim · SP',
-  openingTitle: 'Grande inauguração · janeiro 2027',
-  openingBody:
-    'Turmas infantil e adulto sob a liderança do Professor Rodrigo. A lista de alunos fundadores abre antes das portas.',
-  openingLinkLabel: 'Ver condições de fundador',
   heroTitle: 'Kratos BJJ',
   heroLead:
-    'Jiu-jitsu em Votorantim sob a liderança do Professor Rodrigo. Disciplina, confiança e evolução — no tatame e fora dele.',
+    'Jiu-jitsu em Votorantim sob a liderança do Professor Rodrigo. Turmas infantil e adulto — disciplina, confiança e evolução no tatame.',
   heroCtaLabel: 'Entrar na comunidade',
   heroSecondaryLabel: 'Instagram',
   vipEyebrow: 'Aluno fundador',
   vipTitle: 'Os fundadores têm condições exclusivas',
   vipBody:
-    'A partir de R$ 99,00 por mês no plano semestral, enquanto houver vaga na turma fundadora. Sem depender só do Instagram.',
+    'A partir de R$ 99,00 por mês no plano semestral, enquanto houver vaga na turma fundadora.',
   vipCtaLabel: 'Quero ser fundador',
-  benefitsTitle: 'Mais que um esporte, um estilo de vida',
+  benefitsTitle: 'Mais que um esporte',
   benefitsIntro:
-    'No tatame da Kratos BJJ o jiu-jitsu vira hábito: disciplina, respeito e evolução constante — para quem começa do zero e para quem já treina.',
+    'No tatame da Kratos BJJ o jiu-jitsu vira hábito — para quem começa do zero e para quem já treina.',
   benefits: [
     {
       n: '01',
@@ -30,67 +26,25 @@ export const SITE = {
     },
     {
       n: '02',
-      eng: 'Calm',
-      title: 'Menos estresse',
-      body: 'Uma hora longe da tela: corpo e cabeça no mesmo treino.'
-    },
-    {
-      n: '03',
-      eng: 'Conditioning',
-      title: 'Condicionamento',
-      body: 'Força, fôlego e mobilidade que aparecem aula após aula.'
-    },
-    {
-      n: '04',
       eng: 'Discipline',
       title: 'Disciplina e respeito',
       body: 'A saudação, a fila, a vez de cada um — hábitos que vão além do tatame.'
     },
     {
-      n: '05',
-      eng: 'Strategy',
-      title: 'Foco e estratégia',
-      body: 'O jiu-jitsu é xadrez com o corpo: pensar antes de forçar.'
-    },
-    {
-      n: '06',
+      n: '03',
       eng: 'Wellness',
-      title: 'Saúde e bem-estar',
-      body: 'Treino seguro, progressivo, com atenção a iniciantes e kids.'
+      title: 'Corpo e mente',
+      body: 'Treino seguro e progressivo, com atenção a iniciantes e kids.'
     }
   ],
-  modalitiesTitle: 'Do primeiro dia à evolução contínua',
-  modalitiesIntro:
-    'Turmas infantil e adulto, para iniciantes e praticantes experientes.',
-  modalities: [
-    {
-      tag: '01',
-      subtitle: 'Kids',
-      title: 'Infantil',
-      body: 'Coordenação, disciplina e prevenção ao bullying num ambiente seguro e acolhedor.'
-    },
-    {
-      tag: '02',
-      subtitle: 'Gi',
-      title: 'Adulto',
-      body: 'Fundamentos, drills e rolagem. Iniciantes e experientes, no ritmo certo.'
-    },
-    {
-      tag: '03',
-      subtitle: 'Self-defense',
-      title: 'Defesa pessoal',
-      body: 'Sair de uma pegada, manter distância, se levantar do chão — com calma e repetição.'
-    }
-  ],
-  coachRole: 'Professor e líder',
+  coachRole: 'Faixa-preta · Fundador',
   coachTitle: 'Professor Rodrigo',
   coachBody:
-    'A Kratos BJJ nasce sob a liderança do Professor Rodrigo. Novidades do tatame e da equipe no Instagram oficial.',
-  coachTags: ['Faixa-preta', 'Votorantim', 'Fundador'],
-  locationEyebrow: '( 05 ) Localização',
+    'À frente da Kratos BJJ em Votorantim, o Professor Rodrigo conduz o tatame com método e exigência: técnica limpa, respeito entre alunos e evolução constante — do primeiro dia no kimono à faixa preta. Turmas infantil, adulto, feminino e nogi sob a mesma liderança.',
+  coachTags: ['Faixa-preta', 'Infantil · Adulto · Nogi', 'Votorantim'],
+  locationEyebrow: '( 04 ) Local',
   locationTitle: 'Treinar perto de casa',
-  locationBody:
-    'Av. São João, 1325 — Bela Vista, Votorantim/SP. Segundo andar. Estamos na região de Sorocaba, com inauguração em janeiro de 2027.',
+  locationBody: 'Av. São João, 1325 — Bela Vista, Votorantim/SP · 2º andar.',
   locationPlace: 'Av. São João, 1325 — Bela Vista',
   locationDetail: 'Votorantim/SP · 2º andar',
   locationMapsLabel: 'Abrir no Google Maps',
@@ -101,22 +55,32 @@ export const SITE = {
       a: 'Sim. As turmas recebem iniciantes; o professor adapta a intensidade e o ritmo.'
     },
     {
-      q: 'A partir de que idade no infantil?',
-      a: 'Há turma infantil e adulta. A faixa etária exata ainda pode ajustar até a inauguração — confira na grade ou na comunidade.'
-    },
-    {
       q: 'Preciso ter kimono no primeiro dia?',
       a: 'Em geral há um período de adaptação antes do kimono oficial. Confirme com a equipe na primeira conversa.'
     },
     {
-      q: 'Como entro na lista VIP / aluno fundador?',
-      a: 'Pelo botão de fundador nesta página ou pela comunidade WhatsApp. O valor (a partir de R$ 99/mês no semestral) é confirmado por lá.'
+      q: 'Tem turma infantil?',
+      a: 'Sim. Há turmas kids e adulto. Horários e faixas etárias estão na grade acima — tire dúvidas no WhatsApp.'
+    },
+    {
+      q: 'A academia já está aberta?',
+      a: 'A inauguração está prevista para janeiro de 2027. Enquanto isso, entre na comunidade no WhatsApp para acompanhar a abertura e as vagas de fundador.'
+    },
+    {
+      q: 'Quanto custa?',
+      a: 'Alunos fundadores têm condições exclusivas a partir de R$ 99,00/mês no plano semestral, enquanto houver vaga. Valores das turmas regulares após a abertura: fale conosco no WhatsApp.'
+    },
+    {
+      q: 'Mulheres podem treinar?',
+      a: 'Sim. O tatame é para todos — iniciante ou avançado, sem distinção. A intensidade acompanha o nível de cada um.'
+    },
+    {
+      q: 'Posso experimentar uma aula?',
+      a: 'Sim. Chame no WhatsApp para agendar uma aula experimental e conhecer o professor e o espaço.'
     }
   ],
-  galleryTitle: 'Equipe e tatame',
-  galleryNote:
-    'Fotos da equipe e do ambiente. Novidades do dia a dia no Instagram.',
+  galleryTitle: 'Professor',
   footerNote:
-    'Kratos BJJ · Av. São João, 1325 — Bela Vista, Votorantim · 2º andar · Inauguração janeiro 2027',
+    'Kratos BJJ · Av. São João, 1325 — Bela Vista, Votorantim · Inauguração janeiro 2027',
   stickyCta: 'WhatsApp'
 } as const

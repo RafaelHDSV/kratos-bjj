@@ -77,6 +77,5 @@ on conflict (key) do nothing;
 -- kratos_site_copy: tabela legada (não lida pelo front). Textos vivem em src/content/site.ts.
 
 insert into public.kratos_gallery (url, alt, sort) values
-  ('/gallery/professor-rodrigo.jpg', 'Professor Rodrigo — Kratos BJJ', 10),
-  ('/gallery/equipe.jpg', 'Equipe Kratos BJJ', 20)
+  ('/gallery/professor-rodrigo.jpg', 'Professor Rodrigo — Kratos BJJ', 10)
 on conflict do nothing;

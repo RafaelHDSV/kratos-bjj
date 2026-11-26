@@ -6,7 +6,7 @@
 
 ## Direção
 
-Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da logo (capacete + KRATOS BJJ), tipografia de display clássica. **Estrutura** inspirada em sites de academia (ex. Renzo Gracie Sorocaba) — hero full-bleed, faixa de abertura, seções numeradas, banda CTA, equipe com papéis, localização, FAB WhatsApp — **sem** clonar paleta/marca Renzo.
+Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da logo (capacete + KRATOS BJJ), tipografia de display clássica. **Estrutura** inspirada em sites de academia (ex. Renzo Gracie Sorocaba) — hero full-bleed, seções numeradas, foto do professor, localização, FAB WhatsApp — **sem** clonar paleta/marca Renzo.
 
 **Tema:** só escuro. `color-scheme: dark` + `--vi-*` fixos (ouro), independente do SO.
 
@@ -15,7 +15,7 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 - Sem roxo/indigo “AI”, sem creme+terracota, sem cards genéricos demais no hero.
 - Sem stock aleatório de academia sem vínculo à marca.
 - Sem azul institucional em links — accent = ouro.
-- Sem feed Instagram na galeria (só fotos de equipe no CMS).
+- Sem feed Instagram na galeria; LP mostra só a foto do professor (sem grade de equipe).
 
 ## Cor
 
@@ -36,19 +36,22 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 ## Layout (ritmo Renzo-like)
 
 1. Nav sticky + menu mobile (sem CTA WhatsApp na barra)
-2. Hero full-bleed + CTA WhatsApp + Instagram
-3. Faixa “Abertura” (info + âncora para `#fundadores`, sem Zap)
-4. Fundadores (preço + **único** CTA WhatsApp no meio da página)
-5. Benefícios → Modalidades → **Grade matriz** (dias × faixas, pills por turma) → Equipe → FAQ → Local
-6. Footer; sticky WhatsApp no mobile (ouro) + FAB desktop (**verde `#25D366`** + glyph oficial, legível)
+2. Hero full-bleed + CTA WhatsApp + Instagram (abertura/inauguração só no eyebrow)
+3. Fundadores (preço + CTA WhatsApp)
+4. Benefícios (**3** cards) → Grade matriz → Professor → FAQ curto → Local
+5. Footer; sticky WhatsApp no mobile (ouro) + FAB desktop (**verde `#25D366`**)
+
+**Fora de propósito (removido):** faixa “Abertura” e “Modalidades” — repetiam hero e a grade.
 
 **CTA WhatsApp:** só hero, seção Fundadores, link “dúvidas” na grade, sticky mobile e FAB. Sem banda mid com o mesmo link duplicado. Glyph: marca Simple Icons (balão + fone), não ícone genérico de chat.
 
 ### Grade de horários
 
-- Layout tipo Renzo (colunas Seg–Sáb, linhas de faixa horária, “· Hoje” no dia atual).
-- Tema escuro Kratos: Adulto = ouro; Infantil = verde; Open mat = violeta; demais por palavra-chave.
-- Dados: `kratos_schedules` via `ScheduleGrid` (`src/components/ScheduleGrid.tsx`).
+- Colunas **Dom–Sáb**; só **horas com treino** (sem linhas vazias).
+- Cada treino = **um card** com altura proporcional à duração; início quebrado (ex. 20:30) no meio da faixa; rótulo `20:30 – 21:30`.
+- Linhas de hora **por cima** dos cards; “· Hoje” + linha dourada do horário atual.
+- Cores: Nogi (azul), Adulto (ouro), Infantil (verde), Feminino (fúcsia) — sem legenda separada.
+- Dados: `kratos_schedules` via `ScheduleGrid`; dias/presets em `src/lib/schedule/week.ts`.
 - Mobile: scroll horizontal da matriz.
 
 ### Mobile / sticky
@@ -66,7 +69,13 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 
 - `public/brand/logo.jpg` — capacete em perfil (única marca; nav, hero, footer, favicon, OG, PWA)
 - `public/brand/hero-atmosphere.jpg` — 1920×1080 (full-bleed desktop)
-- `public/gallery/professor-rodrigo.jpg` (≤ 480 px de largura no layout), `equipe.jpg` (≤ 360 px) — trocar por ≥ 1200 px quando o professor enviar mídia oficial
+- `public/gallery/professor-rodrigo.jpg` — asset ≥ 1200 px de largura; layout ≤ 480 px (retina-ready)
+
+## Admin (`/admin`)
+
+- Links: rótulos **WhatsApp / Instagram / Google Maps** (nunca exibir keys internas).
+- Horários: agrupados por dia; campos Dia (select), Turma (com sugestões), Início/Fim (`type=time`); **sem** campo de observações.
+- Foto: só o professor — um cartão, sem lista de equipe.
 
 ## Code map
 
@@ -74,3 +83,4 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 - Copy: `src/content/site.ts`
 - LP: `src/pages/LandingPage.tsx`
 - Grade: `src/components/ScheduleGrid.tsx`
+- Admin: `src/pages/admin/AdminDashboardPage.tsx`
