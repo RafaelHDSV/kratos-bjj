@@ -12,17 +12,17 @@ const LINK_FIELDS = [
   {
     key: 'whatsapp_url',
     label: 'WhatsApp',
-    hint: 'Grupo da comunidade ou link de conversa'
+    hint: 'Link do grupo ou da conversa usada nos botões do site'
   },
   {
     key: 'instagram_url',
     label: 'Instagram',
-    hint: 'Perfil público da academia'
+    hint: 'Perfil @kratosbjjvotorantim (ou o oficial atual)'
   },
   {
     key: 'maps_url',
     label: 'Google Maps',
-    hint: 'Link do endereço no mapa'
+    hint: 'Link direto do ponto no mapa'
   }
 ] as const
 
@@ -256,7 +256,7 @@ export function AdminDashboardPage() {
           <div>
             <h2 className="text-lg font-medium text-gold">Links</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Aparecem nos botões e no rodapé do site.
+              CTAs do site: WhatsApp, Instagram e mapa.
             </p>
           </div>
           {LINK_FIELDS.map(({ key, label, hint }) => (
@@ -286,7 +286,8 @@ export function AdminDashboardPage() {
             <div>
               <h2 className="text-lg font-medium text-gold">Horários</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Montam a grade do site (dia × horário).
+                Alimentam a grade semanal do site. Turmas: Nogi, Adulto, Infantil,
+                Feminino.
               </p>
             </div>
             <Button
@@ -300,7 +301,7 @@ export function AdminDashboardPage() {
 
           {schedulesSorted.length === 0 ? (
             <p className="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-              Nenhuma aula cadastrada. Adicione a primeira.
+              Nenhuma aula ainda. Use “Nova aula” para montar a grade.
             </p>
           ) : null}
 
@@ -417,14 +418,14 @@ export function AdminDashboardPage() {
           <div>
             <h2 className="text-lg font-medium text-gold">Foto do professor</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Única foto da seção Professor no site.
+              Uma imagem só — aparece na seção do Professor Rodrigo.
             </p>
           </div>
 
           {!professor ? (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">
-                Ainda não há foto cadastrada.
+                Nenhuma foto no CMS. Pode começar pela imagem padrão do site.
               </p>
               <Button
                 type="button"

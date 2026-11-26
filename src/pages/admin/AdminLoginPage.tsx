@@ -59,8 +59,11 @@ export function AdminLoginPage() {
         className="w-full max-w-md space-y-5 rounded-lg border border-border bg-card p-8"
       >
         <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-gold">Admin</p>
-          <h1 className="mt-2 text-2xl font-semibold">Kratos BJJ CMS</h1>
+          <p className="text-sm uppercase tracking-[0.3em] text-gold">Acesso</p>
+          <h1 className="mt-2 text-2xl font-semibold">Painel Kratos BJJ</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Links, horários e foto do professor.
+          </p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">E-mail</Label>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { SITE } from '@/content/site'
 import type { ScheduleRow } from '@/lib/supabase/types'
 import { WEEK_DAYS, todayLabel } from '@/lib/schedule/week'
 
@@ -96,7 +97,7 @@ type ScheduleGridProps = {
 export function ScheduleGrid({
   schedules,
   doubtsHref,
-  doubtsLabel = 'Dúvidas sobre a turma'
+  doubtsLabel = SITE.scheduleDoubtsLabel
 }: ScheduleGridProps) {
   const today = todayLabel()
   const now = useNow()
@@ -124,9 +125,7 @@ export function ScheduleGrid({
 
   if (!schedules.length) {
     return (
-      <p className="text-muted-foreground">
-        Grade em definição — volte em breve.
-      </p>
+      <p className="text-muted-foreground">{SITE.scheduleEmpty}</p>
     )
   }
 

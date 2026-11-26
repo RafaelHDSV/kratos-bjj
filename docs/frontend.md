@@ -18,7 +18,7 @@
 
 - Tailwind 4 (`src/index.css`) + tokens ouro/preto (logo)
 - Tipografia: Cinzel + Source Sans 3
-- Textos: fixos em `src/content/site.ts` (sem edição no admin)
+- Textos: fixos em `src/content/site.ts` (tom espartano; SEO + LP + vazios da grade; sem edição no admin)
 - CMS (`/admin`): links com rótulos humanos (WhatsApp, Instagram, Maps); horários por dia/turma/`type=time` sem observações; só a foto do professor (sem galeria de equipe)
 - LP: Hero → Fundadores → Benefícios (3) → Grade → Professor → FAQ → Local
 - Sem seções Abertura/Modalidades (redundantes)

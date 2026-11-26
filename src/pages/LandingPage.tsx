@@ -87,7 +87,7 @@ export function LandingPage() {
 
   return (
     <>
-      <Seo title="Kratos BJJ | Jiu-jitsu Votorantim" description={SITE.heroLead} />
+      <Seo title={SITE.seoTitle} description={SITE.seoDescription} />
       <div className="min-h-screen bg-background text-foreground">
         <nav className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
@@ -238,7 +238,7 @@ export function LandingPage() {
               <ScheduleGrid
                 schedules={schedules}
                 doubtsHref={whatsapp}
-                doubtsLabel="Dúvidas sobre a turma"
+                doubtsLabel={SITE.scheduleDoubtsLabel}
               />
             </div>
           </section>
