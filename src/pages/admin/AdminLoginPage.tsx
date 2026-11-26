@@ -71,6 +71,7 @@ export function AdminLoginPage() {
             id="email"
             type="email"
             autoComplete="username"
+            className="border-gold/30 bg-background focus-visible:border-gold/50"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -82,6 +83,7 @@ export function AdminLoginPage() {
             id="password"
             type="password"
             autoComplete="current-password"
+            className="border-gold/30 bg-background focus-visible:border-gold/50"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

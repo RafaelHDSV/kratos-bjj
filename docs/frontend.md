@@ -23,7 +23,7 @@
 - LP: Hero → Fundadores → Benefícios → Grade → Professor → Preços → Local → FAQ
 - CTAs de plano: `whatsappHref` (`src/lib/whatsapp.ts`) com mensagem pronta; se o CMS for grupo (`chat.whatsapp.com`), usa `wa.me/?text=`
 - Sem seções Abertura/Modalidades (redundantes)
-- Grade: `ScheduleGrid` — Dom–Sáb; só horas com aula; card com `início – fim`; linhas de hora sobre os cards; linha “agora”
+- Grade: `ScheduleGrid` — Dom–Sáb; só horas com aula; card com `início – fim` (`text-xs`); turmas via `cohortTone` (AA); linhas de hora sobre os cards; linha “agora”
 - Assets: `public/brand/`, `public/gallery/professor-rodrigo.jpg`
 - Build: `scripts/check-whatsapp.mjs` bloqueia WhatsApp placeholder
 - Analytics: `VieiraAnalytics` em `main.tsx` (sem contador de visitas na LP)

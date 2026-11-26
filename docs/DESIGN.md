@@ -52,7 +52,8 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 - Colunas **Dom–Sáb**; só **horas com treino**; **faixa vazia** entre manhã e noite quando há buraco no eixo.
 - Cada treino = **um card** com altura proporcional à duração; início quebrado (ex. 20:30) no meio da faixa; rótulo `20:30 – 21:30`.
 - Linhas de hora **por cima** dos cards; **linha dourada “agora”** na hora real (ex. 03:40); se a hora não tiver aula, a grade **cria a faixa vazia** dela.
-- Cores: Nogi (azul), Adulto (ouro), Infantil (verde), Feminino (fúcsia) — sem legenda separada.
+- Cores: Nogi (azul escuro + texto branco), Adulto (ouro), Infantil (verde escuro + texto branco), Feminino (fúcsia escuro + texto branco) — contraste AA nos rótulos da grade; sem legenda separada.
+- Sticky WhatsApp (mobile): seções longas (ex. Fundadores) pedem `pb` extra para o preço/CTA não ficarem sob a barra.
 - Dados: `kratos_schedules` via `ScheduleGrid`; dias/presets em `src/lib/schedule/week.ts`.
 - Mobile: scroll horizontal da matriz.
 

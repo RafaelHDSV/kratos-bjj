@@ -285,7 +285,10 @@ export function LandingPage() {
         </header>
 
         <main>
-          <section id="fundadores" className="mx-auto max-w-6xl px-6 py-20">
+          <section
+            id="fundadores"
+            className="mx-auto max-w-6xl px-6 py-20 pb-28 md:pb-20"
+          >
             <div className="overflow-hidden rounded-xl border border-gold/35 bg-[linear-gradient(135deg,rgba(201,162,39,0.12)_0%,rgba(26,26,26,0.95)_42%,rgba(10,10,10,0.98)_100%)] ring-1 ring-gold/20">
               <div className="grid gap-0 lg:grid-cols-[1.15fr_minmax(0,22rem)]">
                 <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
@@ -542,7 +545,7 @@ export function LandingPage() {
                         {plan.name}
                       </h3>
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase ${
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-[0.14em] uppercase ${
                           plan.featured
                             ? 'border-gold/50 text-gold'
                             : 'border-border text-muted-foreground'
@@ -562,7 +565,7 @@ export function LandingPage() {
                           {plan.priceSuffix}
                         </span>
                       </p>
-                      <p className="mt-2 text-xs tracking-[0.14em] text-muted-foreground uppercase">
+                      <p className="mt-2 text-sm tracking-[0.12em] text-muted-foreground uppercase">
                         {plan.period}
                       </p>
                     </div>
@@ -600,7 +603,7 @@ export function LandingPage() {
                 ))}
               </ul>
 
-              <p className="mt-8 text-center text-xs text-muted-foreground">
+              <p className="mt-8 text-center text-sm text-muted-foreground">
                 {SITE.pricingNote}
               </p>
             </div>
@@ -722,7 +725,7 @@ export function LandingPage() {
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="inline-flex min-h-8 items-center hover:text-gold"
+                      className="inline-flex min-h-11 items-center hover:text-gold"
                     >
                       {item.label}
                     </a>
@@ -740,7 +743,7 @@ export function LandingPage() {
                     href={whatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-8 items-center hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     WhatsApp
                   </a>
@@ -750,7 +753,7 @@ export function LandingPage() {
                     href={instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-8 items-center hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     Instagram
                   </a>
@@ -758,7 +761,7 @@ export function LandingPage() {
                 <li>
                   <a
                     href="#local"
-                    className="inline-flex min-h-8 items-center hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     Localização
                   </a>
@@ -766,7 +769,7 @@ export function LandingPage() {
                 <li>
                   <Link
                     to="/privacidade"
-                    className="inline-flex min-h-8 items-center hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     Privacidade
                   </Link>
@@ -774,7 +777,7 @@ export function LandingPage() {
                 <li>
                   <Link
                     to="/termos"
-                    className="inline-flex min-h-8 items-center hover:text-gold"
+                    className="inline-flex min-h-11 items-center hover:text-gold"
                   >
                     Termos
                   </Link>

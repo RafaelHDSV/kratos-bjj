@@ -291,7 +291,7 @@ export function ScheduleGrid({
                           <span className="line-clamp-2 font-semibold">
                             {row.cohort}
                           </span>
-                          <span className="mt-0.5 text-[0.65rem] tabular-nums opacity-90 sm:text-xs">
+                          <span className="mt-0.5 text-xs tabular-nums text-inherit">
                             {rangeLabel}
                           </span>
                         </div>
