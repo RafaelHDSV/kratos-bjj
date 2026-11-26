@@ -41,6 +41,75 @@ export const SITE = {
   ],
   vipCtaLabel: 'Quero ser fundador',
   vipCtaHint: 'Fale no WhatsApp e reserve sua vaga',
+  pricingEyebrow: '( 02 ) Preços',
+  pricingTitleLine1: 'Planos claros.',
+  pricingTitleLine2: 'Sem surpresa no tatame.',
+  pricingIntro:
+    'Fundador com valor fechado agora. Turmas regulares: confirme no WhatsApp o plano que cabe na sua rotina.',
+  pricingNote: 'Valores em reais. Mensalidade no plano indicado — tire dúvidas antes de matricular.',
+  pricingPlans: [
+    {
+      id: 'fundador',
+      name: 'Fundador',
+      badge: 'Vagas limitadas',
+      price: '99',
+      pricePrefix: 'R$',
+      priceSuffix: '/mês',
+      period: 'Plano semestral',
+      featured: true,
+      features: [
+        'Condição exclusiva pré-inauguração',
+        'Acesso às turmas conforme grade',
+        'Contato direto na comunidade WhatsApp'
+      ],
+      cta: 'Quero ser fundador'
+    },
+    {
+      id: 'adulto',
+      name: 'Adulto',
+      badge: 'Regular',
+      price: null,
+      priceLabel: 'Sob consulta',
+      period: 'Mensal ou pacote',
+      featured: false,
+      features: [
+        'Turmas Adulto e Nogi',
+        'Iniciante ao avançado',
+        'Horários na grade semanal'
+      ],
+      cta: 'Consultar no WhatsApp'
+    },
+    {
+      id: 'infantil',
+      name: 'Infantil',
+      badge: 'Kids',
+      price: null,
+      priceLabel: 'Sob consulta',
+      period: 'Mensal ou pacote',
+      featured: false,
+      features: [
+        'Turma Kids com ritmo próprio',
+        'Foco em disciplina e coordenação',
+        'Orientação para pais no WhatsApp'
+      ],
+      cta: 'Consultar no WhatsApp'
+    },
+    {
+      id: 'feminino',
+      name: 'Feminino',
+      badge: 'Regular',
+      price: null,
+      priceLabel: 'Sob consulta',
+      period: 'Mensal ou pacote',
+      featured: false,
+      features: [
+        'Turma Feminino dedicada',
+        'Ambiente seguro e progressivo',
+        'Encaixe na grade conforme vagas'
+      ],
+      cta: 'Consultar no WhatsApp'
+    }
+  ],
   benefitsTitle: 'Por que o tatame muda o jogo',
   benefitsTitleLine1: 'Por que o tatame',
   benefitsTitleLine2: 'muda o jogo',
@@ -98,7 +167,7 @@ export const SITE = {
   coachQuote:
     'Técnica limpa, ritmo honesto e respeito ao parceiro. O resto é treino.',
   coachInstagramLabel: 'Ver no Instagram',
-  locationEyebrow: '( 04 ) Local',
+  locationEyebrow: '( 05 ) Local',
   locationTitle: 'Tatame em Votorantim',
   locationBody:
     'Av. São João, 1325 — Bela Vista, Votorantim/SP · 2º andar. Fácil de chegar; o restante é compromisso com o treino.',

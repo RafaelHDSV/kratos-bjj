@@ -145,7 +145,7 @@ export function ScheduleGrid({
               aria-hidden
               className="inline-block h-px w-8 bg-gradient-to-r from-gold to-transparent"
             />
-            ( 02 ) — Horários
+            ( 03 ) — Horários
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-4xl leading-none tracking-wide uppercase sm:text-5xl">
             <span className="block text-foreground">Grade de</span>

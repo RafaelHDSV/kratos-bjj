@@ -17,7 +17,7 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 - Sem azul institucional em links — accent = ouro.
 - Sem feed Instagram na galeria; LP mostra só a foto do professor (sem grade de equipe).
 - Visuais extras: só marca (logo/foto), ícones Lucide e ornamentos ouro (`.kb-mat`, `.kb-frame`, `.kb-rail`) — sem ilustrações genéricas nem gráficos decorativos vazios.
-- Fundos de seção **alternados**: preto liso ↔ `.kb-mat` (Fundadores preto → Benefícios mat → Horários preto → Professor mat → Local preto → FAQ mat).
+- Fundos de seção **alternados**: preto liso ↔ `.kb-mat` (Fundadores → Benefícios mat → Preços → Horários mat → Professor → Local mat → FAQ).
 
 ## Cor
 

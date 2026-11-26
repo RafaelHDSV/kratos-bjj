@@ -4,6 +4,7 @@ import {
   BadgeCheck,
   CalendarClock,
   CalendarDays,
+  Check,
   ChevronDown,
   CircleHelp,
   Flame,
@@ -13,6 +14,7 @@ import {
   Shield,
   Target,
   Users,
+  Wallet,
   X,
   type LucideIcon
 } from 'lucide-react'
@@ -34,6 +36,7 @@ const NAV_LINKS: {
 }[] = [
   { href: '#fundadores', label: 'Fundadores', icon: BadgeCheck },
   { href: '#beneficios', label: 'Por que treinar', icon: Shield },
+  { href: '#precos', label: 'Preços', icon: Wallet },
   { href: '#horarios', label: 'Horários', icon: CalendarClock },
   { href: '#equipe', label: 'Professor', icon: Award },
   { href: '#local', label: 'Local', icon: MapPin }
@@ -396,7 +399,108 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="horarios" className="border-y border-border bg-background">
+          <section id="precos" className="border-y border-border bg-background">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <SectionIcon icon={Wallet} label="Preços" />
+                  <Eyebrow>{SITE.pricingEyebrow}</Eyebrow>
+                  <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl lg:text-5xl">
+                    <span className="block text-foreground">
+                      {SITE.pricingTitleLine1}
+                    </span>
+                    <span className="block text-muted-foreground">
+                      {SITE.pricingTitleLine2}
+                    </span>
+                  </h2>
+                </div>
+                <p className="max-w-md text-muted-foreground lg:pb-1 lg:text-right">
+                  {SITE.pricingIntro}
+                </p>
+              </div>
+
+              <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                {SITE.pricingPlans.map((plan) => (
+                  <li
+                    key={plan.id}
+                    className={`flex flex-col rounded-lg border p-6 ${
+                      plan.featured
+                        ? 'border-gold/50 bg-[linear-gradient(160deg,rgba(201,162,39,0.16)_0%,rgba(26,26,26,0.95)_55%)] ring-1 ring-gold/25'
+                        : 'border-border bg-card/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-[family-name:var(--font-display)] text-xl tracking-wide">
+                        {plan.name}
+                      </h3>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase ${
+                          plan.featured
+                            ? 'border-gold/50 text-gold'
+                            : 'border-border text-muted-foreground'
+                        }`}
+                      >
+                        {plan.badge}
+                      </span>
+                    </div>
+
+                    <div className="mt-5">
+                      {plan.price ? (
+                        <p className="flex items-baseline gap-1 font-[family-name:var(--font-display)] text-gold">
+                          <span className="text-lg">{plan.pricePrefix}</span>
+                          <span className="text-5xl leading-none tracking-tight">
+                            {plan.price}
+                          </span>
+                          <span className="text-sm text-muted-foreground">
+                            {plan.priceSuffix}
+                          </span>
+                        </p>
+                      ) : (
+                        <p className="font-[family-name:var(--font-display)] text-2xl text-foreground">
+                          {plan.priceLabel}
+                        </p>
+                      )}
+                      <p className="mt-2 text-xs tracking-[0.14em] text-muted-foreground uppercase">
+                        {plan.period}
+                      </p>
+                    </div>
+
+                    <ul className="mt-6 flex flex-1 flex-col gap-2.5">
+                      {plan.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex gap-2 text-sm text-muted-foreground"
+                        >
+                          <Check
+                            className="mt-0.5 size-4 shrink-0 text-gold"
+                            aria-hidden
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Button
+                      asChild
+                      className="mt-8 w-full rounded-full"
+                      variant={plan.featured ? 'default' : 'outline'}
+                    >
+                      <a href={whatsapp} target="_blank" rel="noreferrer">
+                        <WhatsAppIcon className="size-4" />
+                        {plan.cta}
+                      </a>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 text-center text-xs text-muted-foreground">
+                {SITE.pricingNote}
+              </p>
+            </div>
+          </section>
+
+          <section id="horarios" className="kb-mat border-y border-border bg-card/30">
             <div className="mx-auto max-w-6xl px-6 py-20">
               <ScheduleGrid
                 schedules={schedules}
@@ -406,10 +510,10 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="equipe" className="kb-mat border-y border-border bg-card/30">
+          <section id="equipe" className="border-y border-border bg-background">
             <div className="mx-auto max-w-6xl px-6 py-20">
               <SectionIcon icon={Award} label="Professor" />
-              <Eyebrow>( 03 ) Professor</Eyebrow>
+              <Eyebrow>( 04 ) Professor</Eyebrow>
               <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
                 {SITE.galleryTitle}
               </h2>
@@ -483,49 +587,53 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="local" className="mx-auto max-w-6xl px-6 py-20">
-            <SectionIcon icon={MapPin} label="Local" />
-            <Eyebrow>{SITE.locationEyebrow}</Eyebrow>
-            <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
-              {SITE.locationTitle}
-            </h2>
-            <p className="max-w-2xl text-muted-foreground">{SITE.locationBody}</p>
-            <div className="kb-frame mt-8 overflow-hidden rounded-lg border border-gold/25 bg-card ring-1 ring-gold/10">
-              <div className="flex flex-wrap items-center gap-4 border-b border-border p-5">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
-                  <MapPin className="size-5" aria-hidden />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-[family-name:var(--font-display)] text-lg">
-                    {SITE.locationPlace}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {SITE.locationDetail}
-                  </p>
+          <section id="local" className="kb-mat border-y border-border bg-card/30">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <SectionIcon icon={MapPin} label="Local" />
+              <Eyebrow>{SITE.locationEyebrow}</Eyebrow>
+              <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
+                {SITE.locationTitle}
+              </h2>
+              <p className="max-w-2xl text-muted-foreground">
+                {SITE.locationBody}
+              </p>
+              <div className="kb-frame mt-8 overflow-hidden rounded-lg border border-gold/25 bg-card ring-1 ring-gold/10">
+                <div className="flex flex-wrap items-center gap-4 border-b border-border p-5">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+                    <MapPin className="size-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-[family-name:var(--font-display)] text-lg">
+                      {SITE.locationPlace}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {SITE.locationDetail}
+                    </p>
+                  </div>
+                  <Button asChild variant="outline" className="rounded-full">
+                    <a href={maps} target="_blank" rel="noreferrer">
+                      {SITE.locationMapsLabel}
+                    </a>
+                  </Button>
                 </div>
-                <Button asChild variant="outline" className="rounded-full">
-                  <a href={maps} target="_blank" rel="noreferrer">
-                    {SITE.locationMapsLabel}
-                  </a>
-                </Button>
-              </div>
-              <div className="relative aspect-[16/10] w-full border-t border-border bg-background sm:aspect-[21/9]">
-                <iframe
-                  title="Mapa — Kratos BJJ"
-                  src={MAPS_EMBED}
-                  className="absolute inset-0 size-full border-0 grayscale-[0.15] contrast-[1.05]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
+                <div className="relative aspect-[16/10] w-full border-t border-border bg-background sm:aspect-[21/9]">
+                  <iframe
+                    title="Mapa — Kratos BJJ"
+                    src={MAPS_EMBED}
+                    className="absolute inset-0 size-full border-0 grayscale-[0.15] contrast-[1.05]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
               </div>
             </div>
           </section>
 
-          <section id="faq" className="kb-mat border-t border-border bg-card/40">
+          <section id="faq" className="border-t border-border bg-background">
             <div className="mx-auto max-w-3xl px-6 py-20">
               <SectionIcon icon={CircleHelp} label="Perguntas frequentes" />
-              <Eyebrow>( 05 ) FAQ</Eyebrow>
+              <Eyebrow>( 06 ) FAQ</Eyebrow>
               <h2 className="mb-8 font-[family-name:var(--font-display)] text-3xl">
                 {SITE.faqTitle}
               </h2>
