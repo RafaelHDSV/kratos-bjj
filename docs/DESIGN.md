@@ -57,7 +57,7 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 ### Mobile / sticky
 
 - Hero: padding inferior ≥ sticky (~5.5 rem + safe-area) para CTAs não colarem na barra.
-- Footer: `pb-28` no mobile; links com `min-h-11` (alvo ≥ 44 px).
+- Footer: `pb-28` no mobile; links do rodapé mais compactos (`min-h-8`).
 - Mapa: wrapper do iframe com `border-t` + `bg-background` (não `bg-muted` colado no card).
 
 ### Analytics

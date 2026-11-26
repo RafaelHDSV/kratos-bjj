@@ -368,17 +368,20 @@ export function LandingPage() {
               <p className="mt-4 max-w-sm text-sm text-muted-foreground">
                 {SITE.footerNote}
               </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                © {new Date().getFullYear()} Kratos BJJ
+              </p>
             </div>
             <div>
               <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
                 Navegação
               </p>
-              <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
+              <ul className="mt-3 space-y-0 text-sm text-muted-foreground">
                 {NAV_LINKS.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="inline-flex min-h-11 items-center hover:text-gold"
+                      className="inline-flex min-h-8 items-center hover:text-gold"
                     >
                       {item.label}
                     </a>
@@ -390,13 +393,13 @@ export function LandingPage() {
               <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
                 Contato
               </p>
-              <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
+              <ul className="mt-3 space-y-0 text-sm text-muted-foreground">
                 <li>
                   <a
                     href={whatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center hover:text-gold"
+                    className="inline-flex min-h-8 items-center hover:text-gold"
                   >
                     WhatsApp
                   </a>
@@ -406,7 +409,7 @@ export function LandingPage() {
                     href={instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center hover:text-gold"
+                    className="inline-flex min-h-8 items-center hover:text-gold"
                   >
                     Instagram
                   </a>
@@ -414,7 +417,7 @@ export function LandingPage() {
                 <li>
                   <a
                     href="#local"
-                    className="inline-flex min-h-11 items-center hover:text-gold"
+                    className="inline-flex min-h-8 items-center hover:text-gold"
                   >
                     Localização
                   </a>
@@ -422,7 +425,7 @@ export function LandingPage() {
                 <li>
                   <Link
                     to="/privacidade"
-                    className="inline-flex min-h-11 items-center hover:text-gold"
+                    className="inline-flex min-h-8 items-center hover:text-gold"
                   >
                     Privacidade
                   </Link>
@@ -430,16 +433,13 @@ export function LandingPage() {
                 <li>
                   <Link
                     to="/termos"
-                    className="inline-flex min-h-11 items-center hover:text-gold"
+                    className="inline-flex min-h-8 items-center hover:text-gold"
                   >
                     Termos
                   </Link>
                 </li>
               </ul>
             </div>
-          </div>
-          <div className="mx-auto mt-10 flex max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
-            <p>© {new Date().getFullYear()} Kratos BJJ</p>
           </div>
         </footer>
 
