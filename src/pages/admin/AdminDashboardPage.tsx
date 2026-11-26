@@ -1,3 +1,4 @@
+import { Plus, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
@@ -14,7 +15,7 @@ import {
   PRICE_FIELDS,
   type PriceKey
 } from '@/lib/cms/pricing'
-import { cohortTone } from '@/lib/schedule/cohort'
+import { cohortBar, cohortTone } from '@/lib/schedule/cohort'
 import { COHORT_PRESETS, WEEK_DAYS, dayRank } from '@/lib/schedule/week'
 import { supabase } from '@/lib/supabase/client'
 import type { GalleryRow, ScheduleRow } from '@/lib/supabase/types'
@@ -41,10 +42,53 @@ const LINK_FIELDS = [
 type LinkKey = (typeof LINK_FIELDS)[number]['key']
 
 const timeInputClassName =
-  'border-input bg-background/80 h-8 w-full min-w-0 rounded-md border px-1.5 text-xs tabular-nums shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]'
+  'border-input bg-background h-9 w-full min-w-0 rounded-md border px-2 text-sm tabular-nums shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]'
 
 function timeValue(value: string) {
   return value.slice(0, 5)
+}
+
+function CohortPicker({
+  value,
+  onChange
+}: {
+  value: string
+  onChange: (cohort: string) => void
+}) {
+  const known = COHORT_PRESETS.includes(
+    value as (typeof COHORT_PRESETS)[number]
+  )
+  return (
+    <div className="flex flex-wrap gap-1" role="group" aria-label="Turma">
+      {!known ? (
+        <button
+          type="button"
+          className={`rounded px-2 py-1 text-[0.65rem] font-semibold ring-1 ring-border ${cohortTone(value)}`}
+          aria-pressed
+        >
+          {value}
+        </button>
+      ) : null}
+      {COHORT_PRESETS.map((cohort) => {
+        const active = value === cohort
+        return (
+          <button
+            key={cohort}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(cohort)}
+            className={`rounded px-2 py-1 text-[0.65rem] font-semibold transition-opacity ${
+              active
+                ? cohortTone(cohort)
+                : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
+            }`}
+          >
+            {cohort}
+          </button>
+        )
+      })}
+    </div>
+  )
 }
 
 export function AdminDashboardPage() {
@@ -130,6 +174,7 @@ export function AdminDashboardPage() {
 
   const previewUrl = resolveProfessorUrl(professorUrlDraft)
   const previewAlt = resolveProfessorAlt(professorAltDraft)
+  const usingDefaultPhoto = !professorUrlDraft.trim()
 
   if (loading) {
     return (
@@ -397,43 +442,59 @@ export function AdminDashboardPage() {
           </Button>
         </form>
 
-        <section className="space-y-4 rounded-lg border border-border bg-card p-6">
-          <div>
-            <h2 className="text-lg font-medium text-gold">Horários</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Grade Dom–Sáb como no site. Edite o card da aula e salve.
-            </p>
+        <section className="space-y-5 rounded-lg border border-border bg-card p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-lg tracking-wide text-gold">
+                Horários
+              </h2>
+              <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+                Grade Dom–Sáb como no site. Escolha a turma pelas cores, ajuste
+                o horário e salve o card.
+              </p>
+            </div>
+            <ul className="flex flex-wrap gap-1.5" aria-label="Cores das turmas">
+              {COHORT_PRESETS.map((cohort) => (
+                <li
+                  key={cohort}
+                  className={`rounded px-2 py-0.5 text-[0.65rem] font-semibold ${cohortTone(cohort)}`}
+                >
+                  {cohort}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="-mx-2 overflow-x-auto px-2">
+          <div className="-mx-2 overflow-x-auto px-2 pb-1">
             <div
-              className="min-w-[56rem] border-y border-border"
+              className="min-w-[64rem] overflow-hidden rounded-lg border border-border bg-background/40"
               role="table"
               aria-label="Editor da grade semanal"
             >
               <div
-                className="grid border-b border-border"
+                className="grid border-b border-border bg-card/80"
                 style={{
-                  gridTemplateColumns: `repeat(${WEEK_DAYS.length}, minmax(7.5rem, 1fr))`
+                  gridTemplateColumns: `repeat(${WEEK_DAYS.length}, minmax(8.75rem, 1fr))`
                 }}
               >
                 {WEEK_DAYS.map((day) => (
                   <div
                     key={day}
-                    className="flex items-center justify-between gap-1 border-r border-border px-2 py-3 last:border-r-0"
+                    className="flex items-center justify-between gap-2 border-r border-border px-2.5 py-3 last:border-r-0"
                   >
-                    <span className="text-[0.65rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                    <span className="text-[0.7rem] font-semibold tracking-[0.16em] text-foreground uppercase">
                       {day.slice(0, 3)}
                     </span>
                     <Button
                       type="button"
                       size="sm"
                       variant="outline"
-                      className="h-7 px-2 text-[0.65rem]"
+                      className="h-7 gap-1 border-gold/30 px-2 text-[0.65rem] text-gold hover:bg-gold/10"
                       disabled={busy}
                       onClick={() => void addSchedule(day)}
                     >
-                      +
+                      <Plus className="size-3" aria-hidden />
+                      Aula
                     </Button>
                   </div>
                 ))}
@@ -442,7 +503,7 @@ export function AdminDashboardPage() {
               <div
                 className="grid items-start"
                 style={{
-                  gridTemplateColumns: `repeat(${WEEK_DAYS.length}, minmax(7.5rem, 1fr))`
+                  gridTemplateColumns: `repeat(${WEEK_DAYS.length}, minmax(8.75rem, 1fr))`
                 }}
               >
                 {WEEK_DAYS.map((day) => {
@@ -450,76 +511,84 @@ export function AdminDashboardPage() {
                   return (
                     <div
                       key={day}
-                      className="min-h-[12rem] space-y-2 border-r border-border p-2 last:border-r-0"
+                      className="min-h-[14rem] space-y-2.5 border-r border-border p-2.5 last:border-r-0"
                     >
                       {rows.length === 0 ? (
-                        <p className="px-1 py-6 text-center text-[0.65rem] text-muted-foreground/80">
-                          Sem aula
-                        </p>
+                        <div className="flex h-full min-h-[11rem] flex-col items-center justify-center rounded-md border border-dashed border-border/80 bg-muted/10 px-2 py-8 text-center">
+                          <p className="text-[0.7rem] text-muted-foreground">
+                            Sem aula
+                          </p>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void addSchedule(day)}
+                            className="mt-2 text-[0.65rem] font-medium text-gold underline-offset-2 hover:underline disabled:opacity-50"
+                          >
+                            Adicionar
+                          </button>
+                        </div>
                       ) : null}
                       {rows.map((row) => (
                         <article
                           key={row.id}
-                          className="overflow-hidden rounded-md border border-border bg-background/70 shadow-sm"
+                          className="overflow-hidden rounded-lg border border-border bg-card shadow-[0_1px_0_rgba(201,162,39,0.08)]"
                         >
                           <div
-                            className={`px-2 py-1.5 text-[0.7rem] font-semibold ${cohortTone(row.cohort)}`}
-                          >
-                            <select
-                              className="w-full border-0 bg-transparent text-[0.7rem] font-semibold outline-none"
+                            className={`h-1.5 w-full ${cohortBar(row.cohort)}`}
+                            aria-hidden
+                          />
+                          <div className="space-y-3 p-2.5">
+                            <CohortPicker
                               value={row.cohort}
-                              onChange={(e) =>
-                                patchSchedule(row.id, {
-                                  cohort: e.target.value
-                                })
+                              onChange={(cohort) =>
+                                patchSchedule(row.id, { cohort })
                               }
-                            >
-                              {!COHORT_PRESETS.includes(
-                                row.cohort as (typeof COHORT_PRESETS)[number]
-                              ) ? (
-                                <option value={row.cohort}>{row.cohort}</option>
-                              ) : null}
-                              {COHORT_PRESETS.map((c) => (
-                                <option key={c} value={c}>
-                                  {c}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                          <div className="space-y-1.5 p-2">
-                            <div className="grid grid-cols-2 gap-1">
-                              <Input
-                                type="time"
-                                className={timeInputClassName}
-                                value={timeValue(row.starts_at)}
-                                onChange={(e) =>
-                                  patchSchedule(row.id, {
-                                    starts_at: e.target.value
-                                  })
-                                }
-                                aria-label={`Início ${day}`}
-                              />
-                              <Input
-                                type="time"
-                                className={timeInputClassName}
-                                value={timeValue(row.ends_at)}
-                                onChange={(e) =>
-                                  patchSchedule(row.id, {
-                                    ends_at: e.target.value
-                                  })
-                                }
-                                aria-label={`Fim ${day}`}
-                              />
+                            />
+                            <div className="grid grid-cols-2 gap-2">
+                              <div className="space-y-1">
+                                <Label
+                                  htmlFor={`start-${row.id}`}
+                                  className="text-[0.65rem] tracking-wide text-muted-foreground uppercase"
+                                >
+                                  Início
+                                </Label>
+                                <Input
+                                  id={`start-${row.id}`}
+                                  type="time"
+                                  className={timeInputClassName}
+                                  value={timeValue(row.starts_at)}
+                                  onChange={(e) =>
+                                    patchSchedule(row.id, {
+                                      starts_at: e.target.value
+                                    })
+                                  }
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label
+                                  htmlFor={`end-${row.id}`}
+                                  className="text-[0.65rem] tracking-wide text-muted-foreground uppercase"
+                                >
+                                  Fim
+                                </Label>
+                                <Input
+                                  id={`end-${row.id}`}
+                                  type="time"
+                                  className={timeInputClassName}
+                                  value={timeValue(row.ends_at)}
+                                  onChange={(e) =>
+                                    patchSchedule(row.id, {
+                                      ends_at: e.target.value
+                                    })
+                                  }
+                                />
+                              </div>
                             </div>
-                            <p className="text-center text-[0.65rem] tabular-nums text-muted-foreground">
-                              {timeValue(row.starts_at)} –{' '}
-                              {timeValue(row.ends_at)}
-                            </p>
-                            <div className="flex gap-1">
+                            <div className="flex gap-1.5">
                               <Button
                                 type="button"
                                 size="sm"
-                                className="h-7 flex-1 px-2 text-[0.65rem]"
+                                className="h-8 flex-1 text-xs"
                                 disabled={busy}
                                 onClick={() => void saveSchedule(row)}
                               >
@@ -529,11 +598,12 @@ export function AdminDashboardPage() {
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-7 px-2 text-[0.65rem]"
+                                className="h-8 px-2.5 text-muted-foreground hover:border-destructive/40 hover:text-destructive"
                                 disabled={busy}
+                                aria-label={`Remover aula de ${day}`}
                                 onClick={() => void removeSchedule(row.id)}
                               >
-                                ✕
+                                <Trash2 className="size-3.5" aria-hidden />
                               </Button>
                             </div>
                           </div>
@@ -549,43 +619,83 @@ export function AdminDashboardPage() {
 
         <section className="mx-auto w-full max-w-3xl space-y-5 rounded-lg border border-border bg-card p-6">
           <div>
-            <h2 className="text-lg font-medium text-gold">Foto do professor</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-lg tracking-wide text-gold">
+              Foto do professor
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              URL vazia mantém a foto padrão do site. Preencha só para
-              sobrescrever.
+              A prévia ao lado é o que o visitante vê no site.
+            </p>
+          </div>
+
+          <div className="rounded-md border border-gold/25 bg-gold/5 px-4 py-3 text-sm text-muted-foreground">
+            <p>
+              <span className="font-medium text-foreground">Campo vazio</span>{' '}
+              = usa a foto oficial do site (arquivo interno). Não apague a
+              imagem: só deixe o endereço em branco.
+            </p>
+            <p className="mt-1.5">
+              <span className="font-medium text-foreground">
+                Com um link
+              </span>{' '}
+              (https://… ou caminho público) a prévia e o site passam a usar
+              essa imagem no lugar da padrão.
             </p>
           </div>
 
           <form
             onSubmit={saveProfessor}
-            className="grid gap-4 sm:grid-cols-[8rem_1fr]"
+            className="grid gap-5 sm:grid-cols-[9rem_1fr]"
           >
-            <img
-              src={previewUrl}
-              alt={previewAlt}
-              className="aspect-[4/5] w-32 rounded-lg object-cover ring-1 ring-gold/30"
-            />
-            <div className="space-y-3">
+            <div className="space-y-2">
+              <div className="relative">
+                <img
+                  src={previewUrl}
+                  alt={previewAlt}
+                  className="aspect-[4/5] w-36 rounded-lg object-cover ring-1 ring-gold/30"
+                />
+                {usingDefaultPhoto ? (
+                  <span className="absolute top-2 left-2 rounded bg-background/90 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-gold uppercase ring-1 ring-gold/40">
+                    Padrão
+                  </span>
+                ) : (
+                  <span className="absolute top-2 left-2 rounded bg-background/90 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-foreground uppercase ring-1 ring-border">
+                    Personalizada
+                  </span>
+                )}
+              </div>
+              <p className="text-[0.7rem] leading-snug text-muted-foreground">
+                {usingDefaultPhoto
+                  ? 'Prévia da foto padrão do site.'
+                  : 'Prévia da URL que você digitou.'}
+              </p>
+            </div>
+            <div className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="professor-url">Endereço da imagem</Label>
                 <Input
                   id="professor-url"
                   value={professorUrlDraft}
                   onChange={(e) => setProfessorUrlDraft(e.target.value)}
-                  placeholder="Vazio = foto padrão"
+                  placeholder="Deixe vazio para a foto padrão"
                 />
                 <p className="text-xs text-muted-foreground">
-                  Padrão: <code className="text-[0.7rem]">{DEFAULT_PROFESSOR_URL}</code>
+                  Arquivo padrão:{' '}
+                  <code className="rounded bg-muted/40 px-1 py-0.5 text-[0.7rem] text-foreground/90">
+                    {DEFAULT_PROFESSOR_URL}
+                  </code>
                 </p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="professor-alt">Legenda</Label>
+                <Label htmlFor="professor-alt">Legenda (acessibilidade)</Label>
                 <Input
                   id="professor-alt"
                   value={professorAltDraft}
                   onChange={(e) => setProfessorAltDraft(e.target.value)}
                   placeholder={DEFAULT_PROFESSOR_ALT}
                 />
+                <p className="text-xs text-muted-foreground">
+                  Vazio usa a legenda padrão do professor.
+                </p>
               </div>
               <Button type="submit" disabled={busy}>
                 Salvar foto

@@ -19,7 +19,7 @@
 - Tailwind 4 (`src/index.css`) + tokens ouro/preto (logo)
 - Tipografia: Cinzel + Source Sans 3
 - Textos: fixos em `src/content/site.ts` (tom espartano; SEO + LP + vazios da grade; sem edição no admin)
-- CMS (`/admin`): links; preços (4 planos → `kratos_site_copy`); grade Dom–Sáb; foto do professor com URL vazia = padrão (`resolveProfessorUrl`)
+- CMS (`/admin`): links; preços (`kratos_site_copy`); grade Dom–Sáb com chips de turma (cores LP); foto do professor — URL vazia = padrão (callout + badge na prévia)
 - LP: Hero → Fundadores → Benefícios → Grade → Professor → Preços → Local → FAQ
 - CTAs de plano: `whatsappHref` (`src/lib/whatsapp.ts`) com mensagem pronta; se o CMS for grupo (`chat.whatsapp.com`), usa `wa.me/?text=`
 - Sem seções Abertura/Modalidades (redundantes)
