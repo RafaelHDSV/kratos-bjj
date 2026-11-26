@@ -42,72 +42,76 @@ export const SITE = {
   vipCtaLabel: 'Quero ser fundador',
   vipCtaHint: 'Fale no WhatsApp e reserve sua vaga',
   pricingEyebrow: '( 02 ) Preços',
-  pricingTitleLine1: 'Planos claros.',
-  pricingTitleLine2: 'Sem surpresa no tatame.',
+  pricingTitleLine1: 'Um tatame.',
+  pricingTitleLine2: 'Três formas de pagar.',
   pricingIntro:
-    'Fundador com valor fechado agora. Turmas regulares: confirme no WhatsApp o plano que cabe na sua rotina.',
-  pricingNote: 'Valores em reais. Mensalidade no plano indicado — tire dúvidas antes de matricular.',
+    'As turmas (Infantil, Adulto, Feminino e Nogi) seguem os mesmos planos. Fundador é condição à parte, só enquanto houver vaga.',
+  pricingNote:
+    'Valores em reais. Mesmo acesso às turmas em qualquer plano regular — muda só o período de pagamento.',
   pricingPlans: [
     {
       id: 'fundador',
       name: 'Fundador',
-      badge: 'Vagas limitadas',
+      badge: 'Exclusivo',
       price: '99',
       pricePrefix: 'R$',
       priceSuffix: '/mês',
-      period: 'Plano semestral',
+      period: 'Semestral · vagas limitadas',
       featured: true,
       features: [
-        'Condição exclusiva pré-inauguração',
-        'Acesso às turmas conforme grade',
-        'Contato direto na comunidade WhatsApp'
+        'Condição pré-inauguração',
+        'Mesmas turmas da grade',
+        'Vaga na comunidade WhatsApp'
       ],
       cta: 'Quero ser fundador'
     },
     {
-      id: 'adulto',
-      name: 'Adulto',
+      id: 'mensal',
+      name: 'Mensal',
       badge: 'Regular',
-      price: null,
-      priceLabel: 'Sob consulta',
-      period: 'Mensal ou pacote',
+      price: '100',
+      pricePrefix: 'R$',
+      priceSuffix: '/mês',
+      period: 'Pagamento mês a mês',
       featured: false,
       features: [
-        'Turmas Adulto e Nogi',
-        'Iniciante ao avançado',
-        'Horários na grade semanal'
+        'Infantil, Adulto, Feminino e Nogi',
+        'Flexibilidade de renovação',
+        'Sem fidelidade longa'
       ],
-      cta: 'Consultar no WhatsApp'
+      cta: 'Quero o mensal'
     },
     {
-      id: 'infantil',
-      name: 'Infantil',
-      badge: 'Kids',
-      price: null,
-      priceLabel: 'Sob consulta',
-      period: 'Mensal ou pacote',
+      id: 'trimestral',
+      name: 'Trimestral',
+      badge: 'Regular',
+      price: '129',
+      pricePrefix: 'R$',
+      priceSuffix: '',
+      period: 'Valor do plano · 3 meses',
       featured: false,
       features: [
-        'Turma Kids com ritmo próprio',
-        'Foco em disciplina e coordenação',
-        'Orientação para pais no WhatsApp'
+        'Infantil, Adulto, Feminino e Nogi',
+        'Mesmo acesso em todas as turmas',
+        'Pagamento único do trimestre'
       ],
-      cta: 'Consultar no WhatsApp'
+      cta: 'Quero o trimestral'
     },
     {
-      id: 'feminino',
-      name: 'Feminino',
+      id: 'semestral',
+      name: 'Semestral',
       badge: 'Regular',
-      price: null,
-      priceLabel: 'Sob consulta',
-      period: 'Mensal ou pacote',
+      price: '149',
+      pricePrefix: 'R$',
+      priceSuffix: '',
+      period: 'Valor do plano · 6 meses',
       featured: false,
       features: [
-        'Turma Feminino dedicada',
-        'Ambiente seguro e progressivo',
-        'Encaixe na grade conforme vagas'
+        'Infantil, Adulto, Feminino e Nogi',
+        'Mesmo acesso em todas as turmas',
+        'Pagamento único do semestre'
       ],
-      cta: 'Consultar no WhatsApp'
+      cta: 'Quero o semestral'
     }
   ],
   benefitsTitle: 'Por que o tatame muda o jogo',
@@ -194,7 +198,7 @@ export const SITE = {
     },
     {
       q: 'Quanto custa?',
-      a: 'Fundadores: a partir de R$ 99/mês no plano semestral, enquanto houver vaga. Valores das turmas regulares após a abertura — fale conosco no WhatsApp.'
+      a: 'Fundador: R$ 99/mês no semestral, enquanto houver vaga. Demais alunos: R$ 100 mensal, R$ 129 trimestral ou R$ 149 semestral — o mesmo valor para qualquer turma (Infantil, Adulto, Feminino ou Nogi).'
     },
     {
       q: 'Mulheres podem treinar?',
