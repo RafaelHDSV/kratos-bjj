@@ -2,8 +2,10 @@ import { Seo } from '@vieira/institucional'
 import {
   Award,
   BadgeCheck,
+  CalendarClock,
   CalendarDays,
   ChevronDown,
+  CircleHelp,
   Flame,
   ListChecks,
   MapPin,
@@ -25,13 +27,17 @@ const MAPS_QUERY = 'Av. São João, 1325 - Bela Vista, Votorantim - SP'
 const MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&hl=pt-BR&z=16&output=embed`
 const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`
 
-const NAV_LINKS = [
-  { href: '#fundadores', label: 'Fundadores' },
-  { href: '#beneficios', label: 'Por que treinar' },
-  { href: '#horarios', label: 'Horários' },
-  { href: '#equipe', label: 'Professor' },
-  { href: '#local', label: 'Local' }
-] as const
+const NAV_LINKS: {
+  href: string
+  label: string
+  icon: LucideIcon
+}[] = [
+  { href: '#fundadores', label: 'Fundadores', icon: BadgeCheck },
+  { href: '#beneficios', label: 'Por que treinar', icon: Shield },
+  { href: '#horarios', label: 'Horários', icon: CalendarClock },
+  { href: '#equipe', label: 'Professor', icon: Award },
+  { href: '#local', label: 'Local', icon: MapPin }
+]
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -80,9 +86,31 @@ function BrandMark({ className }: { className?: string }) {
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-3 text-sm font-semibold tracking-[0.3em] text-gold uppercase">
+    <p className="mb-3 flex items-center gap-3 text-sm font-semibold tracking-[0.3em] text-gold uppercase">
+      <span
+        aria-hidden
+        className="inline-block h-px w-8 bg-gradient-to-r from-gold to-transparent"
+      />
       {children}
     </p>
+  )
+}
+
+function SectionIcon({
+  icon: Icon,
+  label
+}: {
+  icon: LucideIcon
+  label: string
+}) {
+  return (
+    <span
+      className="mb-4 inline-flex size-11 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold"
+      title={label}
+    >
+      <Icon className="size-5" aria-hidden />
+      <span className="sr-only">{label}</span>
+    </span>
   )
 }
 
@@ -140,12 +168,20 @@ export function LandingPage() {
                 Kratos BJJ
               </span>
             </a>
-            <div className="hidden items-center gap-5 text-sm font-medium tracking-wide text-muted-foreground uppercase lg:flex">
-              {NAV_LINKS.map((item) => (
-                <a key={item.href} href={item.href} className="hover:text-gold">
-                  {item.label}
-                </a>
-              ))}
+            <div className="hidden items-center gap-4 text-sm font-medium tracking-wide text-muted-foreground uppercase xl:gap-5 lg:flex">
+              {NAV_LINKS.map((item) => {
+                const Icon = item.icon
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 hover:text-gold"
+                  >
+                    <Icon className="size-3.5 shrink-0 opacity-80" aria-hidden />
+                    {item.label}
+                  </a>
+                )
+              })}
             </div>
             <Button
               type="button"
@@ -165,17 +201,21 @@ export function LandingPage() {
               className="border-t border-border px-6 py-4 lg:hidden"
             >
               <ul className="flex flex-col gap-1">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      className="flex min-h-11 items-center text-sm font-medium tracking-wide text-muted-foreground uppercase hover:text-gold"
-                      onClick={closeMenu}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                {NAV_LINKS.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        className="flex min-h-11 items-center gap-2.5 text-sm font-medium tracking-wide text-muted-foreground uppercase hover:text-gold"
+                        onClick={closeMenu}
+                      >
+                        <Icon className="size-4 shrink-0 text-gold/80" aria-hidden />
+                        {item.label}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           ) : null}
@@ -183,7 +223,7 @@ export function LandingPage() {
 
         <header
           id="topo"
-          className="relative isolate min-h-[92vh] overflow-hidden border-b border-border"
+          className="kb-frame relative isolate h-[calc(100dvh-4.5rem)] max-h-[calc(100dvh-4.5rem)] overflow-hidden border-b border-border"
         >
           <img
             src="/brand/hero-atmosphere.jpg"
@@ -197,15 +237,15 @@ export function LandingPage() {
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.45)_0%,rgba(10,10,10,0.88)_65%,#0a0a0a_100%),radial-gradient(ellipse_at_top,rgba(201,162,39,0.18),transparent_55%)]"
           />
-          <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end gap-6 px-6 pt-28 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:gap-8 sm:pb-20">
-            <BrandMark className="kb-fade-up size-24 rounded-full object-cover ring-2 ring-gold/60 sm:size-32" />
+          <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end gap-4 overflow-hidden px-6 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:gap-6 sm:pb-12 md:pb-16">
+            <BrandMark className="kb-fade-up size-20 rounded-full object-cover ring-2 ring-gold/60 sm:size-28" />
             <p className="kb-fade-up text-sm font-semibold tracking-[0.22em] text-gold uppercase">
               {SITE.openingEyebrow}
             </p>
-            <h1 className="kb-fade-up font-[family-name:var(--font-display)] text-5xl font-bold tracking-wide text-foreground uppercase sm:text-7xl">
+            <h1 className="kb-fade-up font-[family-name:var(--font-display)] text-4xl font-bold tracking-wide text-foreground uppercase sm:text-6xl lg:text-7xl">
               {SITE.heroTitle}
             </h1>
-            <p className="kb-fade-up-delay max-w-2xl text-lg text-muted-foreground sm:text-xl">
+            <p className="kb-fade-up-delay max-w-2xl text-base text-muted-foreground sm:text-lg lg:text-xl">
               {SITE.heroLead}
             </p>
             <div className="kb-fade-up-delay flex flex-wrap gap-3">
@@ -299,11 +339,12 @@ export function LandingPage() {
 
           <section
             id="beneficios"
-            className="border-y border-border bg-card/40"
+            className="kb-mat border-y border-border bg-card/40"
           >
             <div className="mx-auto max-w-6xl px-6 py-20">
               <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-2xl">
+                  <SectionIcon icon={Shield} label="Por que treinar" />
                   <Eyebrow>( 01 ) Por que treinar</Eyebrow>
                   <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl lg:text-5xl">
                     <span className="block text-foreground">
@@ -355,7 +396,7 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="horarios" className="border-y border-border bg-card/30">
+          <section id="horarios" className="border-y border-border bg-background">
             <div className="mx-auto max-w-6xl px-6 py-20">
               <ScheduleGrid
                 schedules={schedules}
@@ -365,8 +406,9 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="equipe" className="border-y border-border bg-card/30">
+          <section id="equipe" className="kb-mat border-y border-border bg-card/30">
             <div className="mx-auto max-w-6xl px-6 py-20">
+              <SectionIcon icon={Award} label="Professor" />
               <Eyebrow>( 03 ) Professor</Eyebrow>
               <h2 className="mb-10 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
                 {SITE.galleryTitle}
@@ -442,14 +484,17 @@ export function LandingPage() {
           </section>
 
           <section id="local" className="mx-auto max-w-6xl px-6 py-20">
+            <SectionIcon icon={MapPin} label="Local" />
             <Eyebrow>{SITE.locationEyebrow}</Eyebrow>
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
               {SITE.locationTitle}
             </h2>
             <p className="max-w-2xl text-muted-foreground">{SITE.locationBody}</p>
-            <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card">
+            <div className="kb-frame mt-8 overflow-hidden rounded-lg border border-gold/25 bg-card ring-1 ring-gold/10">
               <div className="flex flex-wrap items-center gap-4 border-b border-border p-5">
-                <MapPin className="size-6 shrink-0 text-gold" aria-hidden />
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+                  <MapPin className="size-5" aria-hidden />
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-[family-name:var(--font-display)] text-lg">
                     {SITE.locationPlace}
@@ -477,8 +522,10 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="faq" className="border-t border-border bg-card/40">
+          <section id="faq" className="kb-mat border-t border-border bg-card/40">
             <div className="mx-auto max-w-3xl px-6 py-20">
+              <SectionIcon icon={CircleHelp} label="Perguntas frequentes" />
+              <Eyebrow>( 05 ) FAQ</Eyebrow>
               <h2 className="mb-8 font-[family-name:var(--font-display)] text-3xl">
                 {SITE.faqTitle}
               </h2>
@@ -488,7 +535,7 @@ export function LandingPage() {
                   return (
                     <li
                       key={item.q}
-                      className="rounded-lg border border-border bg-background/70"
+                      className="kb-rail rounded-lg border border-border bg-background/70 pl-3 transition-[border-color] duration-150 hover:border-gold/35"
                     >
                       <button
                         type="button"
@@ -496,13 +543,18 @@ export function LandingPage() {
                         onClick={() => setOpenFaq(open ? null : index)}
                         aria-expanded={open}
                       >
-                        <span className="font-medium">{item.q}</span>
+                        <span className="flex min-w-0 items-start gap-3">
+                          <span className="mt-0.5 font-[family-name:var(--font-display)] text-sm text-gold/70 tabular-nums">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span className="font-medium">{item.q}</span>
+                        </span>
                         <ChevronDown
                           className={`size-5 shrink-0 text-gold transition ${open ? 'rotate-180' : ''}`}
                         />
                       </button>
                       {open ? (
-                        <p className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
+                        <p className="border-t border-border px-4 py-3 pl-[3.25rem] text-sm text-muted-foreground">
                           {item.a}
                         </p>
                       ) : null}

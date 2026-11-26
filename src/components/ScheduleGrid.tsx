@@ -1,3 +1,4 @@
+import { CalendarClock } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { SITE } from '@/content/site'
 import type { ScheduleRow } from '@/lib/supabase/types'
@@ -136,7 +137,14 @@ export function ScheduleGrid({
     <div>
       <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="mb-3 text-sm font-semibold tracking-[0.3em] text-gold uppercase">
+          <span className="mb-4 inline-flex size-11 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+            <CalendarClock className="size-5" aria-hidden />
+          </span>
+          <p className="mb-3 flex items-center gap-3 text-sm font-semibold tracking-[0.3em] text-gold uppercase">
+            <span
+              aria-hidden
+              className="inline-block h-px w-8 bg-gradient-to-r from-gold to-transparent"
+            />
             ( 02 ) — Horários
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-4xl leading-none tracking-wide uppercase sm:text-5xl">

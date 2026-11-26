@@ -142,3 +142,67 @@
 .kb-cta-pulse {
   animation: kb-gold-pulse 2.4s ease-out infinite;
 }
+
+/* Textura leve de tatame — só atmosfera, sem competir com conteúdo. */
+.kb-mat {
+  background-image:
+    linear-gradient(rgba(232, 197, 71, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 197, 71, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.kb-rail {
+  position: relative;
+}
+
+.kb-rail::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(232, 197, 71, 0.75),
+    transparent
+  );
+}
+
+.kb-frame {
+  position: relative;
+}
+
+.kb-frame::before,
+.kb-frame::after {
+  content: '';
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-color: rgba(232, 197, 71, 0.55);
+  pointer-events: none;
+}
+
+.kb-frame::before {
+  top: 0.75rem;
+  left: 0.75rem;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.kb-frame::after {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-fade-up,
+  .kb-fade-up-delay,
+  .kb-cta-pulse {
+    animation: none !important;
+  }
+}
