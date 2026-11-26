@@ -1,6 +1,8 @@
 import { Seo } from '@vieira/institucional'
 import {
   Award,
+  BadgeCheck,
+  CalendarDays,
   ChevronDown,
   Flame,
   ListChecks,
@@ -101,6 +103,12 @@ const BENEFIT_ICONS: Record<
   shield: Shield,
   list: ListChecks,
   flame: Flame
+}
+
+const VIP_ICONS: Record<(typeof SITE.vipPerks)[number]['icon'], LucideIcon> = {
+  calendar: CalendarDays,
+  badge: BadgeCheck,
+  users: Users
 }
 
 export function LandingPage() {
@@ -218,17 +226,75 @@ export function LandingPage() {
 
         <main>
           <section id="fundadores" className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>{SITE.vipEyebrow}</Eyebrow>
-            <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl text-gold sm:text-4xl">
-              {SITE.vipTitle}
-            </h2>
-            <p className="max-w-2xl text-muted-foreground">{SITE.vipBody}</p>
-            <Button asChild className="mt-8 rounded-full">
-              <a href={whatsapp} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" />
-                {SITE.vipCtaLabel}
-              </a>
-            </Button>
+            <div className="overflow-hidden rounded-xl border border-gold/35 bg-[linear-gradient(135deg,rgba(201,162,39,0.12)_0%,rgba(26,26,26,0.95)_42%,rgba(10,10,10,0.98)_100%)] ring-1 ring-gold/20">
+              <div className="grid gap-0 lg:grid-cols-[1.15fr_minmax(0,22rem)]">
+                <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
+                  <Eyebrow>{SITE.vipEyebrow}</Eyebrow>
+                  <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-wide sm:text-4xl lg:text-5xl">
+                    <span className="block text-foreground">
+                      {SITE.vipTitleLine1}
+                    </span>
+                    <span className="block text-gold">{SITE.vipTitleLine2}</span>
+                  </h2>
+                  <p className="mt-5 max-w-xl text-muted-foreground">
+                    {SITE.vipBody}
+                  </p>
+
+                  <ul className="mt-8 space-y-4">
+                    {SITE.vipPerks.map((perk) => {
+                      const Icon = VIP_ICONS[perk.icon]
+                      return (
+                        <li key={perk.title} className="flex gap-3">
+                          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md border border-gold/35 bg-gold/10 text-gold">
+                            <Icon className="size-4" aria-hidden />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="font-medium text-foreground">
+                              {perk.title}
+                            </p>
+                            <p className="mt-0.5 text-sm text-muted-foreground">
+                              {perk.body}
+                            </p>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+
+                <aside className="flex flex-col justify-between border-t border-gold/25 bg-background/55 p-8 sm:p-10 lg:border-t-0 lg:border-l lg:border-gold/25">
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
+                      A partir de
+                    </p>
+                    <p className="mt-3 flex items-baseline gap-1 font-[family-name:var(--font-display)] text-gold">
+                      <span className="text-2xl">{SITE.vipPricePrefix}</span>
+                      <span className="text-6xl leading-none tracking-tight sm:text-7xl">
+                        {SITE.vipPrice}
+                      </span>
+                      <span className="text-lg text-muted-foreground">
+                        {SITE.vipPriceSuffix}
+                      </span>
+                    </p>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      {SITE.vipPriceNote}
+                    </p>
+                  </div>
+
+                  <div className="mt-10 space-y-3">
+                    <Button asChild size="lg" className="w-full rounded-full">
+                      <a href={whatsapp} target="_blank" rel="noreferrer">
+                        <WhatsAppIcon className="size-5" />
+                        {SITE.vipCtaLabel}
+                      </a>
+                    </Button>
+                    <p className="text-center text-xs text-muted-foreground">
+                      {SITE.vipCtaHint}
+                    </p>
+                  </div>
+                </aside>
+              </div>
+            </div>
           </section>
 
           <section

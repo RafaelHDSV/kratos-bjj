@@ -37,7 +37,7 @@ Academia de BJJ com identidade **espartana**: preto profundo, ouro metálico da 
 
 1. Nav sticky + menu mobile (sem CTA WhatsApp na barra)
 2. Hero full-bleed + CTA WhatsApp + Instagram (abertura/inauguração só no eyebrow)
-3. Fundadores (preço + CTA WhatsApp)
+3. Fundadores (painel ouro: perks + preço grande R$ 99 + CTA WhatsApp)
 4. Benefícios (**3** cards com ícone + número + gloss EN) → Grade → Professor (4 pilares) → Local → FAQ
 5. Footer; sticky WhatsApp no mobile (ouro) + FAB desktop (**verde `#25D366`**)
 

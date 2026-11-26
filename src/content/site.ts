@@ -14,9 +14,33 @@ export const SITE = {
   heroSecondaryLabel: 'Instagram',
   vipEyebrow: 'Turma fundadora',
   vipTitle: 'Quem chega primeiro, treina com condição de fundador',
+  vipTitleLine1: 'Chegou cedo.',
+  vipTitleLine2: 'Treina como fundador.',
   vipBody:
-    'Plano semestral a partir de R$ 99/mês enquanto houver vaga. Garanta seu lugar antes da inauguração e acompanhe a abertura pelo WhatsApp.',
+    'Vagas limitadas antes da inauguração em janeiro de 2027. Condição especial no plano semestral — depois, o valor regular.',
+  vipPrice: '99',
+  vipPricePrefix: 'R$',
+  vipPriceSuffix: '/mês',
+  vipPriceNote: 'Plano semestral · enquanto houver vaga',
+  vipPerks: [
+    {
+      icon: 'calendar',
+      title: 'Antes da abertura',
+      body: 'Garanta a vaga agora e acompanhe cada passo até o tatame abrir.'
+    },
+    {
+      icon: 'badge',
+      title: 'Condição de fundador',
+      body: 'Preço de quem ajuda a levantar a academia — não é promoção eterna.'
+    },
+    {
+      icon: 'users',
+      title: 'Turma inicial',
+      body: 'Grupo menor, contato direto com o professor e ritmo de quem começa junto.'
+    }
+  ],
   vipCtaLabel: 'Quero ser fundador',
+  vipCtaHint: 'Fale no WhatsApp e reserve sua vaga',
   benefitsTitle: 'Por que o tatame muda o jogo',
   benefitsTitleLine1: 'Por que o tatame',
   benefitsTitleLine2: 'muda o jogo',
