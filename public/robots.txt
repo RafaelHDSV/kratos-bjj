@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /admin
 
-Sitemap: https://kratos-bjj.getvieira.com/sitemap.xml
+Sitemap: https://kratos-bjj.vercel.app/sitemap.xml
