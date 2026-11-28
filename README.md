@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Landing da academia com WhatsApp na frente e CMS leve no Supabase.</strong><br>
-  Visitantes e pais em Votorantim · o professor atualiza links, horários e preços sem deploy.
+  <strong>Site da academia de jiu-jitsu Kratos BJJ, em Votorantim: horários, preços e a comunidade do WhatsApp num só lugar.</strong><br>
+  O professor edita links, horários e preços por um painel, sem depender de deploy.
 </p>
 
 <p align="center">

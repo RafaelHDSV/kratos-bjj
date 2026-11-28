@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Academy landing with WhatsApp up front and a light CMS on Supabase.</strong><br>
-  Visitors and parents in Votorantim · the coach updates links, schedule and prices without a deploy.
+  <strong>Website for Kratos BJJ, a jiu-jitsu academy in Votorantim, Brazil: schedule, prices and the WhatsApp community in one place.</strong><br>
+  The coach edits links, schedule and prices from an admin panel, with no deploy needed.
 </p>
 
 <p align="center">
