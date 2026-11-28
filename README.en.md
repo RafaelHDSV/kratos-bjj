@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>Kratos BJJ</strong>
+  <img src="public/brand/logo.jpg" alt="Kratos BJJ" width="150">
 </p>
 
 <p align="center">
