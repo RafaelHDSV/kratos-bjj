@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Site da academia de jiu-jitsu Kratos BJJ, em Votorantim: horários, preços e a comunidade do WhatsApp num só lugar.</strong><br>
-  O professor edita links, horários e preços por um painel, sem depender de deploy.
+  <strong>Site da academia Kratos BJJ: horários, preços e WhatsApp num só lugar.</strong><br>
+  Jiu-jitsu em Votorantim · o professor edita links, horários e preços por um painel, sem depender de deploy.
 </p>
 
 <p align="center">

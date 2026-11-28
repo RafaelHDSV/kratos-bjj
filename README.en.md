@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Website for Kratos BJJ, a jiu-jitsu academy in Votorantim, Brazil: schedule, prices and the WhatsApp community in one place.</strong><br>
-  The coach edits links, schedule and prices from an admin panel, with no deploy needed.
+  <strong>Kratos BJJ academy website: schedule, prices and WhatsApp in one place.</strong><br>
+  Jiu-jitsu in Votorantim, Brazil · the coach edits links, schedule and prices from an admin panel, with no deploy needed.
 </p>
 
 <p align="center">
