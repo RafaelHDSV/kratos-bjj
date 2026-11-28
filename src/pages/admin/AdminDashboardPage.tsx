@@ -92,7 +92,7 @@ function CohortPicker({
 }
 
 export function AdminDashboardPage() {
-  const { session, loading } = useAdminSession()
+  const { session, loading, isAdmin } = useAdminSession()
   const [links, setLinks] = useState<Record<LinkKey, string>>({
     whatsapp_url: '',
     instagram_url: '',
@@ -109,7 +109,7 @@ export function AdminDashboardPage() {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    if (!session) return
+    if (!session || !isAdmin) return
     void (async () => {
       const [linkRes, scheduleRes, galleryRes, copyRes] = await Promise.all([
         supabase.from('kratos_links').select('key, url'),
@@ -154,7 +154,7 @@ export function AdminDashboardPage() {
         setProfessorAltDraft('')
       }
     })()
-  }, [session])
+  }, [session, isAdmin])
 
   const byDay = useMemo(() => {
     const map = new Map<string, ScheduleRow[]>()
@@ -186,6 +186,27 @@ export function AdminDashboardPage() {
 
   if (!session) {
     return <Navigate to="/login" replace />
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+        <div className="w-full max-w-md space-y-5 rounded-lg border border-border bg-card p-8 text-center">
+          <h1 className="text-xl font-semibold">Sem acesso ao painel</h1>
+          <p className="text-sm text-muted-foreground">
+            Esta conta não tem permissão para editar o site da Kratos BJJ.
+          </p>
+          <div className="flex justify-center gap-2">
+            <Button asChild variant="outline">
+              <Link to="/">Ver site</Link>
+            </Button>
+            <Button variant="secondary" onClick={() => void signOut()}>
+              Sair
+            </Button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   function patchSchedule(id: string, patch: Partial<ScheduleRow>) {

@@ -10,7 +10,7 @@
 |------|--------|
 | `/` | Landing |
 | `/login` | Login CMS |
-| `/admin` | Dashboard CMS (auth) |
+| `/admin` | Dashboard CMS (auth + allowlist `kratos_admins`; conta fora dela vê "Sem acesso ao painel") |
 | `/admin/login` | Redirect → `/login` |
 | `/privacidade`, `/termos` | Legal (@vieira/institucional) |
 

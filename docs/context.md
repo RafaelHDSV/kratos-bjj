@@ -34,14 +34,14 @@ Landing da academia **Kratos BJJ** (Votorantim) com CTA WhatsApp/Instagram e CMS
 1. Visual escuro + ouro (referência Instagram @kratosbjjvotorantim).
 2. CTA primário WhatsApp (default: comunidade da bio); Instagram secundário.
 3. CMS em `kratos_schedules`, `kratos_links`, `kratos_gallery` (foto do professor) e `kratos_site_copy` (preços) com RLS; demais textos da LP no código.
-4. Auth admin: e-mail + senha (Supabase Auth); sem signup público.
+4. Auth admin: e-mail + senha (Supabase Auth); sem signup público; escrita só para a allowlist `kratos_admins`.
 5. Scaffold Vieira (`vieira front`) + Tailwind/shadcn no lugar do SASS de UI.
 
 ## Estado atual
 
 - LP + admin CMS (links, preços, horários, foto do professor) — demais textos fixos em `site.ts`.
 - Galeria = só professor na LP (sem grade de equipe / feed Instagram).
-- Conta admin: Auth do projects-v1 (só Rafael na v1).
+- Admin: só contas na allowlist `kratos_admins` (Auth do projects-v1 é compartilhado; RLS bloqueia escrita dos demais). Hoje: Rafael; professor depois.
 - Tema só-escuro com `--vi-*` ouro; gate WhatsApp no `yarn build`.
 
 ## Índice

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { supabase, supabaseConfigured } from '@/lib/supabase/client'
-import { useAdminSession } from '@/pages/admin/useAdminSession'
+import { fetchIsAdmin, useAdminSession } from '@/pages/admin/useAdminSession'
 
 function authErrorPt(message: string): string {
   const lower = message.toLowerCase()
@@ -21,14 +21,14 @@ function authErrorPt(message: string): string {
 }
 
 export function AdminLoginPage() {
-  const { session, loading } = useAdminSession()
+  const { session, loading, isAdmin } = useAdminSession()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  if (!loading && session) {
+  if (!loading && session && isAdmin) {
     return <Navigate to="/admin" replace />
   }
 
@@ -44,11 +44,19 @@ export function AdminLoginPage() {
       email,
       password
     })
-    setSubmitting(false)
     if (signError) {
+      setSubmitting(false)
       setError(authErrorPt(signError.message))
       return
     }
+    // Auth compartilhado: login válido não basta, precisa estar na allowlist.
+    if (!(await fetchIsAdmin())) {
+      await supabase.auth.signOut()
+      setSubmitting(false)
+      setError('Esta conta não tem acesso ao painel.')
+      return
+    }
+    setSubmitting(false)
     navigate('/admin', { replace: true })
   }
 
